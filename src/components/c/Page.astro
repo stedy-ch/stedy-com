@@ -1,0 +1,255 @@
+---
+// Richtung C – WORLD OF STEDY: filmisch, emotional, international.
+// Dunkle Bühne, Kapitel-Erzählung, echte Gesichter aus dem Hero Day, «Shake the Taste» als Signature-Moment.
+import CountrySwitch from '../shared/CountrySwitch.astro';
+import Kundenampel from '../shared/Kundenampel.astro';
+import LeadForm from '../shared/LeadForm.astro';
+import ShopLink from '../shared/ShopLink.astro';
+import ch from '../../data/ch.json';
+import facts from '../../data/facts.json';
+import markets from '../../data/markets.json';
+import { t, productsFor } from '../../lib/markets.js';
+const { page } = Astro.props;
+const base = '/prototype/c';
+const f = Object.fromEntries(facts.facts.map((x) => [x.id, x.value]));
+const market = page === 'br' ? 'pt-br' : 'en';
+const d = t(market);
+const hg = productsFor(market)[0];
+const current = page === 'ch' ? 'ch' : market;
+const isCH = page === 'ch';
+const L = isCH
+  ? { ch1: 'Kapitel 1 · Der Geschmack', ch2: 'Kapitel 2 · Die Familie', ch3: 'Kapitel 3 · Die Gesichter', ch4: 'Kapitel 4 · Die Welt', shake: 'Schüttle es', shakeText: 'Ein Schwung, und aus Härdöpfeln wird ein Erlebnis.' }
+  : page === 'br'
+  ? { ch1: 'Capítulo 1 · O sabor', ch2: 'Capítulo 2 · A família', ch3: 'Capítulo 3 · Os rostos', ch4: 'Capítulo 4 · O mundo', shake: 'Chacoalhe', shakeText: d.shake.text }
+  : { ch1: 'Chapter 1 · The taste', ch2: 'Chapter 2 · The family', ch3: 'Chapter 3 · The faces', ch4: 'Chapter 4 · The world', shake: 'Shake it', shakeText: d.shake.text };
+const worldMarkets = [
+  { code: 'CH', claim: 'Das Leben braucht mehr Gwürz.', state: 'Alle Produkte · Shop' },
+  { code: 'BR', claim: 'O sabor da Suíça', state: 'Pilot 2027' },
+  { code: 'GLOBAL', claim: 'The Taste of Switzerland', state: 'Partners & travel retail' },
+  { code: 'DE', claim: 'Der Geschmack der Schweiz', state: markets.markets.find((m) => m.code === 'de-de').published ? 'live' : 'in Vorbereitung' },
+];
+---
+<div class="c">
+  <header class="c-head">
+    <a href={`${base}/ch/`}><img src="/img/logo-stedy.png" alt="Stedy" width="110" height="68" /></a>
+    <nav aria-label="Hauptnavigation">
+      {isCH
+        ? <><a href="#taste">Gwürz</a><a href="#family">Geschichte</a><a href={`${base}/b2b/`}>Partner</a><a href="https://www.sofein.ch/">Shop ↗</a></>
+        : <><a href="#taste">{d.nav.product}</a><a href="#family">{d.nav.story}</a><a href="#partners">{d.nav.partners}</a><a href="#contact">{d.nav.contact}</a></>}
+    </nav>
+    <CountrySwitch current={current} base={base} />
+  </header>
+
+  <main id="main">
+  <section class="c-hero">
+    <img src={page === 'br' ? '/img/chef-holds-hg.jpg' : page === 'b2b' ? '/img/chef-knife.jpg' : '/img/chef-holds-hg.jpg'} alt="Koch mit Stedy HärdöpfelGwürz (Stedy Hero Day)" width="1400" height="1050" />
+    <div class="c-hero__text">
+      <p class="c-kicker">{isCH ? 'Stedy · Weinfelden · seit über 40 Jahren' : d.hero.kicker}</p>
+      <h1>{isCH ? <>Das Leben<br />braucht mehr<br />Gwürz.</> : page === 'br' ? <>O sabor<br />da Suíça.</> : <>The Taste<br />of Switzerland.</>}</h1>
+      <div class="c-cta">
+        {isCH
+          ? <><a class="c-btn" href="#taste">Gwürz entdecken</a><a class="c-btn c-btn--ghost" href={`${base}/b2b/`}>Partner werden</a></>
+          : <><a class="c-btn" href="#contact">{d.hero.ctaPrimary}</a><a class="c-btn c-btn--ghost" href="#taste">{d.hero.ctaSecondary}</a></>}
+      </div>
+    </div>
+    <p class="c-scroll" aria-hidden="true">Scroll</p>
+  </section>
+
+  <section id="taste" class="c-chap c-taste">
+    <p class="c-chap__no reveal">{L.ch1}</p>
+    <div class="c-taste__stage">
+      <div class="c-shaker reveal" data-shaker>
+        <img src="/img/pack-hg-normal.jpg" alt="HärdöpfelGwürz" loading="lazy" />
+      </div>
+      <div class="c-taste__copy reveal">
+        <h2>{isCH ? 'Shake the Taste.' : d.shake.title}</h2>
+        <p>{L.shakeText}</p>
+        <button class="c-btn" type="button" data-shake>{L.shake}</button>
+        <ul class="c-uses">{(isCH ? ['Pommes', 'Ofenhärdöpfel', 'Rösti', 'Wedges', 'Gemüse', 'Popcorn'] : d.shake.uses).map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {isCH && (
+    <section class="c-chap c-shelf">
+      <p class="c-chap__no reveal">Bestseller</p>
+      <div class="c-shelf__row">
+        {ch.bestsellers.map((p) => (
+          <article class="reveal">
+            <img src={p.image} alt={p.name} loading="lazy" />
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <ShopLink href={p.shop} />
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {!isCH && (
+    <section class="c-chap c-shelf">
+      <p class="c-chap__no reveal">{d.formats.title}</p>
+      <div class="c-shelf__row">
+        {hg.formats.map((fm) => <article class="reveal"><img src={fm.image} alt={`HärdöpfelGwürz ${fm.size}`} loading="lazy" /><h3>{fm.size}</h3></article>)}
+      </div>
+    </section>
+  )}
+
+  <section id="family" class="c-chap c-family">
+    <img src="/img/factory-weinfelden.jpg" alt="Stedy in Weinfelden" loading="lazy" />
+    <div class="c-family__text reveal">
+      <p class="c-chap__no">{L.ch2}</p>
+      <h2>{isCH ? 'Von Hand abgefüllt. Jeden Tag.' : d.story.title}</h2>
+      <p>{isCH ? 'Seit über vier Jahrzehnten mischen wir in Weinfelden. Das HärdöpfelGwürz war einst unser grösstes Risiko. Heute ist es ein Stück Schweiz.' : d.story.text}</p>
+      <dl class="c-facts">
+        <div><dt class="verify">{f.years}</dt><dd>{isCH ? 'Jahre' : d.facts.years}</dd></div>
+        <div><dt class="verify">{f.stores}</dt><dd>{isCH ? 'Läden in der Schweiz' : d.facts.stores}</dd></div>
+        <div><dt class="verify">{f.kg}</dt><dd>{isCH ? 'kg pro Jahr' : d.facts.kg}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="c-chap c-faces">
+    <p class="c-chap__no reveal">{L.ch3}</p>
+    <div class="c-faces__strip">
+      {['/img/chef-portrait.jpg', '/img/always-hungry.jpg', '/img/chef-knife.jpg'].map((src) => <figure class="reveal"><img src={src} alt="Portrait aus dem Stedy Hero Day" loading="lazy" /></figure>)}
+    </div>
+    <p class="c-note">Bilder: Stedy Hero Day (Fotograf Christian Höfliger). Abgebildete Personen vor Livegang freigeben.</p>
+  </section>
+
+  {isCH && (
+    <>
+      <section class="c-chap c-trade reveal">
+        <h2>{ch.trade.title}</h2>
+        <p>{ch.trade.text}</p>
+        <a class="c-btn" href={`${base}/b2b/`}>Muster & Konditionen</a>
+      </section>
+      <div class="c-finder"><Kundenampel /></div>
+    </>
+  )}
+
+  <section class="c-chap c-world">
+    <p class="c-chap__no reveal">{L.ch4}</p>
+    <ul>
+      {worldMarkets.map((m) => <li class="reveal"><span>{m.code}</span><strong>{m.claim}</strong><em>{m.state}</em></li>)}
+    </ul>
+  </section>
+
+  {!isCH && (
+    <>
+      <section id="partners" class="c-chap c-partners">
+        <h2 class="reveal">{d.partners.title}</h2>
+        <div class="c-partners__grid">
+          {d.partners.segments.map((s) => <article class="reveal" id={s.id === 'travel' ? 'travel' : undefined}><h3>{s.title}</h3><p>{s.text}</p></article>)}
+        </div>
+      </section>
+      <section id="contact" class="c-chap c-contact">
+        <h2>{d.contact.title}</h2>
+        <p>{d.contact.text}</p>
+        <LeadForm dict={d} market={market} segments={d.partners.segments} />
+      </section>
+    </>
+  )}
+  </main>
+
+  <footer class="c-foot">
+    <img src="/img/logo-stedy.png" alt="Stedy" width="90" height="56" loading="lazy" />
+    <p>{isCH ? 'Stedy Gwürz AG · Weinfelden · Schweiz' : d.footer.company}</p>
+    <p><a href="#">Datenschutz</a> · <a href="#">Impressum</a></p>
+  </footer>
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.c .reveal').forEach((el) => io.observe(el));
+  document.querySelectorAll('[data-shake]').forEach((btn) => btn.addEventListener('click', () => {
+    const shaker = document.querySelector('[data-shaker]');
+    shaker.classList.remove('is-shaking'); void shaker.offsetWidth; shaker.classList.add('is-shaking');
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('i');
+      s.className = 'c-spice';
+      s.style.left = 30 + Math.random() * 40 + '%';
+      s.style.animationDelay = Math.random() * 0.5 + 's';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      shaker.appendChild(s);
+      setTimeout(() => s.remove(), 1800);
+    }
+  }));
+</script>
+
+<style>
+  .c { --bg: #0d0b0c; --fg: #f3ede4; --accent: #c4126a; --accent-fg: #fff; --gold: #e1b63b; --panel: #1a1617; --panel-fg: #f3ede4; --font-display: "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif; --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  .c-head { position: absolute; z-index: 10; left: 0; right: 0; display: flex; align-items: center; gap: 2rem; padding: 1.2rem clamp(1rem, 4vw, 3rem); }
+  .c-head img { width: 90px; }
+  .c-head nav { display: flex; gap: 1.5rem; margin-right: auto; font-size: .9rem; letter-spacing: .05em; }
+  .c-head nav a { text-decoration: none; opacity: .85; }
+  .c-hero { position: relative; min-height: 100vh; display: grid; align-items: end; overflow: hidden; }
+  .c-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: brightness(.62) saturate(1.05); }
+  .c-hero__text { position: relative; padding: 0 clamp(1rem, 4vw, 3rem) clamp(3rem, 8vh, 6rem); }
+  .c-kicker { color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: .78rem; font-weight: 600; }
+  .c-hero h1 { margin: .5rem 0 2rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(3.2rem, 9.5vw, 9rem); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
+  .c-cta { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .c-btn { display: inline-block; font: inherit; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; padding: 1rem 1.7rem; background: var(--accent); color: #fff; text-decoration: none; border: 1px solid var(--accent); cursor: pointer; }
+  .c-btn--ghost { background: transparent; border-color: var(--fg); color: var(--fg); }
+  .c-scroll { position: absolute; right: clamp(1rem, 4vw, 3rem); bottom: 2rem; writing-mode: vertical-rl; letter-spacing: .3em; font-size: .7rem; text-transform: uppercase; opacity: .6; }
+  .c-chap { padding: clamp(4rem, 10vw, 9rem) clamp(1rem, 4vw, 3rem); }
+  .c-chap__no { color: var(--gold); text-transform: uppercase; letter-spacing: .25em; font-size: .75rem; font-weight: 600; margin: 0 0 2rem; }
+  .c h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 5.5vw, 4.8rem); line-height: .95; letter-spacing: -.01em; margin: 0 0 1.5rem; text-transform: uppercase; }
+  .c-taste__stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .c-shaker { position: relative; background: #fff; border-radius: 2px; overflow: hidden; }
+  .c-shaker img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .c-shaker.is-shaking img { animation: shake .9s ease-in-out; }
+  @keyframes shake { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-14deg) translateY(-12px); } 35% { transform: rotate(12deg) translateY(-18px); } 55% { transform: rotate(-10deg); } 75% { transform: rotate(6deg); } }
+  :global(.c-spice) { position: absolute; top: 18%; width: 6px; height: 6px; border-radius: 2px; background: #d6a62a; animation: fall 1.4s ease-in forwards; }
+  @keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(200deg); opacity: 0; } }
+  .c-taste__copy p { font-size: 1.25rem; line-height: 1.55; opacity: .9; max-width: 32rem; }
+  .c-uses { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+  .c-uses li { border: 1px solid rgb(243 237 228 / .35); padding: .45rem .9rem; font-size: .85rem; }
+  .c-shelf { background: #f3ede4; color: #0d0b0c; }
+  .c-shelf__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .c-shelf article { background: #fff; padding: 1.5rem; display: flex; flex-direction: column; }
+  .c-shelf img { aspect-ratio: 1; object-fit: contain; }
+  .c-shelf h3 { font-family: var(--font-display); text-transform: uppercase; font-size: 1.5rem; margin: 1rem 0 .3rem; }
+  .c-shelf .shoplink { margin-top: auto; font-weight: 700; }
+  .c-family { position: relative; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr; min-height: 90vh; }
+  .c-family > img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); }
+  .c-family__text { padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem); align-self: center; }
+  .c-family__text > p:not(.c-chap__no) { font-size: 1.2rem; line-height: 1.6; opacity: .9; }
+  .c-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 3rem 0 0; }
+  .c-facts dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.6vw, 3.2rem); color: var(--gold); display: inline-block; }
+  .c-facts dd { margin: .3rem 0 0; font-size: .85rem; opacity: .75; }
+  .c-faces__strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; }
+  .c-faces figure { margin: 0; }
+  .c-faces img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .c-faces figure:nth-child(2) { margin-top: 4rem; }
+  .c-note { font-size: .75rem; opacity: .55; margin-top: 1.5rem; }
+  .c-trade { background: var(--accent); }
+  .c-trade p { font-size: 1.2rem; max-width: 36rem; }
+  .c-trade .c-btn { background: #fff; color: var(--accent); }
+  .c-finder { --panel: #f3ede4; --panel-fg: #0d0b0c; }
+  .c-world ul { list-style: none; margin: 0; padding: 0; }
+  .c-world li { display: grid; grid-template-columns: 8rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid rgb(243 237 228 / .25); }
+  .c-world span { color: var(--gold); font-weight: 700; letter-spacing: .15em; }
+  .c-world strong { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 3rem); text-transform: uppercase; font-weight: 700; }
+  .c-world em { font-style: normal; opacity: .6; font-size: .85rem; }
+  .c-partners__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgb(243 237 228 / .2); }
+  .c-partners article { background: var(--bg); padding: 2rem; }
+  .c-partners h3 { font-family: var(--font-display); text-transform: uppercase; color: var(--gold); margin: 0 0 .6rem; }
+  .c-partners p { line-height: 1.55; opacity: .85; }
+  .c-contact { background: #f3ede4; color: #0d0b0c; --accent: #c4126a; }
+  .c-contact > p { font-size: 1.15rem; }
+  .c-foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: 2rem clamp(1rem, 4vw, 3rem); font-size: .8rem; opacity: .8; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  @media (max-width: 860px) {
+    .c-head nav { display: none; }
+    .c-taste__stage, .c-family, .c-shelf__row, .c-partners__grid { grid-template-columns: 1fr; }
+    .c-family > img { aspect-ratio: 4/3; height: auto; }
+    .c-faces__strip { grid-template-columns: 1fr 1fr; }
+    .c-faces figure:nth-child(2) { margin-top: 0; }
+    .c-faces figure:first-child { grid-column: 1 / -1; }
+    .c-world li { grid-template-columns: 1fr; gap: .2rem; }
+    .c-facts { grid-template-columns: 1fr; }
+  }
+</style>

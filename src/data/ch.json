@@ -1,0 +1,19 @@
+{
+  "_doc": "Inhalte Schweizer Startseite (de-CH). Fakten stammen aus facts.json und sind bis zur Freigabe als 'bestätigen' markiert.",
+  "claim": "Das Leben braucht mehr Gwürz.",
+  "heroLead": "Seit über 40 Jahren mischen wir in Weinfelden Gewürze, die einfache Gerichte besser machen. Jeden Tag frisch und von Hand abgefüllt.",
+  "bestsellers": [
+    { "name": "HärdöpfelGwürz", "text": "S'Original seit 2006. Auf Pommes, Rösti und Ofenhärdöpfel.", "image": "/img/pack-hg-normal.jpg", "shop": "https://www.sofein.ch/search?q=H%C3%A4rd%C3%B6pfelGw%C3%BCrz" },
+    { "name": "FleischGwürz", "text": "Für Grill, Pfanne und Sonntagsbraten.", "image": "/img/pack-fleischgwuerz.jpg", "shop": "https://www.sofein.ch/search?q=FleischGw%C3%BCrz" },
+    { "name": "SalatGwürz", "text": "Macht jede Sauce in Sekunden rund.", "image": "/img/pack-salatgwuerz.jpg", "shop": "https://www.sofein.ch/search?q=SalatGw%C3%BCrz" }
+  ],
+  "kitchen": [
+    { "title": "Die perfekten Ofenhärdöpfel", "meta": "Rezept · 35 Min." },
+    { "title": "Rösti wie bei Grossmutter", "meta": "Rezept · 25 Min." },
+    { "title": "Was ist eigentlich in einem Gwürz?", "meta": "Wissen" }
+  ],
+  "trade": {
+    "title": "Für Detailhandel, Fachhandel und Gastro",
+    "text": "Muster bestellen, Konditionen anfragen oder Display planen. Wir machen Ihr Regal zum Erlebnis."
+  }
+}

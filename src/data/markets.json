@@ -1,0 +1,13 @@
+{
+  "_doc": "Ein Eintrag pro Markt. Neuer Markt = neuer Eintrag + Übersetzungsdatei in src/i18n. Kein neuer Code nötig.",
+  "markets": [
+    { "code": "en",    "lang": "en",    "hreflang": "en",    "label": "Global (English)", "scope": "international", "published": true,  "leadRouting": "global" },
+    { "code": "pt-br", "lang": "pt-BR", "hreflang": "pt-BR", "label": "Brasil (Português)", "scope": "international", "published": true,  "leadRouting": "brasil" },
+    { "code": "de-de", "lang": "de-DE", "hreflang": "de-DE", "label": "Deutschland", "scope": "international", "published": false, "leadRouting": "deutschland" },
+    { "code": "de-ch", "lang": "de-CH", "hreflang": "de-CH", "label": "Schweiz", "scope": "switzerland", "published": false, "leadRouting": "schweiz" }
+  ],
+  "scopes": {
+    "international": { "productGroups": ["haerdoepfelgwuerz"], "allowPurchase": false },
+    "switzerland":   { "productGroups": ["*"], "allowPurchase": true }
+  }
+}

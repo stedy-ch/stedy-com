@@ -1,0 +1,86 @@
+---
+// Händlerfinder «Wo gibt's mis Gwürz?» – Prototyp mit TESTDATEN.
+// Später: Daten aus der öffentlichen API der SAP-Kundenampel (nur freigegebene Felder).
+import data from '../../data/ampel-testdaten.json';
+const { title = "Wo gibt's mis Gwürz?" } = Astro.props;
+---
+<section class="ampel" aria-labelledby="ampel-title">
+  <div class="ampel__head">
+    <h2 id="ampel-title">{title}</h2>
+    <p class="ampel__test">Prototyp mit Testdaten · keine echten Filialen</p>
+  </div>
+  <form class="ampel__form" onsubmit="return false">
+    <label>Produkt
+      <select name="sku">
+        {data.products.map((p) => <option value={p.sku}>{p.name}</option>)}
+      </select>
+    </label>
+    <label>PLZ
+      <input name="plz" inputmode="numeric" maxlength="4" placeholder="z.B. 8570" />
+    </label>
+  </form>
+  <ul class="ampel__list" aria-live="polite"></ul>
+  <p class="ampel__legend">
+    <span class="dot dot--green"></span> 0–{data.thresholds.green} Tage: kürzlich bestellt, wahrscheinlich erhältlich
+    <span class="dot dot--yellow"></span> bis {data.thresholds.yellow} Tage: bitte Verfügbarkeit erfragen
+    <span class="dot dot--red"></span> älter: keine aktuelle Bestellung bestätigt
+  </p>
+  <p class="ampel__fine">Bestellungen sind keine Live-Lagerbestände. Datenstand: <span data-feed></span></p>
+  <script type="application/json" data-ampel set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  document.querySelectorAll('.ampel').forEach((root) => {
+    const data = JSON.parse(root.querySelector('[data-ampel]').textContent);
+    const list = root.querySelector('.ampel__list');
+    const sku = root.querySelector('[name=sku]');
+    const plz = root.querySelector('[name=plz]');
+    const feed = new Date(data.feedTimestamp);
+    const stale = (Date.now() - feed.getTime()) / 864e5 > 3; // Feed älter als 3 Tage → Status unbekannt
+    root.querySelector('[data-feed]').textContent = feed.toLocaleString('de-CH');
+
+    function status(days) {
+      if (stale || days == null) return ['unknown', 'Status unbekannt'];
+      if (days <= data.thresholds.green) return ['green', 'Wahrscheinlich erhältlich'];
+      if (days <= data.thresholds.yellow) return ['yellow', 'Bitte Verfügbarkeit erfragen'];
+      return ['red', 'Keine aktuelle Bestellung bestätigt'];
+    }
+
+    function render() {
+      const p = plz.value.trim();
+      const rows = data.stores
+        .filter((s) => s.skus[sku.value] != null)
+        .map((s) => ({ ...s, days: s.skus[sku.value], dist: p ? Math.abs(parseInt(s.plz, 10) - parseInt(p.padEnd(4, '0'), 10)) : 0 }))
+        .sort((a, b) => a.dist - b.dist || a.days - b.days);
+      list.innerHTML = rows.length
+        ? rows.map((s) => {
+            const [cls, label] = status(s.days);
+            return `<li><span class="dot dot--${cls}" aria-hidden="true"></span><strong>${s.name}</strong> <span>${s.plz} ${s.ort}</span><em>${label}</em></li>`;
+          }).join('')
+        : '<li>Für dieses Produkt ist noch keine Filiale erfasst.</li>';
+    }
+    sku.addEventListener('change', render);
+    plz.addEventListener('input', render);
+    render();
+  });
+</script>
+
+<style is:global>
+  .ampel { padding: clamp(1.5rem, 4vw, 3rem); background: var(--panel, #fff); color: var(--panel-fg, #111); }
+  .ampel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+  .ampel h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1; }
+  .ampel__test { margin: 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; padding: .25rem .5rem; border: 1px dashed currentColor; }
+  .ampel__form { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin: 1.5rem 0 1rem; }
+  .ampel label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 600; }
+  .ampel select, .ampel input { font: inherit; font-size: 1rem; padding: .7rem; border: 2px solid currentColor; background: transparent; color: inherit; border-radius: 0; }
+  .ampel__list { list-style: none; margin: 0; padding: 0; }
+  .ampel__list li { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; padding: .8rem 0; border-top: 1px solid rgb(127 127 127 / .3); }
+  .ampel__list li span:not(.dot) { grid-column: 2; font-size: .85rem; opacity: .75; }
+  .ampel__list li em { grid-column: 2; font-style: normal; font-size: .85rem; font-weight: 600; }
+  .ampel__list li .dot { grid-row: span 3; margin-top: .3rem; }
+  .ampel__legend { font-size: .78rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; margin-top: 1.2rem; }
+  .ampel__fine { font-size: .72rem; opacity: .65; }
+  .dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; flex: none; }
+  .dot--green { background: #2e9b4f; } .dot--yellow { background: #e8b923; } .dot--red { background: #c8102e; } .dot--unknown { background: #999; }
+  @media (max-width: 560px) { .ampel__form { grid-template-columns: 1fr; } }
+</style>

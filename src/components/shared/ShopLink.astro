@@ -1,0 +1,11 @@
+---
+// Übergang zum nativen Shopify-Shop: einfacher Link, kein eigener Warenkorb.
+const { href, label = 'Im Shop kaufen', className = '' } = Astro.props;
+---
+<a class={`shoplink ${className}`} href={href} rel="noopener" data-shop-transition>
+  {label} <span aria-hidden="true">↗</span>
+</a>
+<p class="shopnote">Weiter zum bestehenden Stedy-Shop (Shopify, unverändert).</p>
+<style>
+  .shopnote { font-size: .72rem; opacity: .65; margin: .35rem 0 0; }
+</style>

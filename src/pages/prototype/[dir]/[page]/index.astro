@@ -1,0 +1,21 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ProtoBar from '../../../../components/shared/ProtoBar.astro';
+import A from '../../../../components/a/Page.astro';
+import B from '../../../../components/b/Page.astro';
+import C from '../../../../components/c/Page.astro';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const dir of ['a', 'b', 'c']) for (const page of ['ch', 'br', 'b2b']) out.push({ params: { dir, page } });
+  return out;
+}
+const { dir, page } = Astro.params;
+const Dir = { a: A, b: B, c: C }[dir];
+const lang = page === 'ch' ? 'de-CH' : page === 'br' ? 'pt-BR' : 'en';
+const names = { a: 'A Swiss Icon', b: 'B Food Culture', c: 'C World of Stedy' };
+---
+<Base title={`Prototyp ${names[dir]} · ${page.toUpperCase()} · stedy.com`} lang={lang}>
+  <ProtoBar dir={dir} page={page} />
+  <Dir page={page} />
+</Base>

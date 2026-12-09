@@ -1,0 +1,19 @@
+{
+  "_doc": "TESTDATEN für den Prototyp. Keine echten Filialen. Später ersetzt durch die öffentliche API der SAP-Kundenampel (Business ByDesign).",
+  "feedTimestamp": "2026-12-09T06:00:00+01:00",
+  "thresholds": { "green": 28, "yellow": 56 },
+  "stores": [
+    { "id": "T1", "name": "Testfiliale A", "plz": "8570", "ort": "Weinfelden", "lat": 47.566, "lng": 9.106, "skus": { "13161": 4, "131621": 12, "FG": 30 } },
+    { "id": "T2", "name": "Testfiliale B", "plz": "8500", "ort": "Frauenfeld", "lat": 47.557, "lng": 8.898, "skus": { "13161": 33, "FG": 9 } },
+    { "id": "T3", "name": "Testfiliale C", "plz": "9000", "ort": "St. Gallen", "lat": 47.424, "lng": 9.376, "skus": { "13161": 70, "SG": 3 } },
+    { "id": "T4", "name": "Testfiliale D", "plz": "8001", "ort": "Zürich", "lat": 47.372, "lng": 8.541, "skus": { "131621": 15, "13161": 21 } },
+    { "id": "T5", "name": "Testfiliale E", "plz": "3011", "ort": "Bern", "lat": 46.948, "lng": 7.447, "skus": { "13161": 50, "FG": 61 } },
+    { "id": "T6", "name": "Testfiliale F", "plz": "6003", "ort": "Luzern", "lat": 47.050, "lng": 8.309, "skus": { "SG": 18, "13161": 8 } }
+  ],
+  "products": [
+    { "sku": "13161", "name": "HärdöpfelGwürz 300 g" },
+    { "sku": "131621", "name": "HärdöpfelGwürz Mini 90 g" },
+    { "sku": "FG", "name": "FleischGwürz (Test-SKU)" },
+    { "sku": "SG", "name": "SalatGwürz (Test-SKU)" }
+  ]
+}

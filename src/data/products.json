@@ -1,0 +1,23 @@
+{
+  "_doc": "Produktgruppen. International ist nur die Gruppe 'haerdoepfelgwuerz' erlaubt (siehe markets.json). SKUs aus b2b.stedy.ch, Stand 9.12.2026.",
+  "groups": [
+    {
+      "id": "haerdoepfelgwuerz",
+      "name": "HärdöpfelGwürz",
+      "formats": [
+        { "sku": "131621", "size": "90 g",  "image": "/img/pack-hg-mini.jpg" },
+        { "sku": "13161",  "size": "300 g", "image": "/img/pack-hg-normal.jpg" },
+        { "sku": "13167",  "size": "920 g", "image": "/img/pack-hg-mega.jpg" }
+      ],
+      "hotEditions": [
+        { "name": "rassig scharf",    "image": "/img/pack-hg-rassig.jpg",    "status": "zu klären: international anbieten?" },
+        { "name": "füürig scharf",    "image": "/img/pack-hg-fuurig.jpg",    "status": "zu klären: international anbieten?" },
+        { "name": "tüüflisch scharf", "image": "/img/pack-hg-tueflisch.jpg", "status": "zu klären: international anbieten?" }
+      ]
+    }
+  ],
+  "forbiddenInternational": [
+    "FleischGwürz", "SalatGwürz", "GüggeliGwürz", "FischGwürz", "GmüesGwürz", "ChäsGwürz",
+    "Raclette", "Marinade", "Bouillon", "Chuchi-Chrütli", "Edelsalz", "Pizza&Pasta", "DessertGwürz", "TomateGwürz"
+  ]
+}

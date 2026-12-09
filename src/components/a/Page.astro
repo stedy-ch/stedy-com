@@ -1,0 +1,245 @@
+---
+// Richtung A – SWISS ICON: präzise, ikonisch, selbstbewusst.
+// Schweizer Raster, massive Grotesk, Packshot als Ikone, viel Weissraum, Rot-Magenta als Signal.
+import CountrySwitch from '../shared/CountrySwitch.astro';
+import Kundenampel from '../shared/Kundenampel.astro';
+import LeadForm from '../shared/LeadForm.astro';
+import ShopLink from '../shared/ShopLink.astro';
+import ch from '../../data/ch.json';
+import facts from '../../data/facts.json';
+import { t, productsFor } from '../../lib/markets.js';
+const { page } = Astro.props;
+const base = '/prototype/a';
+const f = Object.fromEntries(facts.facts.map((x) => [x.id, x.value]));
+const market = page === 'br' ? 'pt-br' : 'en';
+const d = t(market);
+const hg = productsFor(market)[0];
+const current = page === 'ch' ? 'ch' : market;
+---
+<div class="a">
+  <header class="a-head">
+    <a href={`${base}/ch/`} class="a-logo"><img src="/img/logo-stedy.png" alt="Stedy" width="150" height="93" /></a>
+    <nav aria-label="Hauptnavigation">
+      {page === 'ch'
+        ? <><a href="#bestseller">Produkte</a><a href="#heritage">Geschichte</a><a href={`${base}/b2b/`}>Partner</a><a href="https://www.sofein.ch/">Shop ↗</a></>
+        : <><a href="#story">{d.nav.story}</a><a href="#product">{d.nav.product}</a><a href="#partners">{d.nav.partners}</a><a href="#contact">{d.nav.contact}</a></>}
+    </nav>
+    <CountrySwitch current={current} base={base} />
+  </header>
+
+  <main id="main">
+  {page === 'ch' && (
+    <>
+      <section class="a-hero">
+        <h1>Das Leben<br />braucht<br /><span>mehr Gwürz.</span></h1>
+        <div class="a-hero__img"><img src="/img/pack-hg-normal.jpg" alt="Stedy HärdöpfelGwürz 300 g" width="1200" height="1200" /></div>
+        <p class="a-hero__lead">{ch.heroLead}</p>
+        <div class="a-cta">
+          <a class="a-btn" href="#bestseller">Gwürz entdecken</a>
+          <a class="a-btn a-btn--line" href={`${base}/b2b/`}>Partner werden</a>
+        </div>
+        <span class="a-cross" aria-hidden="true"></span>
+      </section>
+
+      <section id="bestseller" class="a-sec">
+        <h2 class="a-label">01 — Bestseller</h2>
+        <div class="a-best">
+          {ch.bestsellers.map((p, i) => (
+            <article class={i === 0 ? 'is-hero' : ''}>
+              {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <div class="a-missing">Original-Packshot fehlt</div>}
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <ShopLink href={p.shop} />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="a-sec a-facts">
+        <h2 class="a-label">02 — Gemeinsam mit dem Handel</h2>
+        <dl>
+          <div><dt class="verify">{f.years}</dt><dd>Jahre Familienbetrieb</dd></div>
+          <div><dt class="verify">{f.stores}</dt><dd>Läden in der Schweiz</dd></div>
+          <div><dt class="verify">{f.kg}</dt><dd>kg Gewürz pro Jahr</dd></div>
+        </dl>
+        <p class="a-quote a-missing-inline">Platz für echte Händlerstimme (Zitat + Name + Laden, nach Freigabe)</p>
+      </section>
+
+      <section id="heritage" class="a-sec a-heritage">
+        <h2 class="a-label">03 — Heritage</h2>
+        <img src="/img/factory-weinfelden.jpg" alt="Stedy-Gebäude in Weinfelden" loading="lazy" />
+        <div>
+          <h3>Weinfelden, Thurgau.</h3>
+          <p>Hier mischen und füllen wir jeden Tag von Hand ab. Das HärdöpfelGwürz war einst unser grösstes Risiko. Heute steht es in tausenden Schweizer Küchen neben dem Salz.</p>
+        </div>
+      </section>
+
+      <section class="a-sec">
+        <h2 class="a-label">04 — Küche</h2>
+        <ul class="a-kitchen">
+          {ch.kitchen.map((k) => <li><span>{k.meta}</span><strong>{k.title}</strong><em>→</em></li>)}
+        </ul>
+      </section>
+
+      <section class="a-sec a-trade">
+        <h2 class="a-label">05 — Fachhandel & Gastro</h2>
+        <h3>{ch.trade.title}</h3>
+        <p>{ch.trade.text}</p>
+        <a class="a-btn" href={`${base}/b2b/`}>Muster & Konditionen anfragen</a>
+      </section>
+
+      <Kundenampel />
+
+      <section class="a-sec a-intl">
+        <h2 class="a-label">06 — International</h2>
+        <a href={`${base}/b2b/`}><strong>The Taste of Switzerland</strong><span>Global · English</span></a>
+        <a href={`${base}/br/`}><strong>O sabor da Suíça</strong><span>Brasil · Português</span></a>
+        <a href={`${base}/b2b/#travel`}><strong>Travel Retail & Duty Free</strong><span>Partners worldwide</span></a>
+      </section>
+    </>
+  )}
+
+  {page !== 'ch' && (
+    <>
+      <section class="a-hero a-hero--intl">
+        <p class="a-kicker">{d.hero.kicker}</p>
+        <h1>{page === 'br' ? d.claim : d.partners.title}</h1>
+        <div class="a-hero__img"><img src="/img/pack-hg-normal.jpg" alt="Stedy HärdöpfelGwürz" width="1200" height="1200" /></div>
+        <p class="a-hero__lead">{page === 'br' ? d.hero.lead : d.partners.text}</p>
+        <div class="a-cta">
+          <a class="a-btn" href="#contact">{d.hero.ctaPrimary}</a>
+          <a class="a-btn a-btn--line" href="#product">{d.hero.ctaSecondary}</a>
+        </div>
+        <span class="a-cross" aria-hidden="true"></span>
+      </section>
+
+      {page === 'b2b' && (
+        <section id="partners" class="a-sec">
+          <h2 class="a-label">01 — {d.nav.partners}</h2>
+          <div class="a-seg">
+            {d.partners.segments.map((s, i) => <article id={s.id === 'travel' ? 'travel' : undefined}><span>0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></article>)}
+          </div>
+        </section>
+      )}
+
+      <section id="product" class="a-sec a-shake">
+        <h2 class="a-label">{page === 'b2b' ? '02' : '01'} — {d.shake.title}</h2>
+        <p class="a-big">{d.shake.text}</p>
+        <ul class="a-uses">{d.shake.uses.map((u) => <li>{u}</li>)}</ul>
+      </section>
+
+      <section class="a-sec a-formats">
+        <h2 class="a-label">{d.formats.title}</h2>
+        <div class="a-best">
+          {hg.formats.map((fm) => <article><img src={fm.image} alt={`HärdöpfelGwürz ${fm.size}`} loading="lazy" /><h3>{fm.size}</h3></article>)}
+        </div>
+        <p class="a-fine">{d.formats.text}</p>
+      </section>
+
+      <section id="story" class="a-sec a-heritage">
+        <h2 class="a-label">{d.story.kicker}</h2>
+        <img src="/img/factory-weinfelden.jpg" alt="Stedy, Weinfelden" loading="lazy" />
+        <div><h3>{d.story.title}</h3><p>{d.story.text}</p></div>
+      </section>
+
+      <section class="a-sec a-facts">
+        <h2 class="a-label">{d.facts.title}</h2>
+        <dl>
+          <div><dt class="verify">{f.years}</dt><dd>{d.facts.years}</dd></div>
+          <div><dt class="verify">{f.since}</dt><dd>{d.facts.since}</dd></div>
+          <div><dt class="verify">{f.stores}</dt><dd>{d.facts.stores}</dd></div>
+        </dl>
+        <ul class="a-uses a-free">{d.free.items.map((i) => <li class="verify">{i}</li>)}</ul>
+      </section>
+
+      <section id="contact" class="a-sec a-contact">
+        <h2 class="a-label">{d.contact.title}</h2>
+        <p>{d.contact.text}</p>
+        <LeadForm dict={d} market={market} segments={d.partners.segments} />
+      </section>
+    </>
+  )}
+  </main>
+
+  <footer class="a-foot">
+    <img src="/img/logo-stedy.png" alt="Stedy" width="110" height="68" loading="lazy" />
+    <p>{page === 'ch' ? 'Stedy Gwürz AG · Weinfelden · Schweiz' : d.footer.company}</p>
+    <p><a href="#">Datenschutz</a> · <a href="#">Impressum</a></p>
+  </footer>
+</div>
+
+<style>
+  .a { --bg: #fff; --fg: #111; --accent: #c8102e; --accent-fg: #fff; --panel: #f3f1ec; --panel-fg: #111; --font-display: "Helvetica Neue", "Neue Haas Grotesk Display", "Arial Narrow", Arial, sans-serif; --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif; font-family: var(--font-body); background: var(--bg); color: var(--fg); }
+  .a-head { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 2px solid var(--fg); }
+  .a-logo img { width: 110px; height: auto; }
+  .a-head nav { display: flex; gap: 1.5rem; font-weight: 600; font-size: .95rem; }
+  .a-head nav a { text-decoration: none; }
+  .a-hero { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; grid-template-areas: "kick img" "h1 img" "lead img" "cta img"; column-gap: 3rem; padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); border-bottom: 2px solid var(--fg); overflow: hidden; }
+  .a-hero h1 { grid-area: h1; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.2rem, 10vw, 9.5rem); line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
+  .a-hero--intl h1 { font-size: clamp(2.8rem, 7.5vw, 7rem); }
+  .a-hero h1 span { color: var(--accent); }
+  .a-kicker { grid-area: kick; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+  .a-hero__img { grid-area: img; align-self: center; }
+  .a-hero__img img { width: 100%; max-height: 70vh; object-fit: contain; }
+  .a-hero__lead { grid-area: lead; max-width: 34rem; font-size: 1.2rem; line-height: 1.45; margin: 2rem 0; }
+  .a-cta { grid-area: cta; display: flex; flex-wrap: wrap; gap: .8rem; }
+  .a-btn { display: inline-block; padding: 1rem 1.6rem; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; border: 2px solid var(--accent); }
+  .a-btn--line { background: transparent; color: var(--fg); border-color: var(--fg); }
+  .a-cross { position: absolute; right: clamp(1rem, 4vw, 3rem); top: 2rem; width: 46px; height: 46px; background: var(--accent); }
+  .a-cross::before, .a-cross::after { content: ''; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .a-cross::before { width: 60%; height: 18%; } .a-cross::after { width: 18%; height: 60%; }
+  .a-sec { padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); border-bottom: 2px solid var(--fg); }
+  .a-label { margin: 0 0 2rem; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+  .a-best { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0; border-left: 2px solid var(--fg); }
+  .a-best article { padding: 1.5rem; border-right: 2px solid var(--fg); display: flex; flex-direction: column; }
+  .a-best img { aspect-ratio: 1; object-fit: contain; }
+  .a-best h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 2.4rem); letter-spacing: -.03em; margin: 1rem 0 .3rem; }
+  .a-best p { margin: 0 0 1rem; line-height: 1.45; }
+  .a-best .shoplink { margin-top: auto; font-weight: 700; }
+  .a-missing { aspect-ratio: 1; display: grid; place-items: center; background: repeating-linear-gradient(45deg, #f3f1ec 0 12px, #fff 12px 24px); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  .a-facts dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; gap: 2rem; }
+  .a-facts dt { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 9vw, 8rem); letter-spacing: -.05em; line-height: .9; color: var(--accent); display: inline-block; }
+  .a-facts dd { margin: .6rem 0 0; font-weight: 600; }
+  .a-quote { margin-top: 3rem; font-size: 1.4rem; }
+  .a-missing-inline { padding: 1rem; border: 2px dashed currentColor; font-size: .9rem; }
+  .a-heritage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; }
+  .a-heritage .a-label { grid-column: 1 / -1; margin-bottom: 0; }
+  .a-heritage img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: grayscale(.25) contrast(1.05); }
+  .a-heritage h3 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.8rem); letter-spacing: -.04em; line-height: .95; margin: 0 0 1rem; }
+  .a-heritage p { font-size: 1.1rem; line-height: 1.5; }
+  .a-kitchen { list-style: none; margin: 0; padding: 0; }
+  .a-kitchen li { display: grid; grid-template-columns: 10rem 1fr auto; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid var(--fg); font-size: clamp(1.2rem, 2.6vw, 2rem); align-items: baseline; }
+  .a-kitchen span { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+  .a-kitchen em { font-style: normal; color: var(--accent); }
+  .a-trade { background: var(--fg); color: #fff; }
+  .a-trade h3 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 4.4rem); letter-spacing: -.04em; line-height: .95; margin: 0 0 1rem; max-width: 16ch; }
+  .a-trade p { max-width: 40rem; font-size: 1.15rem; }
+  .a-intl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .a-intl .a-label { grid-column: 1 / -1; }
+  .a-intl a { display: grid; gap: .3rem; padding: 1.5rem; border: 2px solid var(--fg); margin: -1px; text-decoration: none; }
+  .a-intl a:hover { background: var(--accent); color: #fff; }
+  .a-intl strong { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.02em; }
+  .a-seg { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 2px solid var(--fg); }
+  .a-seg article { padding: 1.5rem; border-right: 2px solid var(--fg); }
+  .a-seg span { font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: var(--accent); }
+  .a-seg h3 { margin: .5rem 0; font-size: 1.3rem; }
+  .a-big { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; max-width: 22ch; margin: 0 0 2rem; }
+  .a-uses { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .a-uses li { padding: .5rem 1rem; border: 2px solid var(--fg); font-weight: 600; }
+  .a-free { margin-top: 2.5rem; }
+  .a-fine { margin-top: 1rem; }
+  .a-contact > p { font-size: 1.15rem; max-width: 36rem; }
+  .a-foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding: 2rem clamp(1rem, 4vw, 3rem); font-size: .85rem; }
+  @media (max-width: 860px) {
+    .a-head { grid-template-columns: auto auto; }
+    .a-head nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; gap: 1rem; }
+    .a-hero { grid-template-columns: 1fr; grid-template-areas: "kick" "h1" "img" "lead" "cta"; }
+    .a-hero__img img { max-height: 45vh; }
+    .a-best, .a-seg { grid-template-columns: 1fr; border-left: 0; }
+    .a-best article, .a-seg article { border-right: 0; border-top: 2px solid var(--fg); padding: 1.2rem 0; }
+    .a-facts dl, .a-intl { grid-template-columns: 1fr; }
+    .a-heritage { grid-template-columns: 1fr; gap: 1.5rem; }
+    .a-kitchen li { grid-template-columns: 1fr auto; }
+    .a-kitchen span { grid-column: 1 / -1; }
+  }
+</style>

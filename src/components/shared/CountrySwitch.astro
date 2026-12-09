@@ -1,0 +1,24 @@
+---
+// Länderwechsel: kein Zwangsredirect, nur veröffentlichte Märkte + Schweiz-Link.
+import { publishedMarkets } from '../../lib/markets.js';
+const { current, base = '' } = Astro.props;
+const options = [
+  { code: 'ch', label: 'Schweiz', href: `${base}/ch/` },
+  ...publishedMarkets.map((m) => ({ code: m.code, label: m.label, href: m.code === 'en' ? `${base}/b2b/` : `${base}/br/` })),
+];
+---
+<details class="country">
+  <summary aria-label="Land wählen"><span aria-hidden="true">◎</span> {options.find((o) => o.code === current)?.label ?? 'Land'}</summary>
+  <ul>
+    {options.map((o) => <li><a href={o.href} aria-current={o.code === current ? 'page' : undefined}>{o.label}</a></li>)}
+  </ul>
+</details>
+<style>
+  .country { position: relative; font-size: .85rem; }
+  .country summary { cursor: pointer; list-style: none; padding: .4rem .7rem; border: 1px solid currentColor; border-radius: 999px; }
+  .country summary::-webkit-details-marker { display: none; }
+  .country ul { position: absolute; right: 0; top: 2.4rem; margin: 0; padding: .4rem; list-style: none; background: var(--panel, #fff); color: var(--panel-fg, #111); min-width: 12rem; box-shadow: 0 10px 30px rgb(0 0 0 / .2); z-index: 20; }
+  .country a { display: block; padding: .5rem .7rem; color: inherit; text-decoration: none; }
+  .country a[aria-current] { font-weight: 700; }
+  .country a:hover { background: rgb(0 0 0 / .06); }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+const dirs = [
+  { id: 'a', name: 'A — Swiss Icon', text: 'Präzise. Ikonisch. Selbstbewusst. Schweizer Raster, massive Typografie, der Packshot als Ikone.', img: '/img/pack-hg-normal.jpg' },
+  { id: 'b', name: 'B — Food Culture', text: 'Magazin. Geschmack. Menschen. Redaktionelles Layout wie ein hochwertiges Food-Magazin.', img: '/img/fries-magenta.jpg' },
+  { id: 'c', name: 'C — World of Stedy', text: 'Filmisch. Emotional. International. Erzählt in Kapiteln mit den Gesichtern hinter dem Geschmack.', img: '/img/chef-holds-hg.jpg' },
+];
+const pages = [['ch', 'CH-Startseite'], ['br', 'BR-Produktbühne'], ['b2b', 'B2B-Einstieg (Global)']];
+---
+<Base title="stedy.com – Drei Designrichtungen (Prototyp)">
+  <main id="main" class="ov">
+    <header>
+      <img src="/img/logo-stedy.png" alt="Stedy" width="120" height="74" />
+      <h1>STEDY GLOBAL 2027 – drei Designrichtungen</h1>
+      <p>Klickbare Prototypen für Desktop und Mobile. Alle Bilder sind Stedy-Originale. Gelb markierte Zahlen und Aussagen sind noch zu bestätigen. Kundenampel und Formular laufen mit Testdaten und senden nichts.</p>
+    </header>
+    <div class="ov-grid">
+      {dirs.map((d) => (
+        <article>
+          <img src={d.img} alt="" loading="lazy" />
+          <h2>{d.name}</h2>
+          <p>{d.text}</p>
+          <ul>{pages.map(([p, l]) => <li><a href={`/prototype/${d.id}/${p}/`}>{l} →</a></li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </main>
+  <style>
+    .ov { --bg: #f4f1ea; --fg: #1a1a1a; max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; font-family: system-ui, sans-serif; }
+    .ov h1 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; margin: 1.5rem 0 .5rem; }
+    .ov header p { max-width: 48rem; line-height: 1.5; }
+    .ov-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .ov article { background: #fff; padding: 1.2rem; }
+    .ov article img { aspect-ratio: 4/3; width: 100%; object-fit: cover; background: #fff; }
+    .ov ul { list-style: none; padding: 0; } .ov li { padding: .4rem 0; border-top: 1px solid #ddd; } .ov li a { text-decoration: none; font-weight: 600; }
+  </style>
+</Base>

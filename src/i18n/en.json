@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Stedy HärdöpfelGwürz – The Taste of Switzerland",
+    "description": "The original Swiss potato seasoning from a family business in Weinfelden. For distributors, foodservice, retail and travel retail worldwide."
+  },
+  "nav": { "story": "Story", "product": "The Seasoning", "partners": "Partners", "travel": "Travel Retail", "contact": "Contact" },
+  "claim": "The Taste of Switzerland",
+  "hero": {
+    "kicker": "Swiss family business · Weinfelden",
+    "title": "One shake.\nPure Switzerland.",
+    "lead": "HärdöpfelGwürz is the potato seasoning Switzerland grew up with. Sprinkle it on fries, roast potatoes or wedges and taste why it is called the original.",
+    "ctaPrimary": "Become a partner",
+    "ctaSecondary": "Discover the seasoning"
+  },
+  "shake": {
+    "title": "Shake the Taste",
+    "text": "Golden, herbal and savoury: one shaker turns simple potatoes into something people talk about. In Switzerland it stands next to the salt.",
+    "uses": ["Fries", "Roast potatoes", "Wedges", "Rösti", "Vegetables", "Popcorn"]
+  },
+  "story": {
+    "kicker": "Our story",
+    "title": "Made by a family. Filled by hand. Every day.",
+    "text": "Stedy has been creating seasonings in Weinfelden, in eastern Switzerland, for more than four decades. HärdöpfelGwürz was once our biggest risk. Today it is our signature, and it is still freshly filled by hand every single day.",
+    "cta": "Read the full story"
+  },
+  "facts": {
+    "title": "Swiss facts, not promises",
+    "years": "years of family craftsmanship",
+    "since": "the original HärdöpfelGwürz since",
+    "stores": "stores in Switzerland carry Stedy",
+    "kg": "kg of seasoning made per year"
+  },
+  "free": { "title": "Clean recipe", "items": ["Gluten-free", "Lactose-free", "Palm oil-free", "Vegan"] },
+  "formats": {
+    "title": "One product. Three sizes.",
+    "text": "From the home kitchen to the professional kitchen.",
+    "hot": "Hot editions"
+  },
+  "partners": {
+    "kicker": "For business partners",
+    "title": "Bring the Taste of Switzerland to your market",
+    "text": "We are looking for partners who love great food as much as we do.",
+    "segments": [
+      { "id": "distributor", "title": "Distributors & importers", "text": "Exclusive market rights, launch support and original Swiss marketing material." },
+      { "id": "foodservice", "title": "Foodservice", "text": "Large formats for restaurants, snack bars and caterers. One shake makes the difference on every plate." },
+      { "id": "retail", "title": "Retail", "text": "A product with a story that sells itself on the shelf, with displays and tasting support." },
+      { "id": "travel", "title": "Travel retail & duty free", "text": "An authentic, affordable souvenir from Switzerland that travellers actually use at home." }
+    ]
+  },
+  "travel": {
+    "title": "A souvenir that comes home to the kitchen",
+    "text": "Swiss, light, unbreakable and used every day: HärdöpfelGwürz is made for airport shelves and gift shops."
+  },
+  "contact": {
+    "title": "Let's talk",
+    "text": "Tell us about your business. We reply within two working days.",
+    "segment": "I am interested as",
+    "company": "Company",
+    "country": "Country",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "consent": "I agree that Stedy stores my details to answer my request.",
+    "submit": "Send request",
+    "prototypeNote": "Prototype: this form is not connected yet."
+  },
+  "footer": {
+    "company": "Stedy Gwürz AG · Weinfelden · Switzerland",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "market": "Choose your country"
+  }
+}

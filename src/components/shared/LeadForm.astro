@@ -1,0 +1,72 @@
+---
+// Lead-Formular. Im Prototyp wird nichts gesendet; die Vorschau zeigt, was an Pipedrive ginge.
+// Produktion: POST /api/lead.php (Hostpoint) → Warteschlange → Pipedrive (Organisation, Person, Lead mit Label).
+const { dict, market, segments } = Astro.props;
+const c = dict.contact;
+---
+<form class="lead" data-market={market} novalidate>
+  <fieldset class="lead__seg">
+    <legend>{c.segment}</legend>
+    {segments.map((s, i) => (
+      <label><input type="radio" name="segment" value={s.id} checked={i === 0} /> <span>{s.title}</span></label>
+    ))}
+  </fieldset>
+  <div class="lead__grid">
+    <label>{c.company}<input name="company" required autocomplete="organization" /></label>
+    <label>{c.country}<input name="country" required autocomplete="country-name" /></label>
+    <label>{c.name}<input name="name" required autocomplete="name" /></label>
+    <label>{c.email}<input name="email" type="email" required autocomplete="email" /></label>
+    <label>{c.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
+    <label class="lead__full">{c.message}<textarea name="message" rows="4"></textarea></label>
+  </div>
+  <input class="lead__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <label class="lead__consent"><input type="checkbox" name="consent" required /> {c.consent}</label>
+  <button type="submit">{c.submit}</button>
+  <p class="lead__note">{c.prototypeNote}</p>
+  <pre class="lead__preview" hidden></pre>
+</form>
+
+<script>
+  document.querySelectorAll('form.lead').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const missing = ['company', 'country', 'name', 'email'].filter((k) => !String(fd.get(k) || '').trim());
+      if (!fd.get('consent')) missing.push('consent');
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      missing.forEach((k) => form.querySelector(`[name=${k}]`)?.setAttribute('aria-invalid', 'true'));
+      if (missing.length) return;
+      const payload = {
+        organization: { name: fd.get('company'), country: fd.get('country') },
+        person: { name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone') || null },
+        lead: { title: `${fd.get('company')} – ${fd.get('segment')}`, label: fd.get('segment'), source: `stedy.com/${form.dataset.market}` },
+        note: fd.get('message') || null,
+      };
+      const pre = form.querySelector('.lead__preview');
+      pre.hidden = false;
+      pre.textContent = 'Prototyp – würde an Pipedrive übergeben:\n' + JSON.stringify(payload, null, 2);
+    });
+  });
+</script>
+
+<style>
+  .lead { display: grid; gap: 1.2rem; }
+  .lead__seg { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lead__seg legend { font-weight: 700; margin-bottom: .6rem; }
+  .lead__seg label { cursor: pointer; }
+  .lead__seg input { position: absolute; opacity: 0; }
+  .lead__seg span { display: inline-block; padding: .55rem .9rem; border: 2px solid currentColor; font-size: .9rem; }
+  .lead__seg input:checked + span { background: var(--accent, #b30e5e); border-color: var(--accent, #b30e5e); color: var(--accent-fg, #fff); }
+  .lead__seg input:focus-visible + span { outline: 3px solid var(--focus, #e1b63b); outline-offset: 2px; }
+  .lead__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .lead__full { grid-column: 1 / -1; }
+  .lead label { display: grid; gap: .3rem; font-size: .82rem; font-weight: 600; }
+  .lead input:not([type=radio]):not([type=checkbox]), .lead textarea { font: inherit; font-size: 1rem; padding: .75rem; border: 2px solid currentColor; background: transparent; color: inherit; border-radius: 0; }
+  .lead [aria-invalid] { border-color: #c8102e !important; background: rgb(200 16 46 / .08) !important; }
+  .lead__consent { display: flex !important; gap: .6rem; align-items: start; font-weight: 400 !important; }
+  .lead__hp { position: absolute; left: -9999px; }
+  .lead button { justify-self: start; font: inherit; font-weight: 700; font-size: 1rem; padding: 1rem 1.6rem; border: 0; cursor: pointer; background: var(--accent, #b30e5e); color: var(--accent-fg, #fff); }
+  .lead__note { font-size: .75rem; opacity: .65; margin: 0; }
+  .lead__preview { font-size: .75rem; padding: 1rem; background: rgb(0 0 0 / .85); color: #9fe6a0; overflow: auto; white-space: pre-wrap; }
+  @media (max-width: 640px) { .lead__grid { grid-template-columns: 1fr; } }
+</style>

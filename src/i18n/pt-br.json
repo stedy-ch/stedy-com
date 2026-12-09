@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Stedy HärdöpfelGwürz – O sabor da Suíça",
+    "description": "O tempero suíço original para batatas, de uma empresa familiar em Weinfelden. Para distribuidores, food service, varejo e travel retail."
+  },
+  "nav": { "story": "História", "product": "O tempero", "partners": "Parceiros", "travel": "Travel Retail", "contact": "Contato" },
+  "claim": "O sabor da Suíça",
+  "hero": {
+    "kicker": "Empresa familiar suíça · Weinfelden",
+    "title": "Uma chacoalhada.\nSuíça de verdade.",
+    "lead": "HärdöpfelGwürz é o tempero de batata com que a Suíça cresceu. Polvilhe na batata frita, na batata assada ou na rústica e descubra por que ele é chamado de original.",
+    "ctaPrimary": "Quero ser parceiro",
+    "ctaSecondary": "Conheça o tempero"
+  },
+  "shake": {
+    "title": "Chacoalhe o sabor",
+    "text": "Dourado, com ervas e muito saboroso: um único pote transforma uma batata simples em assunto na mesa. Na Suíça, ele fica ao lado do sal.",
+    "uses": ["Batata frita", "Batata assada", "Batata rústica", "Rösti", "Legumes", "Pipoca"]
+  },
+  "story": {
+    "kicker": "Nossa história",
+    "title": "Feito por uma família. Envasado à mão. Todos os dias.",
+    "text": "Há mais de quatro décadas a Stedy cria temperos em Weinfelden, no leste da Suíça. O HärdöpfelGwürz já foi o nosso maior risco. Hoje é a nossa marca registrada e continua sendo envasado à mão, fresquinho, todos os dias.",
+    "cta": "Leia a história completa"
+  },
+  "facts": {
+    "title": "Fatos suíços, não promessas",
+    "years": "anos de tradição familiar",
+    "since": "o HärdöpfelGwürz original desde",
+    "stores": "lojas na Suíça vendem Stedy",
+    "kg": "kg de tempero produzidos por ano"
+  },
+  "free": { "title": "Receita limpa", "items": ["Sem glúten", "Sem lactose", "Sem óleo de palma", "Vegano"] },
+  "formats": {
+    "title": "Um produto. Três tamanhos.",
+    "text": "Da cozinha de casa à cozinha profissional.",
+    "hot": "Edições picantes"
+  },
+  "partners": {
+    "kicker": "Para parceiros comerciais",
+    "title": "Leve o sabor da Suíça para o seu mercado",
+    "text": "Procuramos parceiros que amam boa comida tanto quanto nós.",
+    "segments": [
+      { "id": "distributor", "title": "Distribuidores e importadores", "text": "Direitos de mercado, apoio no lançamento e material de marketing original da Suíça." },
+      { "id": "foodservice", "title": "Food service", "text": "Embalagens grandes para restaurantes, lanchonetes e bufês. Uma chacoalhada faz a diferença em cada prato." },
+      { "id": "retail", "title": "Varejo", "text": "Um produto com história, que vende sozinho na gôndola, com displays e degustações." },
+      { "id": "travel", "title": "Travel retail e duty free", "text": "Uma lembrança autêntica e acessível da Suíça, que o viajante usa de verdade em casa." }
+    ]
+  },
+  "travel": {
+    "title": "Uma lembrança que vai direto para a cozinha",
+    "text": "Suíço, leve, inquebrável e usado todos os dias: o HärdöpfelGwürz foi feito para as prateleiras de aeroportos e lojas de presentes."
+  },
+  "contact": {
+    "title": "Vamos conversar",
+    "text": "Conte-nos sobre a sua empresa. Respondemos em até dois dias úteis.",
+    "segment": "Tenho interesse como",
+    "company": "Empresa",
+    "country": "País",
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Telefone (opcional)",
+    "message": "Mensagem",
+    "consent": "Concordo que a Stedy armazene meus dados para responder à minha solicitação.",
+    "submit": "Enviar",
+    "prototypeNote": "Protótipo: este formulário ainda não está conectado."
+  },
+  "footer": {
+    "company": "Stedy Gwürz AG · Weinfelden · Suíça",
+    "privacy": "Privacidade",
+    "imprint": "Impressum",
+    "market": "Escolha seu país"
+  }
+}

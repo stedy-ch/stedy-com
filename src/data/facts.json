@@ -1,0 +1,9 @@
+{
+  "_doc": "Alle Fakten mit Quelle. status 'bestätigen' = darf erst nach Freigabe durch Stedy live.",
+  "facts": [
+    { "id": "years",   "value": "42+",      "source": "stedy.ch, Startseite (Dez 2026)", "status": "bestätigen" },
+    { "id": "since",   "value": "2006",     "source": "Verpackungs-Badge «S'Original seit 2006»", "status": "bestätigen" },
+    { "id": "stores",  "value": "5'215",    "source": "stedy.ch, Startseite (Dez 2026)", "status": "bestätigen" },
+    { "id": "kg",      "value": "478'000",  "source": "stedy.ch, Startseite (Dez 2026)", "status": "bestätigen" }
+  ]
+}

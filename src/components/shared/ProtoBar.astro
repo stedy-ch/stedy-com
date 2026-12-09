@@ -1,0 +1,13 @@
+---
+// Navigationsleiste nur für die Prototyp-Ansicht.
+const { dir, page } = Astro.props;
+const dirs = [['a', 'A Swiss Icon'], ['b', 'B Food Culture'], ['c', 'C World of Stedy']];
+const pages = [['ch', 'CH-Startseite'], ['br', 'BR-Produktbühne'], ['b2b', 'B2B-Einstieg']];
+---
+<nav class="proto-bar" aria-label="Prototyp-Navigation">
+  <a href="/prototype/">Übersicht</a>
+  <span>·</span>
+  {dirs.map(([d, l]) => <a href={`/prototype/${d}/${page}/`} aria-current={d === dir ? 'true' : undefined}>{l}</a>)}
+  <span>·</span>
+  {pages.map(([p, l]) => <a href={`/prototype/${dir}/${p}/`} aria-current={p === page ? 'true' : undefined}>{l}</a>)}
+</nav>

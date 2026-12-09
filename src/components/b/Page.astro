@@ -1,0 +1,267 @@
+---
+// Richtung B – FOOD CULTURE: Magazin. Geschmack. Menschen.
+// Redaktionelles Layout wie ein Food-Magazin: Titelseite, Inhaltsverzeichnis, Spalten, Initialen, Zitate.
+import CountrySwitch from '../shared/CountrySwitch.astro';
+import Kundenampel from '../shared/Kundenampel.astro';
+import LeadForm from '../shared/LeadForm.astro';
+import ShopLink from '../shared/ShopLink.astro';
+import ch from '../../data/ch.json';
+import facts from '../../data/facts.json';
+import { t, productsFor } from '../../lib/markets.js';
+const { page } = Astro.props;
+const base = '/prototype/b';
+const f = Object.fromEntries(facts.facts.map((x) => [x.id, x.value]));
+const market = page === 'br' ? 'pt-br' : 'en';
+const d = t(market);
+const hg = productsFor(market)[0];
+const current = page === 'ch' ? 'ch' : market;
+const issue = page === 'ch' ? 'Ausgabe 01 · Winter 2026/27' : page === 'br' ? 'Edição 01 · Verão 2027' : 'Issue 01 · Partners 2027';
+---
+<div class="b">
+  <header class="b-mast">
+    <div class="b-mast__top">
+      <span>{issue}</span>
+      <CountrySwitch current={current} base={base} />
+    </div>
+    <a href={`${base}/ch/`} class="b-mast__logo"><img src="/img/logo-stedy.png" alt="Stedy" width="170" height="105" /></a>
+    <nav aria-label="Hauptnavigation">
+      {page === 'ch'
+        ? <><a href="#gwuerz">Gwürz</a><a href="#kueche">Küche</a><a href="#menschen">Menschen</a><a href={`${base}/b2b/`}>Partner</a><a href="https://www.sofein.ch/">Shop ↗</a></>
+        : <><a href="#product">{d.nav.product}</a><a href="#story">{d.nav.story}</a><a href="#partners">{d.nav.partners}</a><a href="#contact">{d.nav.contact}</a></>}
+    </nav>
+  </header>
+
+  <main id="main">
+  <section class="b-cover">
+    <figure>
+      <img src={page === 'b2b' ? '/img/chef-holds-hg.jpg' : '/img/fries-magenta.jpg'} alt="" width="1600" height="900" />
+    </figure>
+    <div class="b-cover__text">
+      <p class="b-over">{page === 'ch' ? 'Titelgeschichte' : page === 'br' ? 'Matéria de capa' : 'Cover story'}</p>
+      <h1>{page === 'ch' ? <>Mehr Gwürz!<br /><em>Gut essen.</em></> : page === 'br' ? <>O sabor<br /><em>da Suíça.</em></> : <>Bring Switzerland<br /><em>to the table.</em></>}</h1>
+      <p class="b-deck">{page === 'ch' ? ch.heroLead : page === 'br' ? d.hero.lead : d.partners.text}</p>
+      <div class="b-cta">
+        {page === 'ch'
+          ? <><a class="b-btn" href="#gwuerz">Gwürz entdecken</a><a class="b-link" href={`${base}/b2b/`}>Partner werden →</a></>
+          : <><a class="b-btn" href="#contact">{d.hero.ctaPrimary}</a><a class="b-link" href="#product">{d.hero.ctaSecondary} →</a></>}
+      </div>
+    </div>
+  </section>
+
+  {page === 'ch' && (
+    <>
+      <section class="b-toc" aria-label="In dieser Ausgabe">
+        <h2>In dieser Ausgabe</h2>
+        <ol>
+          <li><a href="#gwuerz"><span>04</span> Die Bestseller, die in jede Küche gehören</a></li>
+          <li><a href="#kueche"><span>12</span> Ofenhärdöpfel, Rösti und mehr</a></li>
+          <li><a href="#menschen"><span>20</span> Weinfelden: Wo von Hand abgefüllt wird</a></li>
+          <li><a href="#finder"><span>28</span> Wo gibt's mis Gwürz?</a></li>
+        </ol>
+      </section>
+
+      <section id="gwuerz" class="b-sec b-products">
+        <header class="b-sec__head"><span>04</span><h2>Die Bestseller</h2></header>
+        <div class="b-products__grid">
+          {ch.bestsellers.map((p, i) => (
+            <article class={`b-prod b-prod--${i}`}>
+              <img src={p.image} alt={p.name} loading="lazy" />
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.text}</p>
+                <ShopLink href={p.shop} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="kueche" class="b-sec b-spread">
+        <figure><img src="/img/spice-pile.jpg" alt="HärdöpfelGwürz als Häufchen" loading="lazy" /><figcaption>Golden, würzig, kräftig: das HärdöpfelGwürz aus der Nähe.</figcaption></figure>
+        <div class="b-col">
+          <header class="b-sec__head"><span>12</span><h2>Küche</h2></header>
+          <p class="b-drop">Wer einmal Ofenhärdöpfel mit einem Schüttler HärdöpfelGwürz gegessen hat, versteht, warum es in so vielen Schweizer Küchen direkt neben dem Salz steht. Hier zeigen wir, wie es geht: einfache Rezepte, ehrliche Zutaten, keine Tricks.</p>
+          <ul class="b-recipes">
+            {ch.kitchen.map((k) => <li><a href="#"><strong>{k.title}</strong><span>{k.meta}</span></a></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="menschen" class="b-sec b-people">
+        <header class="b-sec__head"><span>20</span><h2>Menschen & Herkunft</h2></header>
+        <div class="b-people__grid">
+          <figure class="b-people__main"><img src="/img/factory-weinfelden.jpg" alt="Stedy in Weinfelden" loading="lazy" /><figcaption>Stedy Gwürz AG, Weinfelden TG</figcaption></figure>
+          <blockquote>«Das HärdöpfelGwürz war damals unser grösstes Risiko.»<cite>— sinngemäss aus dem Stedy-Video auf stedy.ch <span class="b-tbd">Wortlaut und Person bestätigen</span></cite></blockquote>
+          <figure class="b-people__side"><img src="/img/always-hungry.jpg" alt="Stedy-Fan im T-Shirt Always Hungry" loading="lazy" /><figcaption>Aus dem Stedy Hero Day. Person vor Livegang freigeben.</figcaption></figure>
+          <aside class="b-factbox">
+            <h3>In Zahlen</h3>
+            <dl>
+              <dt class="verify">{f.years}</dt><dd>Jahre Familienbetrieb</dd>
+              <dt class="verify">{f.stores}</dt><dd>Läden führen Stedy</dd>
+              <dt class="verify">{f.kg}</dt><dd>kg Gewürz pro Jahr</dd>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="b-sec b-trade">
+        <h2>{ch.trade.title}</h2>
+        <p>{ch.trade.text}</p>
+        <a class="b-btn" href={`${base}/b2b/`}>Partnergeschichten & Muster</a>
+      </section>
+
+      <div id="finder"><Kundenampel title="Wo gibt's mis Gwürz?" /></div>
+
+      <section class="b-sec b-world">
+        <h2>Stedy in der Welt</h2>
+        <p><a href={`${base}/b2b/`}>The Taste of Switzerland</a> · <a href={`${base}/br/`}>O sabor da Suíça</a> · <a href={`${base}/b2b/#travel`}>Travel Retail & Duty Free</a></p>
+      </section>
+    </>
+  )}
+
+  {page !== 'ch' && (
+    <>
+      <section id="product" class="b-sec b-spread">
+        <figure><img src="/img/spice-pile.jpg" alt="HärdöpfelGwürz" loading="lazy" /><figcaption>HärdöpfelGwürz · Weinfelden, Switzerland</figcaption></figure>
+        <div class="b-col">
+          <header class="b-sec__head"><span>01</span><h2>{d.shake.title}</h2></header>
+          <p class="b-drop">{d.shake.text}</p>
+          <ul class="b-tags">{d.shake.uses.map((u) => <li>{u}</li>)}</ul>
+        </div>
+      </section>
+
+      <section class="b-sec b-products">
+        <header class="b-sec__head"><span>02</span><h2>{d.formats.title}</h2></header>
+        <div class="b-products__grid">
+          {hg.formats.map((fm, i) => (
+            <article class={`b-prod b-prod--${i}`}><img src={fm.image} alt={`HärdöpfelGwürz ${fm.size}`} loading="lazy" /><div><h3>{fm.size}</h3></div></article>
+          ))}
+        </div>
+        <p class="b-small">{d.formats.text}</p>
+      </section>
+
+      <section id="story" class="b-sec b-people">
+        <header class="b-sec__head"><span>03</span><h2>{d.story.kicker}</h2></header>
+        <div class="b-people__grid">
+          <figure class="b-people__main"><img src="/img/factory-weinfelden.jpg" alt="Stedy, Weinfelden" loading="lazy" /></figure>
+          <blockquote>{d.story.title}</blockquote>
+          <p class="b-people__text">{d.story.text}</p>
+          <aside class="b-factbox">
+            <h3>{d.facts.title}</h3>
+            <dl>
+              <dt class="verify">{f.years}</dt><dd>{d.facts.years}</dd>
+              <dt class="verify">{f.since}</dt><dd>{d.facts.since}</dd>
+              <dt class="verify">{f.stores}</dt><dd>{d.facts.stores}</dd>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="partners" class="b-sec b-segs">
+        <header class="b-sec__head"><span>04</span><h2>{d.partners.title}</h2></header>
+        <div class="b-segs__cols">
+          {d.partners.segments.map((s) => <article id={s.id === 'travel' ? 'travel' : undefined}><h3>{s.title}</h3><p>{s.text}</p></article>)}
+        </div>
+        {page === 'b2b' && <p class="b-pull">{d.travel.title}. <span>{d.travel.text}</span></p>}
+      </section>
+
+      <section id="contact" class="b-sec b-contact">
+        <header class="b-sec__head"><span>05</span><h2>{d.contact.title}</h2></header>
+        <p>{d.contact.text}</p>
+        <LeadForm dict={d} market={market} segments={d.partners.segments} />
+      </section>
+    </>
+  )}
+  </main>
+
+  <footer class="b-foot">
+    <p>{page === 'ch' ? 'Stedy Gwürz AG · Weinfelden · Schweiz' : d.footer.company}</p>
+    <p><a href="#">Datenschutz</a> · <a href="#">Impressum</a></p>
+  </footer>
+</div>
+
+<style>
+  .b { --bg: #f5efe4; --fg: #1d1a16; --accent: #a3124f; --accent-fg: #fff; --mustard: #d9a521; --panel: #fffaf0; --panel-fg: #1d1a16; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --font-body: "Iowan Old Style", Georgia, serif; --font-ui: "Avenir Next", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  .b-mast { text-align: center; padding: .8rem clamp(1rem, 4vw, 3rem) 0; border-bottom: 3px double var(--fg); }
+  .b-mast__top { display: flex; justify-content: space-between; align-items: center; font: 500 .78rem/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
+  .b-mast__logo img { margin: .6rem auto; width: 150px; }
+  .b-mast nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 2rem; padding: .8rem 0; border-top: 1px solid var(--fg); font: 600 .85rem/1 var(--font-ui); letter-spacing: .12em; text-transform: uppercase; }
+  .b-mast nav a { text-decoration: none; }
+  .b-cover { display: grid; grid-template-columns: 1.35fr 1fr; min-height: 78vh; }
+  .b-cover figure { margin: 0; overflow: hidden; }
+  .b-cover figure img { width: 100%; height: 100%; object-fit: cover; }
+  .b-cover__text { padding: clamp(2rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--fg); }
+  .b-over { font: 700 .75rem/1 var(--font-ui); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  .b-cover h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .95; letter-spacing: -.02em; margin: .8rem 0 1.4rem; }
+  .b-cover h1 em { color: var(--accent); }
+  .b-deck { font-size: 1.25rem; line-height: 1.5; font-style: italic; max-width: 30rem; }
+  .b-cta { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
+  .b-btn { display: inline-block; padding: .95rem 1.5rem; background: var(--fg); color: var(--bg); text-decoration: none; font: 700 .85rem/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
+  .b-link { font: 700 .9rem/1 var(--font-ui); text-decoration: none; border-bottom: 2px solid var(--mustard); padding-bottom: .2rem; }
+  .b-toc { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 2.5rem clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); background: var(--mustard); }
+  .b-toc h2 { margin: 0; font-weight: 400; font-style: italic; font-size: 1.8rem; }
+  .b-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 2rem; }
+  .b-toc a { text-decoration: none; font-size: 1.15rem; display: flex; gap: .8rem; }
+  .b-toc span { font: 700 .9rem/1.6 var(--font-ui); }
+  .b-sec { padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem); }
+  .b-sec__head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--fg); margin-bottom: 2.5rem; padding-bottom: .8rem; }
+  .b-sec__head span { font: 700 .85rem/1 var(--font-ui); color: var(--accent); }
+  .b-sec__head h2 { margin: 0; font-weight: 400; font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -.01em; }
+  .b-products__grid { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto; gap: 2rem; }
+  .b-prod { background: #fff; display: grid; grid-template-columns: 1fr; }
+  .b-prod--0 { grid-row: span 2; }
+  .b-prod img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .b-prod--1 , .b-prod--2 { grid-template-columns: 1fr 1fr; align-items: center; }
+  .b-prod > div { padding: 1.2rem 1.5rem 1.5rem; }
+  .b-prod h3 { font-weight: 400; font-size: 1.9rem; margin: 0 0 .4rem; }
+  .b-prod p { margin: 0 0 1rem; line-height: 1.5; }
+  .b-prod .shoplink { font: 700 .85rem/1 var(--font-ui); }
+  .b-spread { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .b-spread figure { margin: 0; }
+  .b-spread figcaption, .b-people figcaption { font: italic .85rem/1.4 var(--font-body); margin-top: .5rem; opacity: .75; }
+  .b-drop { font-size: 1.2rem; line-height: 1.65; }
+  .b-drop::first-letter { float: left; font-size: 5.2rem; line-height: .8; padding: .35rem .6rem 0 0; color: var(--accent); }
+  .b-recipes { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .b-recipes a { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--fg); text-decoration: none; font-size: 1.3rem; }
+  .b-recipes span { font: 600 .75rem/2 var(--font-ui); text-transform: uppercase; letter-spacing: .08em; }
+  .b-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .b-tags li { font: 600 .8rem/1 var(--font-ui); padding: .5rem .8rem; border-radius: 999px; background: var(--fg); color: var(--bg); }
+  .b-people__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 3rem; }
+  .b-people__main { margin: 0; grid-row: span 2; }
+  .b-people__main img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  .b-people__side { margin: 0; }
+  .b-people__side img { aspect-ratio: 4/5; object-fit: cover; width: 100%; }
+  .b-people blockquote { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; font-style: italic; color: var(--accent); }
+  .b-people cite { display: block; margin-top: 1rem; font: 600 .85rem/1.3 var(--font-ui); font-style: normal; color: var(--fg); }
+  .b-people__text { font-size: 1.15rem; line-height: 1.6; margin: 0; }
+  .b-tbd { background: #ffe36b; padding: .1rem .3rem; font-size: .7rem; text-transform: uppercase; }
+  .b-factbox { background: var(--fg); color: var(--bg); padding: 1.5rem; }
+  .b-factbox h3 { margin: 0 0 1rem; font: 700 .75rem/1 var(--font-ui); letter-spacing: .15em; text-transform: uppercase; }
+  .b-factbox dl { margin: 0; }
+  .b-factbox dt { font-size: 2.6rem; color: var(--mustard); display: inline-block; }
+  .b-factbox dd { margin: 0 0 1rem; font-style: italic; }
+  .b-trade { background: var(--accent); color: #fff; text-align: center; }
+  .b-trade h2 { font-weight: 400; font-size: clamp(2rem, 5vw, 3.8rem); margin: 0 auto 1rem; max-width: 18ch; }
+  .b-trade p { font-size: 1.2rem; max-width: 38rem; margin: 0 auto 2rem; }
+  .b-trade .b-btn { background: #fff; color: var(--accent); }
+  .b-world { text-align: center; font-size: 1.3rem; }
+  .b-world h2 { font-weight: 400; font-style: italic; }
+  .b-segs__cols { columns: 2 22rem; column-gap: 3rem; column-rule: 1px solid var(--fg); }
+  .b-segs article { break-inside: avoid; margin-bottom: 1.8rem; }
+  .b-segs h3 { font-weight: 400; font-size: 1.7rem; margin: 0 0 .4rem; }
+  .b-segs p { line-height: 1.6; font-size: 1.1rem; margin: 0; }
+  .b-pull { margin-top: 2rem; padding-top: 2rem; border-top: 3px double var(--fg); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; color: var(--accent); }
+  .b-pull span { color: var(--fg); font-size: 1.1rem; display: block; margin-top: .6rem; font-style: italic; }
+  .b-small { font-style: italic; }
+  .b-contact { max-width: 60rem; margin: 0 auto; }
+  .b-contact form { font-family: var(--font-ui); }
+  .b-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem clamp(1rem, 4vw, 3rem); border-top: 3px double var(--fg); font: .85rem/1.4 var(--font-ui); }
+  @media (max-width: 860px) {
+    .b-cover, .b-spread, .b-people__grid, .b-toc, .b-products__grid { grid-template-columns: 1fr; }
+    .b-cover figure img { aspect-ratio: 4/3; }
+    .b-cover__text { border-left: 0; }
+    .b-toc ol { grid-template-columns: 1fr; }
+    .b-prod--0 { grid-row: auto; }
+    .b-people__main { grid-row: auto; }
+  }
+</style>

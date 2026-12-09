@@ -1,0 +1,36 @@
+---
+// Grundlayout. Prototypen sind immer noindex.
+const { title, description = '', lang = 'de-CH', theme = '', noindex = true, alternates = [] } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} class={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <link rel="icon" href="/img/logo-stedy.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <slot />
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { font-family: var(--font-body, system-ui, sans-serif); background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: inherit; }
+      .skip { position: absolute; left: -9999px; }
+      .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: #fff; color: #000; padding: .5rem 1rem; }
+      :focus-visible { outline: 3px solid var(--focus, #e1b63b); outline-offset: 3px; }
+      .verify { position: relative; }
+      .verify::after { content: 'zu bestätigen'; position: absolute; top: -.6rem; right: -.4rem; font: 600 .55rem/1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; background: #ffe36b; color: #000; padding: .2rem .3rem; }
+      .proto-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: center; padding: .45rem 1rem; font: 500 .75rem/1.2 system-ui, sans-serif; background: #111; color: #fff; }
+      .proto-bar a { color: #fff; opacity: .7; text-decoration: none; }
+      .proto-bar a[aria-current] { opacity: 1; font-weight: 700; text-decoration: underline; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+    </style>
+  </body>
+</html>
