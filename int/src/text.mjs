@@ -13,6 +13,6 @@ export function text(key, id, lang) {
   if (key === 'status') key = m.status;
   const offer = lang === 'ar' ? `\u2066${OFFER}\u2069` : OFFER;
   const n = (v) => new Intl.NumberFormat(LOCALE[lang]).format(v), km = n(m.km);
-  return esc(t[key].replace('{v}', offer).replace('{km}', km).replace('{a}', n(1000)).replace('{b}', n(250000)).replace('{from}', m.from[lang] || m.from.en).replace('{p}', m.place[lang] || m.place.en));
+  return esc(t[key].replace('{v}', offer).replace('{km}', km).replace('{a}', n(1000)).replace('{b}', n(250000)).replace('{from}', m.from[lang] || m.from.en).replace('{p}', m.place[lang] || (id === 'br' || id === 'usa' ? m.place.en : countryName(id, lang))));
 }
 export { MARKETS, T, LOCALE };
