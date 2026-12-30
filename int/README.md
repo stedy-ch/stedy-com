@@ -9,10 +9,10 @@ Statische Seite mit 3D-Streuer (three.js), 8 Länder plus weltweite Startseite, 
 ## Auf Hostpoint legen
 1. Subdomain int.stedy.ch mit eigenem Web-Ordner anlegen, SSL einschalten, PHP 8.1 oder neuer.
 2. Inhalt von `dist/` in den Web-Ordner kopieren (inklusive `.htaccess`).
-3. `config.example.php` als `int-lead-config.php` eine Ebene über dem Web-Ordner ablegen, Adressen und `salt` eintragen.
+3. `config.example.php` als `int-lead-config.php` zwei Ebenen über dem Web-Ordner (über `www/`) ablegen, Adressen und `salt` eintragen.
 4. Formular einmal mit einer Testbewerbung prüfen. Alle Bewerbungen liegen zusätzlich in `int-leads/leads.jsonl` neben der Konfiguration.
 
-**Vor dem Livegang:** `copy_all` in der Konfiguration ausfüllen und die Postfächer testen. br@stedy.com ist laut Valentin (30.12.2026) noch nicht eingerichtet.
+Online steht `npm run build -- --hidden` (`dist-hidden/`): Formular aktiv, für Suchmaschinen gesperrt. Alle Anfragen gehen an service@stedy.ch, der Betreff beginnt mit dem Land. br@stedy.com ist noch nicht eingerichtet.
 
 ## Untertitel
 `src/subs.mjs`, 8 Videos in 8 Sprachen. v11 und v09 sind mit den Untertiteln auf vorschau.stedy.ch/v15/fans.html abgeglichen; n02, n25, x06, t05 stammen von dort (t05 ab 0:06 geschnitten). v03 und v05: sinngemäss nach automatischer Mundart-Abschrift. Bitte im Original anhören:

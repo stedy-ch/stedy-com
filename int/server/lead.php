@@ -7,7 +7,7 @@ function out(int $code, array $body): never { http_response_code($code); echo js
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'method']);
 // Konfiguration liegt ausserhalb des Web-Ordners; Pfad per LEAD_CONFIG änderbar.
-$cfgFile = getenv('LEAD_CONFIG') ?: dirname(__DIR__) . '/int-lead-config.php';
+$cfgFile = getenv('LEAD_CONFIG') ?: dirname(__DIR__, 2) . '/int-lead-config.php';
 if (!is_file($cfgFile)) { error_log('lead.php: Konfiguration fehlt'); out(503, ['error' => 'config']); }
 $cfg = require $cfgFile;
 
@@ -57,12 +57,16 @@ if (file_put_contents("$dir/leads.jsonl", json_encode($row, JSON_UNESCAPED_UNICO
 // Kopie an die Zentrale (copy_all), damit nichts verloren geht, wenn ein Länderpostfach noch fehlt.
 $to = implode(', ', array_unique(array_filter([$cfg['recipients'][$d['market']] ?? $cfg['recipients']['default'], $cfg['copy_all'] ?? ''])));
 $one = fn(string $s): string => str_replace(["\r", "\n"], ' ', $s);
-$subject = mb_encode_mimeheader($one("[$grade] Lead {$d['country']}: {$d['company']} ({$d['sites']} Filialen, $kgDay kg/Tag)"), 'UTF-8');
+// Betreff beginnt immer mit dem Land auf Englisch (Wunsch Valentin: «brazil»), damit sich im Postfach danach filtern lässt.
+$land = ['br' => 'brazil', 'usa' => 'usa', 'cn' => 'china', 'de' => 'germany', 'dubai' => 'dubai', 'th' => 'thailand', 'ru' => 'russia', 'nl' => 'netherlands', 'global' => 'global'][$d['market']];
+$subject = mb_encode_mimeheader($one("$land | $grade | {$d['company']}"), 'UTF-8');
 $labels = ['company' => 'Firma', 'type' => 'Betrieb', 'sites' => 'Filialen', 'kg' => 'Kilo Pommes', 'per' => 'Zeitraum', 'name' => 'Name', 'role' => 'Funktion', 'email' => 'E-Mail', 'phone' => 'Telefon', 'city' => 'Ort', 'country' => 'Land', 'message' => 'Nachricht', 'market' => 'Länderseite', 'lang' => 'Sprache'];
 $d['per'] = ['day' => 'pro Tag', 'week' => 'pro Woche', 'month' => 'pro Monat'][$d['per']];
 $text = "Neue Bewerbung als Partnerbetrieb HärdöpfelGwürz\nEinstufung: $grade (" . ['A' => 'sehr interessant', 'B' => 'interessant', 'C' => 'klein'][$grade] . ")\nRund $kgDay kg Pommes pro Tag, das wären etwa " . number_format($kgDay * 1.5, 0, '.', "'") . " kg Gewürz pro Jahr (1 g auf 200 g Pommes, 300 Tage)\nEs wurde noch kein Streuer zugesagt.\n\n"; foreach ($labels as $k => $l) $text .= "$l: {$d[$k]}\n";
 if ($to) {
-  $sent = mail($to, $subject, $text, ['From' => $cfg['from'], 'Reply-To' => $d['email'], 'Content-Type' => 'text/plain; charset=utf-8', 'Content-Transfer-Encoding' => '8bit']);
+  // Absender auch im Umschlag setzen: stedy.ch hat DMARC «reject», ohne -f würde Google die Mail abweisen.
+  $adr = preg_match('/<([^<>]+)>/', $cfg['from'], $mm) ? $mm[1] : $cfg['from']; $env = filter_var($adr, FILTER_VALIDATE_EMAIL) ? "-f$adr" : '';
+  $sent = mail($to, $subject, $text, ['From' => $cfg['from'], 'Reply-To' => $d['email'], 'Content-Type' => 'text/plain; charset=utf-8', 'Content-Transfer-Encoding' => '8bit'], $env);
   if (!$sent) error_log('lead.php: Mail nicht versendet, Lead ist gespeichert');
 } else error_log('lead.php: keine Empfängeradresse für ' . $d['market']);
 out(200, ['ok' => true]);

@@ -38,5 +38,5 @@ test('Formular-Endpunkt prüft, speichert und bremst', async (t) => {
   assert.equal((await post({ ...ok, website: 'spam' })).status, 200); assert.ok(!existsSync(dir + '/d/leads.jsonl'), 'Bot nicht gespeichert');
   assert.equal((await post(ok)).status, 200); assert.equal((await post({ ...ok, market: 'nl' })).status, 200); assert.equal((await post(ok)).status, 429);
   const rows = rd(dir + '/d/leads.jsonl', 'utf8').trim().split('\n').map(JSON.parse); assert.equal(rows.length, 2); assert.equal(rows[0].message, 'Olá\nTudo'); assert.equal(rows[0].grade, 'A'); assert.equal(rows[0].kg_day, 600);
-  const mail = rd(dir + '/mail.txt', 'utf8'); assert.match(mail, /To: br@example.com, zentrale@example.com/); assert.match(mail, /To: team@example.com, zentrale@example.com/); assert.doesNotMatch(mail, /^Bcc:/m);
+  const mail = rd(dir + '/mail.txt', 'utf8'); assert.match(mail, /To: br@example.com, zentrale@example.com/); assert.match(mail, /To: team@example.com, zentrale@example.com/); assert.doesNotMatch(mail, /^Bcc:/m); assert.match(mail, /^Subject: brazil \| A \| /m, 'Betreff beginnt mit brazil');
 });
