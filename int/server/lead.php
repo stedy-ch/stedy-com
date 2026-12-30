@@ -54,7 +54,7 @@ $to = $cfg['recipients'][$d['market']] ?? $cfg['recipients']['default'];
 $one = fn(string $s): string => str_replace(["\r", "\n"], ' ', $s);
 $subject = mb_encode_mimeheader($one("Lead {$d['country']}: {$d['company']} ({$d['sites']} Standorte)"), 'UTF-8');
 $labels = ['company' => 'Firma', 'type' => 'Betrieb', 'sites' => 'Standorte', 'portions' => 'Portionen Pommes pro Tag', 'name' => 'Name', 'role' => 'Funktion', 'email' => 'E-Mail', 'phone' => 'Telefon', 'city' => 'Ort', 'country' => 'Land', 'message' => 'Nachricht', 'market' => 'Länderseite', 'lang' => 'Sprache'];
-$text = "Neue Bewerbung für einen Gratis-Streuer HärdöpfelGwürz\n\n"; foreach ($labels as $k => $l) $text .= "$l: {$d[$k]}\n";
+$text = "Neue Bewerbung für einen Gratis-Streuer HärdöpfelGwürz (1 Liter, 920 g)\n\n"; foreach ($labels as $k => $l) $text .= "$l: {$d[$k]}\n";
 if ($to) {
   $sent = mail($to, $subject, $text, ['From' => $cfg['from'], 'Reply-To' => $d['email'], 'Content-Type' => 'text/plain; charset=utf-8', 'Content-Transfer-Encoding' => '8bit']);
   if (!$sent) error_log('lead.php: Mail nicht versendet, Lead ist gespeichert');

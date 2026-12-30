@@ -69,7 +69,7 @@ export function drawBack(x, W, H, m, img) {
   // Fuss
   x.fillStyle = '#b10057'; x.fillRect(0, H * .845, W, H * .155); x.fillStyle = '#ffd100'; x.fillRect(0, H * .838, W, H * .012);
   const fit = (t, y, n, wght, col) => { do { x.font = `${wght} ${n}px ${F}, Bricolage, sans-serif`; n -= 2; } while (x.measureText(t).width > W * .92 && n > 20); x.fillStyle = col; x.fillText(t, W / 2, y); };
-  fit(m.desc, H * .895, 56, 700, '#fff'); x.direction = 'ltr'; fit('HärdöpfelGwürz®  ·  90 g  ·  Weinfelden, Switzerland', H * .955, 36, 600, '#ffd9ea');
+  fit(m.desc, H * .895, 56, 700, '#fff'); x.direction = 'ltr'; fit('HärdöpfelGwürz®  ·  Weinfelden, Switzerland', H * .955, 36, 600, '#ffd9ea');
 }
 
 /* ---------- Zutaten und Speisen als kleine 3D-Modelle (Radius rund 50) ---------- */
