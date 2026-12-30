@@ -26,3 +26,5 @@ Die Stimmen `img/say-*.mp3` sind Ausschnitte aus den Fan-Filmen x06, x04, n25 (g
 
 ## Fan-Wand
 `public/img/f/` enthält 48 Ausschnitte im Umriss des Original-Streuers von der Fan-Wand auf vorschau.stedy.ch/v15. Nur Bilder mit HärdöpfelGwürz.
+
+Foto Luiz Cesar: `public/img/luiz.jpg` (vorläufig, quadratisch, 480 px). Zum Austauschen nur diese Datei ersetzen und neu bauen.
