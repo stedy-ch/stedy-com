@@ -20,13 +20,16 @@ function render() {
   $('lang').replaceChildren(...[...new Set([m.lang, 'en', 'de'])].map((l) => new Option(NAMES[l], l, l === lang, l === lang)));
   $('chips').replaceChildren(...ids.filter((k) => k !== 'global').map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = countryName(k, lang); b.setAttribute('aria-pressed', k === id); b.onclick = () => go(k); return b; }));
   const ty = $('f-type'), v = ty.selectedIndex; ty.replaceChildren(...t.o.map((x, i) => new Option(x, T.en.o[i]))); ty.selectedIndex = Math.max(0, v);
-  all('[data-n]').forEach((e) => { e.textContent = nf().format(e.dataset.n) + '+'; }); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
+  all('[data-num]').forEach((e) => { e.textContent = nf().format(e.dataset.num === 'years' ? new Date().getFullYear() - 1980 : e.dataset.num); });
+  $('u-name').placeholder = t.uy; own(); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
   calc();
 }
+function own() { $('u-out').textContent = $('u-name').value.trim() || T[lang].uy; }
+$('u-name').addEventListener('input', () => { own(); $('f-company').value = $('u-name').value; });
 function go(next, l) {
   const changed = next !== id; id = next; lang = l || MARKETS[id].lang; if (changed) range();
   $('f-country').value = id === 'global' ? '' : countryName(id, lang);
-  render(); if (changed) api?.setMarket(backMarket());
+  render(); if (changed) api?.setMarket(backMarket()).then(() => api.poster($('tent')));
   if (preview) { try { history.replaceState(null, '', id === 'global' ? '#top' : '#' + id); } catch { /* egal */ } }
   else { const p = MARKETS[id].path, own = lang === MARKETS[id].lang; history.replaceState(null, '', new URL((p ? p + '/' : '') + (own ? '' : '?lang=' + lang), base)); }
 }
@@ -62,16 +65,20 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* Rahmen */
-const nav = document.querySelector('.nav'), fl = document.querySelector('.float'), boom = $('boom'), free = all('.benefits,.fans,.steps');
+const nav = document.querySelector('.nav'), fl = document.querySelector('.float'), boom = $('boom'), free = all('.yours,.benefits,.fans,.steps');
 const onScroll = () => { nav.classList.toggle('on', scrollY > 40); const r = boom.getBoundingClientRect(); boom.classList.toggle('foods', -r.top / Math.max(1, r.height - innerHeight) > .47); fl.classList.toggle('on', free.some((e) => { const f = e.getBoundingClientRect(); return f.top < innerHeight * .6 && f.bottom > innerHeight * .85; })); };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const vid = document.querySelector('video'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([x]) => (x.isIntersecting ? vid.play().catch(() => {}) : vid.pause()), { rootMargin: '200px' }).observe(vid);
 
+all('.vid').forEach((b) => b.addEventListener('click', () => {
+  all('.vids video').forEach((v) => v.pause()); const v = document.createElement('video');
+  Object.assign(v, { src: `${base}img/${b.dataset.v}.mp4`, poster: `${base}img/${b.dataset.v}.jpg`, controls: true, playsInline: true, autoplay: true }); b.replaceWith(v); v.focus();
+}));
 const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) lang = q;
 range(); $('f-country').value = id === 'global' ? '' : countryName(id, lang); render();
 try {
   api = await initScene({ canvas: $('gl'), base, slots: { hero: $('slot-hero'), turn: $('slot-turn'), boom: $('slot-boom'), boomTrack: boom }, tags: all('.tag'), onSide: (s) => { side = s; $('side').textContent = T[lang]['s' + s]; $('slot-turn').setAttribute('aria-label', `HärdöpfelGwürz. ${T[lang]['s' + s]}`); } });
-  await api.setMarket(backMarket(), false);
+  await api.setMarket(backMarket(), false); api.poster($('tent'));
   $('prev').onclick = () => api.step(1); $('next').onclick = () => api.step(-1);
   $('slot-turn').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') api.step(1); if (e.key === 'ArrowRight') api.step(-1); });
   root.dataset.ready = 1;

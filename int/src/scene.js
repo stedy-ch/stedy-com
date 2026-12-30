@@ -95,9 +95,11 @@ const MAKE = {
   cassava() { const m = mat('#fff', .6, { map: speckle('#e8bd58', ['#fff1c4', '#c98a2a', '#c98a2a', ...HERBS], 420) }), g = new THREE.Group(); for (let i = 0; i < 8; i++) { const s = stick(74 + rnd() * 26, 23, m); s.position.set((rnd() - .5) * 66, (rnd() - .5) * 26, (rnd() - .5) * 40); s.rotation.set((rnd() - .5) * .7, rnd() * 3, 1.2 + (rnd() - .5) * 1.1); g.add(s); } return g; },
   veg() { const c = mat('#f0761a', .45, { clearcoat: .3 }), gr = mat('#3f8f2c', .75), st = mat('#9ccb6a', .6), g = new THREE.Group(); const car = lathe([[0, -58], [4, -54], [10, -20], [15, 20], [17, 40], [12, 47], [0, 48]], c, 28); car.position.set(26, -4, 14); car.rotation.z = -.55; const top = lathe([[5, 0], [3, 22], [0, 24]], gr, 8); top.position.set(50, 36, 14); top.rotation.z = -.55; const br = new THREE.Group(); br.add(new THREE.Mesh(new THREE.CylinderGeometry(9, 12, 40, 14), st)); for (let i = 0; i < 26; i++) { const a = i * 2.4, r = Math.sqrt(i / 26) * 30, b = new THREE.Mesh(new THREE.IcosahedronGeometry(11 + rnd() * 4, 1), gr); b.position.set(Math.cos(a) * r, 30 - (r * r) / 55, Math.sin(a) * r); br.add(b); } br.position.set(-22, 0, 0); br.rotation.z = .2; g.add(car, top, br); return g; },
   chicken() { const m = mat('#fff', .32, { map: speckle('#b8651c', ['#dc9436', '#8a430f', '#e9b04a', ...HERBS], 520), clearcoat: .6 }), bone = mat('#f4ead6', .5), g = new THREE.Group(); g.add(lathe([[0, 50], [18, 47], [31, 32], [33, 14], [25, -8], [14, -26], [9, -36], [0, -37]], m, 44), lathe([[5, -34], [5, -58], [9, -63], [8, -69], [0, -70]], bone, 18)); g.rotation.z = -.7; return group(g); },
-  popcorn() { const m = mat('#fff4d2', .8), y = mat('#f1c23d', .6), g = new THREE.Group(); for (let i = 0; i < 9; i++) { const k = new THREE.Group(); for (let j = 0; j < 7; j++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(8 + rnd() * 5, 2), j ? m : y); s.position.set((rnd() - .5) * 20, (rnd() - .5) * 20, (rnd() - .5) * 20); k.add(s); } const a = i * 2.4, r = Math.sqrt(i / 9) * 44; k.position.set(Math.cos(a) * r, Math.sin(a) * r * .8, (rnd() - .5) * 26); g.add(k); } return g; },
+  shrimp() { const m = mat('#f58a4e', .35, { clearcoat: .6 }), l = mat('#ffd2b0', .4, { clearcoat: .5 }), tl = mat('#e2501f', .4, { side: THREE.DoubleSide }), g = new THREE.Group();
+    [[-22, 10, 0, .2], [24, 14, 12, 2.4], [2, -26, -8, 4.2]].forEach(([x, y, z, r]) => { const k = new THREE.Group(); for (let i = 0; i < 9; i++) { const a = i * .5, s = 14 - i * 1.05, b = new THREE.Mesh(new THREE.SphereGeometry(s, 24, 18), i % 2 ? l : m); b.scale.set(1.05, .74, 1); b.position.set(Math.cos(a) * 23, Math.sin(a) * 23, 0); b.rotation.z = a; k.add(b); }
+      for (const d of [-.45, .1, .6]) { const f = leaf(tl, 24, 6); f.position.set(Math.cos(4.5) * 23 + 9, Math.sin(4.5) * 23 + 5, 0); f.rotation.z = -1.2 + d; k.add(f); } k.position.set(x, y, z); k.rotation.set(.25, .3, r); k.scale.setScalar(1.05); g.add(k); }); return g; },
 };
-const RING1 = ['salt', 'paprika', 'onion', 'garlic', 'basil', 'rosemary'], RING2 = ['fries', 'potato', 'cassava', 'veg', 'chicken', 'popcorn'];
+const RING1 = ['salt', 'paprika', 'onion', 'garlic', 'basil', 'rosemary'], RING2 = ['fries', 'potato', 'cassava', 'veg', 'chicken', 'shrimp'];
 
 /* ---------- Szene ---------- */
 export async function initScene({ canvas, base, slots, tags, onSide }) {
@@ -220,5 +222,5 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   const step = (d) => { target = (Math.round(target / (Math.PI / 2)) + d) * (Math.PI / 2); };
   const goSide = (n) => { const q = Math.PI / 2, base0 = Math.round(target / q); let d = (((-n - base0) % 4) + 4) % 4; if (d === 3) d = -1; target = (base0 + d) * q; };
-  return { setMarket, step, goSide };
+  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { peaks }) };
 }

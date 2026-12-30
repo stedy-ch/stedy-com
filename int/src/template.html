@@ -32,6 +32,12 @@
   </div>
 </section>
 
+<section class="away" id="away">
+  <div class="wrap"><div><h2 data-t="ah"></h2><p class="lead" data-t="ap"></p></div>
+  <div class="signs"><p class="sign l"><b data-t="w1"></b><span data-t="w1b"></span></p><p class="sign r"><b data-t="w2"></b><span data-t="w2b"></span></p></div></div>
+  <img src="{{base}}img/table.jpg" alt="" width="2048" height="1152" loading="lazy">
+</section>
+
 <section class="turn" id="shaker">
   <div class="turn-in">
     <div class="turn-txt">
@@ -49,6 +55,14 @@
   </div>
 </section>
 
+<section class="yours" id="yours"><div class="wrap">
+  <div><h2 data-t="uh"></h2><p class="lead" data-t="up"></p><label class="name"><span class="sr" data-t="ul"></span><input id="u-name" maxlength="32" autocomplete="organization"></label></div>
+  <div class="set">
+    <div class="menu"><p class="mn" id="u-out"></p><p class="mm" data-t="um"></p><ul><li><b data-t="f1"></b><span data-t="uw"></span></li><li><b data-t="f3"></b><span data-t="uw"></span></li><li><b data-t="f6"></b><span data-t="uw"></span></li></ul><p class="mo"><img src="{{base}}img/logo.svg" alt="" width="70" height="42"><span data-t="name"></span></p></div>
+    <figure class="tent"><canvas id="tent" width="760" height="900" role="img"></canvas><figcaption data-t="ut"></figcaption></figure>
+  </div>
+</div></section>
+
 <section class="boom" id="boom"><div class="stage">
   <div class="boom-h a"><h2 data-t="xh"></h2><p data-t="xp"></p></div>
   <div class="boom-h b"><h2 data-t="yh"></h2><p data-t="yp"></p></div>
@@ -57,14 +71,6 @@
 </div></section>
 
 <section class="band"><div class="wrap"><h2 data-t="band"></h2><p class="lead" data-t="bandp"></p><a class="btn yel" href="#apply" data-t="cta"></a></div></section>
-
-<section class="benefits" id="benefits"><div class="wrap">
-  <h2 data-t="bh"></h2>
-  <div class="bgrid">
-    <div class="big"><video src="{{base}}img/fries.mp4" poster="{{base}}img/fries-poster.jpg" muted loop playsinline preload="none"></video><div><strong dir="ltr">+30 %</strong><p data-t="b0"></p><small data-t="b0s"></small></div></div>
-    <dl><div><dt data-t="b1h"></dt><dd data-t="b1p"></dd></div><div><dt data-t="b2h"></dt><dd data-t="b2p"></dd></div><div><dt data-t="b3h"></dt><dd data-t="b3p"></dd></div><div><dt data-t="b4h"></dt><dd data-t="b4p"></dd></div><div><dt data-t="b5h"></dt><dd data-t="b5p"></dd></div><div><dt data-t="b6h"></dt><dd data-t="b6p"></dd></div><div><dt data-t="b7h"></dt><dd data-t="b7p"></dd></div><div><dt data-t="b8h"></dt><dd data-t="b8p"></dd></div></dl>
-  </div>
-</div></section>
 
 <section class="calc" id="calc"><div class="wrap">
   <div><h2 data-t="ch"></h2><p class="lead" data-t="cp"></p>
@@ -79,12 +85,24 @@
 
 <section class="fans" id="fans"><div class="wrap">
   <h2 data-t="fh"></h2>
-  <ul class="nums"><li><strong data-n="900000">900 000+</strong><span data-t="k1"></span></li><li><strong data-n="3000">3 000+</strong><span data-t="k2"></span></li><li><strong><i data-star></i> ★</strong><span data-t="k3"></span></li><li><strong class="since" data-t="since"></strong><span data-t="k4"></span></li></ul>
+  <div class="grow"><div class="jars" aria-hidden="true"><figure><img src="{{base}}img/shaker.webp" alt=""><figcaption>2006</figcaption></figure><figure><img src="{{base}}img/shaker.webp" alt=""><figcaption data-t="g2"></figcaption></figure></div><div><h3 data-t="gh"></h3><p class="lead" data-t="gp"></p></div></div>
+  <ul class="nums"><li><strong><i data-num="years"></i> <small data-t="y"></small></strong><span data-t="k4"></span></li><li><strong><i data-num="900000"></i></strong><span data-t="k1"></span></li><li><strong><i data-num="20000"></i>+</strong><span data-t="k2"></span></li><li><strong><i data-star></i> ★</strong><span data-t="k3"></span></li></ul><p class="fine" data-t="kn"></p>
+  <h3 class="sub" data-t="vh"></h3><p class="lead" data-t="vp"></p>
+  <ul class="vids">{{vids}}</ul>
 </div>
   <div class="wall" id="wall" tabindex="0">{{fans}}</div>
-  <div class="wrap two"><blockquote><p>“<span data-t="q"></span>”</p><footer>Emanuel B., sofein.ch</footer></blockquote>
-  <div><h3 data-t="wh"></h3><ul class="where" dir="ltr"><li>Hallenstadion, Zürich</li><li>Stadion Letzigrund, Zürich</li><li>HC Davos</li><li>Chesa al Parc, St. Moritz</li><li>Hotel Jungfrau, Fiesch</li><li>Hotel Alpenblick, Kandersteg</li></ul></div></div>
+  <div class="wrap"><blockquote><p>“<span data-t="q"></span>”</p><footer>Emanuel B., sofein.ch</footer></blockquote>
+  <h3 class="sub" data-t="wh"></h3><p class="lead" data-t="wp"></p>
+  <ul class="logos">{{logos}}</ul></div>
 </section>
+
+<section class="benefits" id="benefits"><div class="wrap">
+  <h2 data-t="bh"></h2>
+  <div class="bgrid">
+    <div class="big"><video src="{{base}}img/fries.mp4" poster="{{base}}img/fries-poster.jpg" muted loop playsinline preload="none"></video><div><strong dir="ltr">+30 %</strong><p data-t="b0"></p><small data-t="b0s"></small></div></div>
+    <dl><div><dt data-t="b1h"></dt><dd data-t="b1p"></dd></div><div><dt data-t="b2h"></dt><dd data-t="b2p"></dd></div><div><dt data-t="b3h"></dt><dd data-t="b3p"></dd></div><div><dt data-t="b4h"></dt><dd data-t="b4p"></dd></div><div><dt data-t="b5h"></dt><dd data-t="b5p"></dd></div><div><dt data-t="b6h"></dt><dd data-t="b6p"></dd></div><div><dt data-t="b7h"></dt><dd data-t="b7p"></dd></div><div><dt data-t="b8h"></dt><dd data-t="b8p"></dd></div></dl>
+  </div>
+</div></section>
 
 <section class="steps"><div class="wrap"><h2 data-t="sh"></h2><ol><li><h3 data-t="s1h"></h3><p data-t="s1p"></p></li><li><h3 data-t="s2h"></h3><p data-t="s2p"></p></li><li><h3 data-t="s3h"></h3><p data-t="s3p"></p></li></ol></div></section>
 
