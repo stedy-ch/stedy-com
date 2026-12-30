@@ -1,0 +1,78 @@
+import { MARKETS, T, LOCALE, text, countryName } from './text.mjs';
+import { initScene } from './scene.js';
+const $ = (i) => document.getElementById(i), all = (s) => [...document.querySelectorAll(s)], B = document.body, root = document.documentElement;
+const base = new URL(B.dataset.base || './', location.href).href, preview = B.dataset.preview === '1';
+const NAMES = { en: 'English', de: 'Deutsch', pt: 'Português', nl: 'Nederlands', ru: 'Русский', zh: '中文', ar: 'العربية', th: 'ไทย' };
+let id = B.dataset.market, lang = B.dataset.lang, api = null, side = 0;
+const HASH = preview && location.hash.slice(1); if (HASH && MARKETS[HASH]) { id = HASH; lang = MARKETS[id].lang; }
+const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* egal */ } } };
+const nf = (o) => new Intl.NumberFormat(LOCALE[lang], o);
+const backMarket = () => ({ lang: MARKETS[id].lang, label: T[MARKETS[id].lang].label, desc: T[MARKETS[id].lang].desc });
+
+function render() {
+  const m = MARKETS[id], t = T[lang];
+  root.lang = LOCALE[lang].split('-u-')[0]; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; B.dataset.live = m.status === 'live' ? 1 : 0;
+  all('[data-t]').forEach((e) => { e.innerHTML = text(e.dataset.t, id, lang); });
+  $('side').textContent = t['s' + side]; $('slot-turn').setAttribute('aria-label', `HärdöpfelGwürz. ${t['s' + side]}`);
+  document.title = `HärdöpfelGwürz: ${t.name}`;
+  const ids = Object.keys(MARKETS);
+  $('country').replaceChildren(...ids.map((k) => new Option(countryName(k, lang), k, k === id, k === id)));
+  $('lang').replaceChildren(...[...new Set([m.lang, 'en', 'de'])].map((l) => new Option(NAMES[l], l, l === lang, l === lang)));
+  $('chips').replaceChildren(...ids.filter((k) => k !== 'global').map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = countryName(k, lang); b.setAttribute('aria-pressed', k === id); b.onclick = () => go(k); return b; }));
+  const ty = $('f-type'), v = ty.selectedIndex; ty.replaceChildren(...t.o.map((x, i) => new Option(x, T.en.o[i]))); ty.selectedIndex = Math.max(0, v);
+  all('[data-n]').forEach((e) => { e.textContent = nf().format(e.dataset.n) + '+'; }); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
+  calc();
+}
+function go(next, l) {
+  const changed = next !== id; id = next; lang = l || MARKETS[id].lang; if (changed) range();
+  $('f-country').value = id === 'global' ? '' : countryName(id, lang);
+  render(); if (changed) api?.setMarket(backMarket());
+  if (preview) { try { history.replaceState(null, '', id === 'global' ? '#top' : '#' + id); } catch { /* egal */ } }
+  else { const p = MARKETS[id].path, own = lang === MARKETS[id].lang; history.replaceState(null, '', new URL((p ? p + '/' : '') + (own ? '' : '?lang=' + lang), base)); }
+}
+$('country').onchange = (e) => go(e.target.value); $('lang').onchange = (e) => go(id, e.target.value);
+
+/* Rechner: Standorte exponentiell 1 bis 5000, damit auch Ketten passen */
+const sites = () => { const n = 5000 ** ($('r1').value / 100); return n < 20 ? Math.round(n) : n < 200 ? Math.round(n / 5) * 5 : Math.round(n / 50) * 50; };
+function range() { const m = MARKETS[id], r = $('r4'); r.min = m.step; r.max = m.max; r.step = m.step; r.value = m.extra; }
+function calc() {
+  const m = MARKETS[id], s = sites(), p = +$('r2').value, d = +$('r3').value, x = +$('r4').value, cur = { style: 'currency', currency: m.cur, currencyDisplay: 'narrowSymbol' };
+  $('o1').textContent = nf().format(s); $('o2').textContent = nf().format(p); $('o3').textContent = nf().format(d); $('o4').textContent = nf({ ...cur, minimumFractionDigits: m.step < 1 ? 2 : 0 }).format(x);
+  $('money').textContent = nf({ ...cur, maximumFractionDigits: 0 }).format(s * p * d * x); $('kg').textContent = nf().format(Math.round((s * p * d) / 1000));
+}
+['r1', 'r2', 'r3', 'r4'].forEach((r) => { $(r).oninput = calc; });
+$('take').addEventListener('click', () => { $('f-sites').value = sites(); $('f-portions').value = $('r2').value * sites(); });
+
+/* Formular */
+const form = $('form'), fields = () => [...form.elements].filter((e) => e.name && e.name !== 'website');
+const bad = (e) => !e.checkValidity() || (e.required && e.type !== 'checkbox' && !e.value.trim());
+form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') && !bad(e.target)) e.target.removeAttribute('aria-invalid'); store.set('lead', JSON.stringify(fields().map((f) => [f.name, f.type === 'checkbox' ? f.checked : f.value]))); });
+try { JSON.parse(store.get('lead') || '[]').forEach(([n, v]) => { const f = form.elements[n]; if (f && n !== 'country') f.type === 'checkbox' ? (f.checked = v) : (f.value = v); }); } catch { /* egal */ }
+form.addEventListener('submit', async (e) => {
+  e.preventDefault(); const err = $('err'), wrong = fields().filter((f) => { const b = bad(f); b ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return b; });
+  err.hidden = !wrong.length; if (wrong.length) { err.textContent = T[lang].err; wrong[0].focus(); return; }
+  const data = Object.fromEntries(new FormData(form)); data.market = id; data.lang = lang; data.consent = true;
+  if (preview) { delete data.website; $('payload').textContent = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n'); document.querySelector('.prev').hidden = false; }
+  else {
+    const btn = form.querySelector('button'); btn.disabled = true;
+    try { const r = await fetch(new URL('lead.php', base), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error(r.status); }
+    catch { err.textContent = T[lang].fail; err.hidden = false; btn.disabled = false; return; }
+  }
+  form.hidden = true; $('done').hidden = false; $('done').focus(); store.set('lead', '[]');
+});
+
+/* Rahmen */
+const nav = document.querySelector('.nav'), fl = document.querySelector('.float'), boom = $('boom'), free = all('.benefits,.fans,.steps');
+const onScroll = () => { nav.classList.toggle('on', scrollY > 40); const r = boom.getBoundingClientRect(); boom.classList.toggle('foods', -r.top / Math.max(1, r.height - innerHeight) > .47); fl.classList.toggle('on', free.some((e) => { const f = e.getBoundingClientRect(); return f.top < innerHeight * .6 && f.bottom > innerHeight * .85; })); };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const vid = document.querySelector('video'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([x]) => (x.isIntersecting ? vid.play().catch(() => {}) : vid.pause()), { rootMargin: '200px' }).observe(vid);
+
+const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) lang = q;
+range(); $('f-country').value = id === 'global' ? '' : countryName(id, lang); render();
+try {
+  api = await initScene({ canvas: $('gl'), base, slots: { hero: $('slot-hero'), turn: $('slot-turn'), boom: $('slot-boom'), boomTrack: boom }, tags: all('.tag'), onSide: (s) => { side = s; $('side').textContent = T[lang]['s' + s]; $('slot-turn').setAttribute('aria-label', `HärdöpfelGwürz. ${T[lang]['s' + s]}`); } });
+  await api.setMarket(backMarket(), false);
+  $('prev').onclick = () => api.step(1); $('next').onclick = () => api.step(-1);
+  $('slot-turn').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') api.step(1); if (e.key === 'ArrowRight') api.step(-1); });
+  root.dataset.ready = 1;
+} catch (e) { console.warn('3D nicht verfügbar', e); B.classList.add('no3d'); }

@@ -1,0 +1,13 @@
+<?php
+// Kopie als int-lead-config.php EINE EBENE ÜBER dem Web-Ordner von int.stedy.ch ablegen (nie im Repo, nie im Web-Ordner).
+return [
+  'origins' => ['https://int.stedy.ch'],
+  'from' => 'HärdöpfelGwürz <leads@example.com>',   // Absender bei Hostpoint, Domain mit SPF/DKIM
+  'recipients' => [                                  // E-Mail-Adressen von Valentin eintragen
+    'default' => '',
+    // 'br' => '', 'usa' => '', 'cn' => '', 'de' => '', 'dubai' => '', 'th' => '', 'ru' => '', 'nl' => '',
+  ],
+  'data_dir' => __DIR__ . '/int-leads',              // leads.jsonl: alle Bewerbungen als Sicherung
+  'per_hour' => 8,
+  'salt' => 'HIER-ZUFALL-EINSETZEN',
+];

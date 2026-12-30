@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="{{htmlLang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HärdöpfelGwürz: {{name}}</title>
+<meta name="claude:search" content="Lead page for Stedy HärdöpfelGwürz, the Swiss seasoning for fries. Restaurants pick a country, turn a 3D shaker whose back label changes per country, see benefits and apply for a free shaker. Alpine photo hero, pink and yellow brand colours.">
+<meta name="description" content="{{meta}}">
+{{head}}
+<link rel="icon" href="{{base}}img/logo.svg">
+<link rel="preload" href="{{base}}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}style.css">
+</head>
+<body data-base="{{base}}" data-market="{{market}}" data-lang="{{lang}}" data-preview="{{preview}}">
+<a class="skip" href="#apply" data-t="cta"></a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="logo" href="#top"><img src="{{base}}img/logo.svg" alt="Stedy" width="84" height="50"></a>
+  <nav><a href="#shaker" data-t="n1"></a><a href="#benefits" data-t="n2"></a><a href="#fans" data-t="n3"></a></nav>
+  <label class="pick"><span class="sr" data-t="country"></span><select id="country"></select></label>
+  <label class="pick lang"><span class="sr" data-t="language"></span><select id="lang"></select></label>
+  <a class="btn pink small" href="#apply" data-t="cta"></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="scene"><i class="sun"></i><img src="{{base}}img/scene.jpg" alt="" width="2048" height="1402" fetchpriority="high"><div class="slot" id="slot-hero"></div></div>
+  <div class="hero-txt">
+    <h1 data-t="label"></h1>
+    <p class="lead" data-t="hsub"></p>
+    <div class="act"><a class="btn pink" href="#apply" data-t="cta"></a><p class="note" data-t="ctan"></p></div>
+  </div>
+</section>
+
+<section class="turn" id="shaker">
+  <div class="turn-in">
+    <div class="turn-txt">
+      <h2 data-t="th"></h2>
+      <p class="lead" data-t="tp"></p>
+      <p class="q" id="pick-q" data-t="pick"></p>
+      <div class="chips" id="chips" role="group" aria-labelledby="pick-q"></div>
+      <p class="status" data-t="status"></p>
+    </div>
+    <div class="turn-stage">
+      <div class="slot" id="slot-turn" tabindex="0" role="img" data-aria="s0"></div>
+      <div class="ctl"><button id="prev" type="button" aria-label="←">←</button><p id="side" aria-live="polite" data-t="s0"></p><button id="next" type="button" aria-label="→">→</button></div>
+      <p class="hint" data-t="hint"></p>
+    </div>
+  </div>
+</section>
+
+<section class="boom" id="boom"><div class="stage">
+  <div class="boom-h a"><h2 data-t="xh"></h2><p data-t="xp"></p></div>
+  <div class="boom-h b"><h2 data-t="yh"></h2><p data-t="yp"></p></div>
+  <div class="slot" id="slot-boom"><span class="tag" data-t="i1"></span><span class="tag" data-t="i2"></span><span class="tag" data-t="i3"></span><span class="tag" data-t="i4"></span><span class="tag" data-t="i5"></span><span class="tag" data-t="i6"></span><span class="tag" data-t="f1"></span><span class="tag" data-t="f2"></span><span class="tag" data-t="f3"></span><span class="tag" data-t="f4"></span><span class="tag" data-t="f5"></span><span class="tag" data-t="f6"></span></div>
+  <p class="contains" data-t="xn"></p>
+</div></section>
+
+<section class="band"><div class="wrap"><h2 data-t="band"></h2><p class="lead" data-t="bandp"></p><a class="btn yel" href="#apply" data-t="cta"></a></div></section>
+
+<section class="benefits" id="benefits"><div class="wrap">
+  <h2 data-t="bh"></h2>
+  <div class="bgrid">
+    <div class="big"><video src="{{base}}img/fries.mp4" poster="{{base}}img/fries-poster.jpg" muted loop playsinline preload="none"></video><div><strong dir="ltr">+30 %</strong><p data-t="b0"></p><small data-t="b0s"></small></div></div>
+    <dl><div><dt data-t="b1h"></dt><dd data-t="b1p"></dd></div><div><dt data-t="b2h"></dt><dd data-t="b2p"></dd></div><div><dt data-t="b3h"></dt><dd data-t="b3p"></dd></div><div><dt data-t="b4h"></dt><dd data-t="b4p"></dd></div><div><dt data-t="b5h"></dt><dd data-t="b5p"></dd></div><div><dt data-t="b6h"></dt><dd data-t="b6p"></dd></div><div><dt data-t="b7h"></dt><dd data-t="b7p"></dd></div><div><dt data-t="b8h"></dt><dd data-t="b8p"></dd></div></dl>
+  </div>
+</div></section>
+
+<section class="calc" id="calc"><div class="wrap">
+  <div><h2 data-t="ch"></h2><p class="lead" data-t="cp"></p>
+    <div class="sliders">
+      <label><span data-t="c1"></span><output id="o1"></output><input type="range" id="r1" min="0" max="100" value="0"></label>
+      <label><span data-t="c2"></span><output id="o2"></output><input type="range" id="r2" min="20" max="1000" step="10" value="120"></label>
+      <label><span data-t="c3"></span><output id="o3"></output><input type="range" id="r3" min="50" max="365" step="5" value="300"></label>
+      <label><span data-t="c4"></span><output id="o4"></output><input type="range" id="r4"></label>
+    </div></div>
+  <div class="result"><strong id="money"></strong><p data-t="cr"></p><p class="kg"><b id="kg"></b> <span data-t="ck"></span></p><a class="btn yel" id="take" href="#apply" data-t="cc"></a><small data-t="cn"></small></div>
+</div></section>
+
+<section class="fans" id="fans"><div class="wrap">
+  <h2 data-t="fh"></h2>
+  <ul class="nums"><li><strong data-n="900000">900 000+</strong><span data-t="k1"></span></li><li><strong data-n="3000">3 000+</strong><span data-t="k2"></span></li><li><strong><i data-star></i> ★</strong><span data-t="k3"></span></li><li><strong class="since" data-t="since"></strong><span data-t="k4"></span></li></ul>
+</div>
+  <div class="wall" id="wall" tabindex="0">{{fans}}</div>
+  <div class="wrap two"><blockquote><p>“<span data-t="q"></span>”</p><footer>Emanuel B., sofein.ch</footer></blockquote>
+  <div><h3 data-t="wh"></h3><ul class="where" dir="ltr"><li>Hallenstadion, Zürich</li><li>Stadion Letzigrund, Zürich</li><li>HC Davos</li><li>Chesa al Parc, St. Moritz</li><li>Hotel Jungfrau, Fiesch</li><li>Hotel Alpenblick, Kandersteg</li></ul></div></div>
+</section>
+
+<section class="steps"><div class="wrap"><h2 data-t="sh"></h2><ol><li><h3 data-t="s1h"></h3><p data-t="s1p"></p></li><li><h3 data-t="s2h"></h3><p data-t="s2p"></p></li><li><h3 data-t="s3h"></h3><p data-t="s3p"></p></li></ol></div></section>
+
+<section class="apply" id="apply"><div class="wrap">
+  <div class="apply-txt"><h2 data-t="lh"></h2><p class="lead" data-t="lp"></p><p class="status" data-t="status"></p></div>
+  <form id="form" novalidate>
+    <label class="w"><span data-t="l1"></span><input id="f-company" name="company" required autocomplete="organization" maxlength="120"></label>
+    <label class="w"><span data-t="l2"></span><select id="f-type" name="type"></select></label>
+    <label><span data-t="l3"></span><input id="f-sites" name="sites" type="number" inputmode="numeric" min="1" max="100000" value="1" required></label>
+    <label><span data-t="l4"></span><input id="f-portions" name="portions" type="number" inputmode="numeric" min="1" max="1000000" required></label>
+    <label><span data-t="l5"></span><input id="f-name" name="name" required autocomplete="name" maxlength="120"></label>
+    <label><span data-t="l6"></span><input id="f-role" name="role" autocomplete="organization-title" maxlength="120"></label>
+    <label><span data-t="l7"></span><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="160" dir="ltr"></label>
+    <label><span data-t="l8"></span><input id="f-phone" name="phone" type="tel" required autocomplete="tel" maxlength="60" dir="ltr"></label>
+    <label><span data-t="l9"></span><input id="f-city" name="city" required autocomplete="address-level2" maxlength="120"></label>
+    <label><span data-t="l10"></span><input id="f-country" name="country" required autocomplete="country-name" maxlength="80"></label>
+    <label class="w"><span data-t="l11"></span><textarea id="f-msg" name="message" rows="3" maxlength="2000"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="w ck"><input id="f-consent" name="consent" type="checkbox" required><span><span data-t="lc"></span> <a href="https://www.stedy.ch/datenschutzerklarung" data-t="pv"></a></span></label>
+    <p class="w err" id="err" role="alert" hidden></p>
+    <button class="btn pink w" type="submit" data-t="send"></button>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h3 data-t="ok"></h3><p data-t="okp"></p><div class="prev" hidden><p data-t="prev"></p><pre id="payload" dir="ltr"></pre></div></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><img src="{{base}}img/logo.svg" alt="Stedy" width="100" height="60" loading="lazy"><p dir="ltr">Stedy Gwürz AG, Gaswerkstrasse 13, 8570 Weinfelden, Switzerland<br><a href="mailto:service@stedy.ch">service@stedy.ch</a> · <a href="tel:+41716551590">+41 71 655 15 90</a></p><p><a href="https://www.stedy.ch/impressum">Impressum</a> · <a href="https://www.stedy.ch/datenschutzerklarung" data-t="pv"></a></p></div></footer>
+<a class="btn pink float" href="#apply" data-t="cta"></a>
+<script type="module" src="{{base}}app.js"></script>
+</body>
+</html>

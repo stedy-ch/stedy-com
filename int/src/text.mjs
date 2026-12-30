@@ -1,0 +1,16 @@
+// Gemeinsame Textlogik für Build (SEO-HTML) und Browser (Länderwechsel ohne Neuladen).
+import { MARKETS, T, OFFER, DUBAI, LOCALE } from './i18n.mjs';
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export function countryName(id, lang) {
+  if (id === 'global') return T[lang].other; if (id === 'dubai') return DUBAI[lang];
+  return new Intl.DisplayNames([lang === 'pt' ? 'pt-BR' : lang === 'zh' ? 'zh-CN' : lang], { type: 'region' }).of(MARKETS[id].region);
+}
+// Liefert fertiges HTML für einen Textschlüssel
+export function text(key, id, lang) {
+  const m = MARKETS[id], t = T[lang];
+  if (key === 'label') return t.label.split('|').map((l) => `<span>${esc(l)}</span>`).join(' ');
+  if (key === 'status') key = m.status;
+  const offer = lang === 'ar' ? `\u2066${OFFER}\u2069` : OFFER;
+  return esc(t[key].replace('{v}', offer).replace('{p}', m.place[lang] || m.place.en));
+}
+export { MARKETS, T, LOCALE };

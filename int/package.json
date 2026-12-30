@@ -1,0 +1,9 @@
+{
+  "name": "stedy-int",
+  "private": true,
+  "type": "module",
+  "description": "int.stedy.ch – internationale Lead-Seite HärdöpfelGwürz",
+  "scripts": { "fonts": "bash fonts.sh", "build": "node build.mjs", "preview": "node build.mjs --preview", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "three": "0.185.0" },
+  "devDependencies": { "esbuild": "^0.27.0" }
+}
