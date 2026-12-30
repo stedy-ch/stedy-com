@@ -11,7 +11,7 @@
 <link rel="preload" href="{{base}}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}style.css">
 </head>
-<body data-base="{{base}}" data-market="{{market}}" data-lang="{{lang}}" data-preview="{{preview}}">
+<body data-base="{{base}}" data-market="{{market}}" data-lang="{{lang}}" data-preview="{{preview}}" data-nosend="{{nosend}}">
 <a class="skip" href="#apply" data-t="cta"></a>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="nav">
@@ -114,6 +114,7 @@
       <a class="btn wa" href="https://wa.me/5511983977998" target="_blank" rel="noopener" data-t="rw"></a>
       <p class="how" dir="ltr"><a href="tel:+5511983977998">+55 11 98397-7998</a><a href="mailto:br@stedy.com">br@stedy.com</a></p></aside></div>
   <form id="form" novalidate>
+    {{nos}}
     <label class="w"><span data-t="l1"></span><input id="f-company" name="company" required autocomplete="organization" maxlength="120"></label>
     <label class="w"><span data-t="l2"></span><select id="f-type" name="type"></select></label>
     <label><span data-t="l3"></span><input id="f-sites" name="sites" type="number" inputmode="numeric" min="1" max="100000" value="1" required></label>

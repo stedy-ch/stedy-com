@@ -2,7 +2,7 @@ import { MARKETS, T, LOCALE, text, countryName } from './text.mjs';
 import { initSay } from './say.mjs';
 import { initScene } from './scene.js';
 const $ = (i) => document.getElementById(i), all = (s) => [...document.querySelectorAll(s)], B = document.body, root = document.documentElement;
-const base = new URL(B.dataset.base || './', location.href).href, preview = B.dataset.preview === '1';
+const base = new URL(B.dataset.base || './', location.href).href, preview = B.dataset.preview === '1', nosend = B.dataset.nosend === '1';
 const NAMES = { en: 'English', de: 'Deutsch', pt: 'Português', nl: 'Nederlands', ru: 'Русский', zh: '中文', ar: 'العربية', th: 'ไทย' };
 let id = B.dataset.market, lang = B.dataset.lang, api = null, side = 0;
 const HASH = preview && location.hash.slice(1); if (HASH && MARKETS[HASH]) { id = HASH; lang = MARKETS[id].lang; }
@@ -57,7 +57,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault(); const err = $('err'), wrong = fields().filter((f) => { const b = bad(f); b ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return b; });
   err.hidden = !wrong.length; if (wrong.length) { err.textContent = T[lang].err; wrong[0].focus(); return; }
   const data = Object.fromEntries(new FormData(form)); data.market = id; data.lang = lang; data.consent = true;
-  if (preview) { delete data.website; $('payload').textContent = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n'); document.querySelector('.prev').hidden = false; }
+  if (nosend) { delete data.website; $('payload').textContent = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n'); document.querySelector('.prev').hidden = false; all('.done>[data-t]').forEach((e) => { e.hidden = true; }); }
   else {
     const btn = form.querySelector('button'); btn.disabled = true;
     try { const r = await fetch(new URL('lead.php', base), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (!r.ok) throw new Error(r.status); }

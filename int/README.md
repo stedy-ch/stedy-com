@@ -25,4 +25,4 @@ Statische Seite mit 3D-Streuer (three.js), 8 Länder plus weltweite Startseite, 
 Die Stimmen `img/say-*.mp3` sind Ausschnitte aus den Fan-Filmen x06, x04, n25 (gemessene Schnittstellen in `src/say.mjs`), bitte anhören.
 
 ## Fan-Wand
-`public/img/f/` enthält Ausschnitte von der Fan-Wand auf vorschau.stedy.ch/v15. Nur Bilder mit HärdöpfelGwürz.
+`public/img/f/` enthält 48 Ausschnitte im Umriss des Original-Streuers von der Fan-Wand auf vorschau.stedy.ch/v15. Nur Bilder mit HärdöpfelGwürz.
