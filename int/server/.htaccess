@@ -19,5 +19,5 @@ Header set Cache-Control "no-cache"
 AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
 </IfModule>
 AddType video/mp4 .mp4
-AddType audio/mp4 .m4a
+AddType audio/mpeg .mp3
 AddType font/woff2 .woff2

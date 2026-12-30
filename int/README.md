@@ -22,7 +22,7 @@ Statische Seite mit 3D-Streuer (three.js), 8 Länder plus weltweite Startseite, 
 
 ## QR-Code und Aussprache
 `public/img/qr.svg` führt auf `https://int.stedy.ch/say` (Seite `say/`, Sprache nach dem Gerät). Diese Adresse muss für immer bestehen bleiben, sobald Etiketten gedruckt sind. Vor dem Druck festlegen und Probedruck scannen.
-Die Stimmen `img/say-*.m4a` sind Ausschnitte aus den Fan-Filmen x06, x04, n25 (gemessene Schnittstellen in `src/say.mjs`), bitte anhören.
+Die Stimmen `img/say-*.mp3` sind Ausschnitte aus den Fan-Filmen x06, x04, n25 (gemessene Schnittstellen in `src/say.mjs`), bitte anhören.
 
 ## Fan-Wand
 `public/img/f/` enthält Ausschnitte von der Fan-Wand auf vorschau.stedy.ch/v15. Nur Bilder mit HärdöpfelGwürz.
