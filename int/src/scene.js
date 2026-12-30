@@ -190,7 +190,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
 
     // Körner
     emit = tilt > .93 && !shakeK ? 1 : shakeK > .85 ? (held ? clamp(energy) * 5 : 4) : 0;
-    const mouth = new THREE.Vector3(0, 330, 0).applyEuler(jar.rotation).multiplyScalar(kk).add(jar.position), floor = inB > .5 ? cur.y - cur.h * .52 : A.y - A.h * .5 - A.h * .32, vis = Math.max(heroK, turnK);
+    const mouth = new THREE.Vector3(0, 330, 0).applyEuler(jar.rotation).multiplyScalar(kk).add(jar.position), floor = inB > .5 ? cur.y - cur.h * .52 : A.y - A.h * .5 - A.h * (W <= 600 ? .04 : .32), vis = Math.max(heroK, turnK);
     if (burst > 0) burst = Math.max(0, burst - dt * 1.1);
     const wave = 1 - burst;
     for (let i = 0; i < N; i++) {
