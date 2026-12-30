@@ -16,7 +16,7 @@ Statische Seite mit 3D-Streuer (three.js), 8 Länder plus weltweite Startseite, 
 
 ## Untertitel
 `src/subs.mjs`, 4 Videos in 8 Sprachen, sinngemäss nach automatischer Mundart-Abschrift. Bitte im Original anhören:
-- v04 Südafrika: 0:08 «beim Öffnen», 0:32 «im Einsatz», 0:44 (ein Wort zur Bouillon weggelassen), 1:10 Name des «legendären» Gerichts.
+- v11 Studentin: 0:13 bis 0:23 (Aufschnitt, Raclette), 0:36 (ein Satz zu PET weggelassen), 0:43 «runde Dose», 1:01 bis 1:24 (Rückmeldungen der Bekannten).
 - v03 Kanada: 0:32 «ein Gewürz», 0:40 «raffle», 1:09 und 1:15 bis 1:28 (Vergleich mit herkömmlichen Gewürzen).
 - v09 Holland: 0:00 bis 0:13 (wer es wo kennengelernt hat), 0:25 (Anfang der Aufzählung weggelassen).
 - v05 Kinder: 0:14 «kocht es sich schneller», 0:26 letzter Satz.

@@ -46,7 +46,7 @@ en: {
   l3: 'Number of locations', l4: 'Portions of fries per day', l5: 'Your name', l6: 'Your role', l7: 'Business email', l8: 'Phone or WhatsApp', l9: 'City', l10: 'Country', l11: 'Anything we should know? (optional)',
   lc: 'Stedy may contact me about this request.', pv: 'Privacy', send: 'Apply for my free shaker', ok: 'Thank you! We’ll be in touch.', okp: 'Our contact for {p} will check your request and get back to you personally.', err: 'Please fill in the highlighted fields.', fail: 'That didn’t go through. Please try again or write to service@stedy.ch.', prev: 'Preview: nothing has been sent. This is what the finished page would pass on:',
   ah: 'Skip the flight.', ap: 'One bite of fries and your guests are up in the Alps. They stay at your table. You sell the trip, by the portion.', w1: 'Switzerland by plane', w1b: '{km} km from {from}', w2: 'Switzerland with HärdöpfelGwürz', w2b: 'one shake away', wp: 'A few of the Swiss names that work with Stedy.', vh: 'Real fans. Real words.', vp: 'In Swiss German, straight from the heart, with subtitles.', play: 'Play fan video',
-  v1: 'A second home in South Africa: friends there go wild for Stedy.', v2: 'Has to send it to a sister in Canada.', v3: 'Guests from Holland always ask what’s in the food.', v4: 'The kids shake it on everything, even pasta.',
+  v1: 'A student who never eats potatoes without it.', v2: 'Has to send it to a sister in Canada.', v3: 'Guests from Holland always ask what’s in the food.', v4: 'The kids shake it on everything, even pasta.',
   gh: 'From {a} kg to over {b} kg a year.', gp: 'HärdöpfelGwürz alone. One product. One original.', g2: 'today', y: 'years', kn: 'Daily users and professionals: Stedy’s own estimate.', uh: 'This is how it looks at your place', up: 'Type in the name of your restaurant.', ul: 'Name of your restaurant', uy: 'Your restaurant', um: 'Menu', uw: 'with HärdöpfelGwürz', ut: 'Table display',
 },
 de: {
@@ -79,7 +79,7 @@ de: {
   l3: 'Anzahl Standorte', l4: 'Portionen Pommes pro Tag', l5: 'Dein Name', l6: 'Deine Funktion', l7: 'Geschäftliche E-Mail', l8: 'Telefon oder WhatsApp', l9: 'Stadt', l10: 'Land', l11: 'Was sollten wir noch wissen? (freiwillig)',
   lc: 'Stedy darf mich zu dieser Anfrage kontaktieren.', pv: 'Datenschutz', send: 'Für den Gratis-Streuer bewerben', ok: 'Danke! Wir melden uns.', okp: 'Unsere Kontaktperson für {p} prüft deine Anfrage und meldet sich persönlich.', err: 'Bitte fülle die markierten Felder aus.', fail: 'Das hat nicht geklappt. Versuch es nochmals oder schreib an service@stedy.ch.', prev: 'Vorschau: Es wurde nichts gesendet. Das würde die fertige Seite weitergeben:',
   ah: 'Spar dir den Flug.', ap: 'Ein Bissen Pommes und deine Gäste stehen in den Alpen. Dabei sitzen sie bei dir am Tisch. Du verkaufst die Reise, Portion für Portion.', w1: 'Schweiz mit dem Flugzeug', w1b: '{km} km ab {from}', w2: 'Schweiz mit HärdöpfelGwürz', w2b: 'einmal streuen', wp: 'Einige der Schweizer Namen, die mit Stedy arbeiten.', vh: 'Echte Fans. Echte Worte.', vp: 'Auf Schweizerdeutsch, direkt von Herzen, mit Untertiteln.', play: 'Fan-Video abspielen',
-  v1: 'Zweites Zuhause in Südafrika: Die Freunde dort sind verrückt nach Stedy.', v2: 'Muss es der Schwester nach Kanada schicken.', v3: 'Gäste aus Holland fragen immer, womit gekocht wird.', v4: 'Die Kinder streuen es auf alles, sogar auf Nudeln.',
+  v1: 'Eine Studentin: Kartoffeln nie ohne HärdöpfelGwürz.', v2: 'Muss es der Schwester nach Kanada schicken.', v3: 'Gäste aus Holland fragen immer, womit gekocht wird.', v4: 'Die Kinder streuen es auf alles, sogar auf Nudeln.',
   gh: 'Von {a} kg auf über {b} kg pro Jahr.', gp: 'Nur HärdöpfelGwürz. Ein Produkt. Ein Original.', g2: 'heute', y: 'Jahre', kn: 'Tägliche Nutzer und Profis: Schätzung von Stedy.', uh: 'So sieht es bei dir aus', up: 'Tippe den Namen deines Restaurants ein.', ul: 'Name deines Restaurants', uy: 'Dein Restaurant', um: 'Speisekarte', uw: 'mit HärdöpfelGwürz', ut: 'Tischaufsteller',
 },
 pt: {
@@ -112,7 +112,7 @@ pt: {
   l3: 'Número de unidades', l4: 'Porções de batata por dia', l5: 'Seu nome', l6: 'Seu cargo', l7: 'E-mail comercial', l8: 'Telefone ou WhatsApp', l9: 'Cidade', l10: 'País', l11: 'Algo mais que devemos saber? (opcional)',
   lc: 'A Stedy pode entrar em contato comigo sobre este pedido.', pv: 'Privacidade', send: 'Pedir meu frasco grátis', ok: 'Obrigado! Entraremos em contato.', okp: 'Nosso contato para {p} vai analisar seu pedido e responder pessoalmente.', err: 'Preencha os campos destacados.', fail: 'Não foi possível enviar. Tente de novo ou escreva para service@stedy.ch.', prev: 'Prévia: nada foi enviado. Estes são os dados que a página pronta encaminharia:',
   ah: 'Dispense o voo.', ap: 'Uma mordida na batata frita e seus clientes estão nos Alpes, sem sair da sua mesa. Você vende a viagem, porção por porção.', w1: 'Suíça de avião', w1b: '{km} km desde {from}', w2: 'Suíça com HärdöpfelGwürz', w2b: 'é só polvilhar', wp: 'Alguns dos nomes suíços que trabalham com a Stedy.', vh: 'Fãs de verdade. Palavras de verdade.', vp: 'Em alemão suíço, direto do coração, com legendas.', play: 'Reproduzir vídeo de fã',
-  v1: 'Segunda casa na África do Sul: os amigos de lá adoram a Stedy.', v2: 'Precisa enviar para a irmã no Canadá.', v3: 'Visitas da Holanda sempre perguntam qual é o tempero.', v4: 'As crianças põem em tudo, até no macarrão.',
+  v1: 'Uma estudante: batata, nunca sem HärdöpfelGwürz.', v2: 'Precisa enviar para a irmã no Canadá.', v3: 'Visitas da Holanda sempre perguntam qual é o tempero.', v4: 'As crianças põem em tudo, até no macarrão.',
   gh: 'De {a} kg para mais de {b} kg por ano.', gp: 'Só de HärdöpfelGwürz. Um produto. Um original.', g2: 'hoje', y: 'anos', kn: 'Usuários diários e profissionais: estimativa da Stedy.', uh: 'Assim fica na sua casa', up: 'Digite o nome do seu restaurante.', ul: 'Nome do seu restaurante', uy: 'Seu restaurante', um: 'Cardápio', uw: 'com HärdöpfelGwürz', ut: 'Display de mesa',
 },
 nl: {
@@ -145,7 +145,7 @@ nl: {
   l3: 'Aantal vestigingen', l4: 'Porties friet per dag', l5: 'Je naam', l6: 'Je functie', l7: 'Zakelijk e-mailadres', l8: 'Telefoon of WhatsApp', l9: 'Stad', l10: 'Land', l11: 'Wat moeten we nog weten? (optioneel)',
   lc: 'Stedy mag contact met mij opnemen over deze aanvraag.', pv: 'Privacy', send: 'Mijn gratis strooier aanvragen', ok: 'Bedankt! We nemen contact op.', okp: 'Onze contactpersoon voor {p} bekijkt je aanvraag en reageert persoonlijk.', err: 'Vul de gemarkeerde velden in.', fail: 'Dat is niet gelukt. Probeer het opnieuw of mail naar service@stedy.ch.', prev: 'Voorbeeld: er is niets verzonden. Dit zou de echte pagina doorgeven:',
   ah: 'Laat die vlucht maar zitten.', ap: 'Eén hap friet en je gasten staan in de Alpen. Gewoon bij jou aan tafel. Jij verkoopt de reis, portie voor portie.', w1: 'Zwitserland met het vliegtuig', w1b: '{km} km vanaf {from}', w2: 'Zwitserland met HärdöpfelGwürz', w2b: 'één keer strooien', wp: 'Een paar Zwitserse namen die met Stedy werken.', vh: 'Echte fans. Echte woorden.', vp: 'In het Zwitserduits, recht uit het hart, met ondertitels.', play: 'Fanvideo afspelen',
-  v1: 'Een tweede thuis in Zuid-Afrika: de vrienden daar zijn gek op Stedy.', v2: 'Moet het opsturen naar een zus in Canada.', v3: 'Gasten uit Nederland vragen altijd wat erin zit.', v4: 'De kinderen strooien het overal op, zelfs op pasta.',
+  v1: 'Een studente: aardappelen nooit zonder HärdöpfelGwürz.', v2: 'Moet het opsturen naar een zus in Canada.', v3: 'Gasten uit Nederland vragen altijd wat erin zit.', v4: 'De kinderen strooien het overal op, zelfs op pasta.',
   gh: 'Van {a} kg naar meer dan {b} kg per jaar.', gp: 'Alleen HärdöpfelGwürz. Eén product. Eén origineel.', g2: 'nu', y: 'jaar', kn: 'Dagelijkse gebruikers en professionals: schatting van Stedy.', uh: 'Zo ziet het er bij jou uit', up: 'Typ de naam van je restaurant.', ul: 'Naam van je restaurant', uy: 'Jouw restaurant', um: 'Menukaart', uw: 'met HärdöpfelGwürz', ut: 'Tafelkaart',
 },
 ru: {
@@ -178,7 +178,7 @@ ru: {
   l3: 'Количество точек', l4: 'Порций фри в день', l5: 'Ваше имя', l6: 'Ваша должность', l7: 'Рабочий e-mail', l8: 'Телефон или WhatsApp', l9: 'Город', l10: 'Страна', l11: 'Что ещё нам важно знать? (необязательно)',
   lc: 'Stedy может связаться со мной по этой заявке.', pv: 'Конфиденциальность', send: 'Подать заявку', ok: 'Спасибо! Мы свяжемся с вами.', okp: 'Наш представитель проверит заявку и ответит вам лично.', err: 'Заполните выделенные поля.', fail: 'Не удалось отправить. Попробуйте ещё раз или напишите на service@stedy.ch.', prev: 'Предпросмотр: ничего не отправлено. Готовая страница передала бы следующее:',
   ah: 'Перелёт не нужен.', ap: 'Один кусочек картофеля фри, и ваши гости в Альпах. При этом они сидят за вашим столом. Вы продаёте путешествие порциями.', w1: 'В Швейцарию самолётом', w1b: '{km} км, если вы в городе {from}', w2: 'В Швейцарию с HärdöpfelGwürz', w2b: 'просто посыпьте', wp: 'Некоторые швейцарские компании, которые работают со Stedy.', vh: 'Настоящие фанаты. Настоящие слова.', vp: 'На швейцарском немецком, от всего сердца, с субтитрами.', play: 'Включить видео фаната',
-  v1: 'Второй дом в Южной Африке: друзья там в восторге от Stedy.', v2: 'Приходится отправлять сестре в Канаду.', v3: 'Гости из Голландии всегда спрашивают, что за приправа.', v4: 'Дети посыпают ей всё, даже макароны.',
+  v1: 'Студентка: картофель только с HärdöpfelGwürz.', v2: 'Приходится отправлять сестре в Канаду.', v3: 'Гости из Голландии всегда спрашивают, что за приправа.', v4: 'Дети посыпают ей всё, даже макароны.',
   gh: 'От {a} кг до более чем {b} кг в год.', gp: 'Только HärdöpfelGwürz. Один продукт. Один оригинал.', g2: 'сегодня', y: 'лет', kn: 'Ежедневные пользователи и профессионалы: оценка Stedy.', uh: 'Так это выглядит у вас', up: 'Введите название вашего ресторана.', ul: 'Название вашего ресторана', uy: 'Ваш ресторан', um: 'Меню', uw: 'с HärdöpfelGwürz', ut: 'Подставка на стол',
 },
 zh: {
@@ -211,7 +211,7 @@ zh: {
   l3: '门店数量', l4: '每天薯条份数', l5: '姓名', l6: '职位', l7: '工作邮箱', l8: '电话或 WhatsApp', l9: '城市', l10: '国家', l11: '还有什么需要告诉我们？（选填）',
   lc: 'Stedy 可就此申请与我联系。', pv: '隐私', send: '申请免费调料瓶', ok: '谢谢！我们会与您联系。', okp: '负责{p}的联系人将审核您的申请并亲自回复。', err: '请填写标出的字段。', fail: '发送失败。请重试或发邮件至 service@stedy.ch。', prev: '预览：未发送任何内容。正式页面将传递以下信息：',
   ah: '不用坐飞机。', ap: '一口薯条，客人仿佛置身阿尔卑斯山，其实就坐在您的店里。您卖的是一场旅行，一份一份地卖。', w1: '坐飞机去瑞士', w1b: '距{from} {km} 公里', w2: '用 HärdöpfelGwürz 去瑞士', w2b: '撒一下就到', wp: '与 Stedy 合作的部分瑞士品牌。', vh: '真实粉丝，真心话。', vp: '瑞士德语原声，发自内心，配有字幕。', play: '播放粉丝视频',
-  v1: '在南非有第二个家：那里的朋友为 Stedy 疯狂。', v2: '还得寄给在加拿大的姐妹。', v3: '荷兰来的客人总问用了什么调料。', v4: '孩子们什么都要撒，连意面也不放过。',
+  v1: '一位女学生：吃土豆绝少不了 HärdöpfelGwürz。', v2: '还得寄给在加拿大的姐妹。', v3: '荷兰来的客人总问用了什么调料。', v4: '孩子们什么都要撒，连意面也不放过。',
   gh: '从每年 {a} 公斤到超过 {b} 公斤。', gp: '仅 HärdöpfelGwürz 一款。一个产品，一个原创。', g2: '今天', y: '年', kn: '每日用户和专业厨师人数为 Stedy 估算。', uh: '在您店里是这样的', up: '输入您餐厅的名称。', ul: '您餐厅的名称', uy: '您的餐厅', um: '菜单', uw: '配 HärdöpfelGwürz', ut: '桌面展示牌',
 },
 ar: {
@@ -244,7 +244,7 @@ ar: {
   l3: 'عدد الفروع', l4: 'حصص البطاطس يوميًا', l5: 'الاسم', l6: 'المنصب', l7: 'البريد الإلكتروني للعمل', l8: 'الهاتف أو واتساب', l9: 'المدينة', l10: 'البلد', l11: 'هل هناك ما يجب أن نعرفه؟ (اختياري)',
   lc: 'أوافق على أن تتواصل معي Stedy بخصوص هذا الطلب.', pv: 'الخصوصية', send: 'اطلب عبوتي المجانية', ok: 'شكرًا! سنتواصل معك.', okp: 'سيراجع ممثلنا في {p} طلبك ويرد عليك شخصيًا.', err: 'يرجى ملء الحقول المحددة.', fail: 'تعذر الإرسال. حاول مرة أخرى أو راسلنا على service@stedy.ch.', prev: 'معاينة: لم يُرسل شيء. هذا ما ستمرره الصفحة النهائية:',
   ah: 'لا حاجة إلى الطائرة.', ap: 'قضمة واحدة من البطاطس المقلية وضيوفك في جبال الألب، وهم جالسون على طاولتك. أنت تبيع الرحلة، حصة بعد حصة.', w1: 'إلى سويسرا بالطائرة', w1b: '{km} كم من {from}', w2: 'إلى سويسرا مع HärdöpfelGwürz', w2b: 'رشّة واحدة تكفي', wp: 'بعض الأسماء السويسرية التي تعمل مع Stedy.', vh: 'معجبون حقيقيون. كلمات حقيقية.', vp: 'بالألمانية السويسرية، من القلب، مع ترجمة.', play: 'تشغيل فيديو المعجب',
-  v1: 'بيت ثانٍ في جنوب أفريقيا: الأصدقاء هناك مولعون بـ Stedy.', v2: 'ترسله إلى أختها في كندا.', v3: 'ضيوف من هولندا يسألون دائمًا عن سرّ الطعم.', v4: 'الأطفال يرشّونه على كل شيء، حتى المعكرونة.',
+  v1: 'طالبة لا تأكل البطاطس من دون HärdöpfelGwürz.', v2: 'ترسله إلى أختها في كندا.', v3: 'ضيوف من هولندا يسألون دائمًا عن سرّ الطعم.', v4: 'الأطفال يرشّونه على كل شيء، حتى المعكرونة.',
   gh: 'من {a} كغ إلى أكثر من {b} كغ سنويًا.', gp: 'من HärdöpfelGwürz وحده. منتج واحد. أصلي واحد.', g2: 'اليوم', y: 'عامًا', kn: 'المستخدمون اليوميون والمحترفون: تقدير Stedy.', uh: 'هكذا يبدو في مطعمك', up: 'اكتب اسم مطعمك.', ul: 'اسم مطعمك', uy: 'مطعمك', um: 'قائمة الطعام', uw: 'مع HärdöpfelGwürz', ut: 'بطاقة الطاولة',
 },
 th: {
@@ -277,7 +277,7 @@ th: {
   l3: 'จำนวนสาขา', l4: 'เฟรนช์ฟรายส์ต่อวัน (ที่)', l5: 'ชื่อของคุณ', l6: 'ตำแหน่ง', l7: 'อีเมลธุรกิจ', l8: 'โทรศัพท์หรือ WhatsApp', l9: 'เมือง', l10: 'ประเทศ', l11: 'มีอะไรอยากบอกเราไหม (ไม่บังคับ)',
   lc: 'ยินยอมให้ Stedy ติดต่อเกี่ยวกับคำขอนี้', pv: 'ความเป็นส่วนตัว', send: 'สมัครรับขวดฟรี', ok: 'ขอบคุณ! เราจะติดต่อกลับ', okp: 'ผู้ดูแลสำหรับ{p}จะตรวจสอบคำขอและตอบกลับด้วยตนเอง', err: 'กรุณากรอกช่องที่ไฮไลต์', fail: 'ส่งไม่สำเร็จ ลองอีกครั้งหรือเขียนถึง service@stedy.ch', prev: 'ตัวอย่าง: ยังไม่มีการส่งข้อมูล หน้าจริงจะส่งต่อข้อมูลนี้:',
   ah: 'ไม่ต้องขึ้นเครื่องบิน', ap: 'แค่คำเดียวของเฟรนช์ฟรายส์ ลูกค้าก็เหมือนอยู่บนเทือกเขาแอลป์ ทั้งที่นั่งอยู่ในร้านคุณ คุณขายการเดินทาง ทีละจาน', w1: 'ไปสวิตเซอร์แลนด์ด้วยเครื่องบิน', w1b: '{km} กม. จาก{from}', w2: 'ไปสวิตเซอร์แลนด์ด้วย HärdöpfelGwürz', w2b: 'แค่โรยครั้งเดียว', wp: 'ส่วนหนึ่งของแบรนด์สวิสที่ทำงานกับ Stedy', vh: 'แฟนตัวจริง คำพูดจริง', vp: 'ภาษาเยอรมันสวิส จากใจจริง พร้อมคำบรรยาย', play: 'เล่นวิดีโอแฟน',
-  v1: 'มีบ้านหลังที่สองในแอฟริกาใต้ เพื่อนๆ ที่นั่นคลั่งไคล้ Stedy', v2: 'ต้องส่งไปให้พี่น้องที่แคนาดา', v3: 'แขกจากฮอลแลนด์ถามเสมอว่าใส่อะไร', v4: 'เด็กๆ โรยทุกอย่าง แม้แต่พาสต้า',
+  v1: 'นักศึกษาที่กินมันฝรั่งต้องมี HärdöpfelGwürz เสมอ', v2: 'ต้องส่งไปให้พี่น้องที่แคนาดา', v3: 'แขกจากฮอลแลนด์ถามเสมอว่าใส่อะไร', v4: 'เด็กๆ โรยทุกอย่าง แม้แต่พาสต้า',
   gh: 'จากปีละ {a} กก. เป็นกว่า {b} กก.', gp: 'เฉพาะ HärdöpfelGwürz ผลิตภัณฑ์เดียว ต้นตำรับเดียว', g2: 'วันนี้', y: 'ปี', kn: 'จำนวนผู้ใช้รายวันและมืออาชีพเป็นการประมาณของ Stedy', uh: 'ที่ร้านคุณจะเป็นแบบนี้', up: 'พิมพ์ชื่อร้านของคุณ', ul: 'ชื่อร้านของคุณ', uy: 'ร้านของคุณ', um: 'เมนู', uw: 'กับ HärdöpfelGwürz', ut: 'ป้ายตั้งโต๊ะ',
 },
 };
