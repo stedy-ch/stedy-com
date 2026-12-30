@@ -17,6 +17,7 @@ export const LOCALE = { en: 'en-US', de: 'de-DE', pt: 'pt-BR', nl: 'nl-NL', ar: 
 
 export const T = {
 en: {
+  rk: 'Your contact in Brazil', rt: 'Country Director Brazil', rw: 'Message on WhatsApp',
   label: 'The Taste of|Switzerland', name: 'The Taste of Switzerland', desc: 'Swiss seasoning for fries', tag: 'Shake it on. You’re in Switzerland.',
   meta: 'HärdöpfelGwürz, the Swiss seasoning for fries. Restaurants and chains: apply for your free shaker.',
   n1: 'The shaker', n2: 'Benefits', n3: 'Fans', country: 'Country', language: 'Language', other: 'Worldwide',
@@ -47,6 +48,7 @@ en: {
   gh: 'From {a} kg to over {b} kg a year.', gp: 'HärdöpfelGwürz alone. One product. One original.', g2: 'today', y: 'years', kn: 'Daily users and professionals: Stedy’s own estimate.', uh: 'This is how it looks at your place', up: 'Type in the name of your restaurant.', ul: 'Name of your restaurant', uy: 'Your restaurant', um: 'Menu', uw: 'with HärdöpfelGwürz', ut: 'Table display',
 },
 de: {
+  rk: 'Dein Kontakt in Brasilien', rt: 'Country Director Brasilien', rw: 'Per WhatsApp schreiben',
   label: 'Der Geschmack|der Schweiz', name: 'Der Geschmack der Schweiz', desc: 'Schweizer Gewürz für Pommes', tag: 'Streu es drauf. Du bist in der Schweiz.',
   meta: 'HärdöpfelGwürz, das Schweizer Gewürz für Pommes. Restaurants und Ketten: jetzt für den Gratis-Streuer bewerben.',
   n1: 'Der Streuer', n2: 'Vorteile', n3: 'Fans', country: 'Land', language: 'Sprache', other: 'Weltweit',
@@ -77,6 +79,7 @@ de: {
   gh: 'Von {a} kg auf über {b} kg pro Jahr.', gp: 'Nur HärdöpfelGwürz. Ein Produkt. Ein Original.', g2: 'heute', y: 'Jahre', kn: 'Tägliche Nutzer und Profis: Schätzung von Stedy.', uh: 'So sieht es bei dir aus', up: 'Tippe den Namen deines Restaurants ein.', ul: 'Name deines Restaurants', uy: 'Dein Restaurant', um: 'Speisekarte', uw: 'mit HärdöpfelGwürz', ut: 'Tischaufsteller',
 },
 pt: {
+  rk: 'Seu contato no Brasil', rt: 'Diretor para o Brasil', rw: 'Chamar no WhatsApp',
   label: 'O Sabor|da Suíça', name: 'O Sabor da Suíça', desc: 'Tempero suíço para batata frita', tag: 'Polvilhou, chegou na Suíça.',
   meta: 'HärdöpfelGwürz, o tempero suíço para batata frita. Restaurantes e redes: peça seu frasco grátis.',
   n1: 'O tempero', n2: 'Vantagens', n3: 'Fãs', country: 'País', language: 'Idioma', other: 'Mundo todo',
@@ -107,6 +110,7 @@ pt: {
   gh: 'De {a} kg para mais de {b} kg por ano.', gp: 'Só de HärdöpfelGwürz. Um produto. Um original.', g2: 'hoje', y: 'anos', kn: 'Usuários diários e profissionais: estimativa da Stedy.', uh: 'Assim fica na sua casa', up: 'Digite o nome do seu restaurante.', ul: 'Nome do seu restaurante', uy: 'Seu restaurante', um: 'Cardápio', uw: 'com HärdöpfelGwürz', ut: 'Display de mesa',
 },
 nl: {
+  rk: 'Je contact in Brazilië', rt: 'Country Director Brazilië', rw: 'Stuur een WhatsApp',
   label: 'De Smaak van|Zwitserland', name: 'De Smaak van Zwitserland', desc: 'Zwitserse kruiden voor friet', tag: 'Strooi het erop. Je bent in Zwitserland.',
   meta: 'HärdöpfelGwürz, de Zwitserse kruidenmix voor friet. Restaurants en ketens: vraag je gratis strooier aan.',
   n1: 'De strooier', n2: 'Voordelen', n3: 'Fans', country: 'Land', language: 'Taal', other: 'Wereldwijd',
@@ -137,6 +141,7 @@ nl: {
   gh: 'Van {a} kg naar meer dan {b} kg per jaar.', gp: 'Alleen HärdöpfelGwürz. Eén product. Eén origineel.', g2: 'nu', y: 'jaar', kn: 'Dagelijkse gebruikers en professionals: schatting van Stedy.', uh: 'Zo ziet het er bij jou uit', up: 'Typ de naam van je restaurant.', ul: 'Naam van je restaurant', uy: 'Jouw restaurant', um: 'Menukaart', uw: 'met HärdöpfelGwürz', ut: 'Tafelkaart',
 },
 ru: {
+  rk: 'Ваш контакт в Бразилии', rt: 'Директор по Бразилии', rw: 'Написать в WhatsApp',
   label: 'Вкус|Швейцарии', name: 'Вкус Швейцарии', desc: 'Швейцарская приправа для картофеля фри', tag: 'Посыпь — и ты в Швейцарии.',
   meta: 'HärdöpfelGwürz — швейцарская приправа для картофеля фри. Рестораны и сети: оставьте заявку на бесплатную банку.',
   n1: 'Приправа', n2: 'Преимущества', n3: 'Фанаты', country: 'Страна', language: 'Язык', other: 'Весь мир',
@@ -167,6 +172,7 @@ ru: {
   gh: 'От {a} кг до более чем {b} кг в год.', gp: 'Только HärdöpfelGwürz. Один продукт. Один оригинал.', g2: 'сегодня', y: 'лет', kn: 'Ежедневные пользователи и профессионалы: оценка Stedy.', uh: 'Так это выглядит у вас', up: 'Введите название вашего ресторана.', ul: 'Название вашего ресторана', uy: 'Ваш ресторан', um: 'Меню', uw: 'с HärdöpfelGwürz', ut: 'Подставка на стол',
 },
 zh: {
+  rk: '您在巴西的联系人', rt: '巴西区总监', rw: '通过 WhatsApp 联系',
   label: '瑞士的|味道', name: '瑞士的味道', desc: '瑞士薯条调味料', tag: '轻轻一撒，仿佛置身瑞士。',
   meta: 'HärdöpfelGwürz，来自瑞士的薯条调味料。餐厅与连锁品牌：立即申请免费调料瓶。',
   n1: '产品', n2: '优势', n3: '粉丝', country: '国家', language: '语言', other: '全球',
@@ -197,6 +203,7 @@ zh: {
   gh: '从每年 {a} 公斤到超过 {b} 公斤。', gp: '仅 HärdöpfelGwürz 一款。一个产品，一个原创。', g2: '今天', y: '年', kn: '每日用户和专业厨师人数为 Stedy 估算。', uh: '在您店里是这样的', up: '输入您餐厅的名称。', ul: '您餐厅的名称', uy: '您的餐厅', um: '菜单', uw: '配 HärdöpfelGwürz', ut: '桌面展示牌',
 },
 ar: {
+  rk: 'جهة اتصالك في البرازيل', rt: 'المدير الإقليمي في البرازيل', rw: 'راسله عبر واتساب',
   label: 'طعم|سويسرا', name: 'طعم سويسرا', desc: 'توابل سويسرية للبطاطس المقلية', tag: 'رشّة واحدة وأنت في سويسرا.',
   meta: 'HärdöpfelGwürz، التوابل السويسرية للبطاطس المقلية. للمطاعم والسلاسل: اطلب عبوتك المجانية.',
   n1: 'العبوة', n2: 'المزايا', n3: 'المعجبون', country: 'البلد', language: 'اللغة', other: 'حول العالم',
@@ -227,6 +234,7 @@ ar: {
   gh: 'من {a} كغ إلى أكثر من {b} كغ سنويًا.', gp: 'من HärdöpfelGwürz وحده. منتج واحد. أصلي واحد.', g2: 'اليوم', y: 'عامًا', kn: 'المستخدمون اليوميون والمحترفون: تقدير Stedy.', uh: 'هكذا يبدو في مطعمك', up: 'اكتب اسم مطعمك.', ul: 'اسم مطعمك', uy: 'مطعمك', um: 'قائمة الطعام', uw: 'مع HärdöpfelGwürz', ut: 'بطاقة الطاولة',
 },
 th: {
+  rk: 'ผู้ติดต่อของคุณในบราซิล', rt: 'ผู้อำนวยการประจำประเทศบราซิล', rw: 'ส่งข้อความทาง WhatsApp',
   label: 'รสชาติแห่ง|สวิตเซอร์แลนด์', name: 'รสชาติแห่งสวิตเซอร์แลนด์', desc: 'ผงปรุงรสเฟรนช์ฟรายส์จากสวิส', tag: 'แค่โรย ก็เหมือนอยู่สวิส',
   meta: 'HärdöpfelGwürz ผงปรุงรสเฟรนช์ฟรายส์จากสวิตเซอร์แลนด์ ร้านอาหารและเชน: สมัครรับขวดฟรี',
   n1: 'ขวดปรุงรส', n2: 'ข้อดี', n3: 'แฟนๆ', country: 'ประเทศ', language: 'ภาษา', other: 'ทั่วโลก',

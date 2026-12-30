@@ -19,7 +19,7 @@ function arcCurve(n) {
   const len = L.at(-1);
   return { len, at: (u) => { const t = u === 1 ? len : (((u % 1) + 1) % 1) * len; let lo = 0, hi = L.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; L[m] <= t ? (lo = m) : (hi = m); } const k = (t - L[lo]) / (L[hi] - L[lo] || 1); return [lerp(pts[lo][0], pts[hi][0], k), lerp(pts[lo][1], pts[hi][1], k)]; } };
 }
-const CURVES = {}, curve = (n = 7) => (CURVES[n] ||= arcCurve(n)), ARC = curve(7);
+const CURVES = {}, curve = (n = 5) => (CURVES[n] ||= arcCurve(n)), ARC = curve(5);
 function loft(rings, u0 = 0, u1 = 1, seg = 128, caps = true) {
   const pos = [], uv = [], idx = [], v0 = rings[0].y, v1 = rings.at(-1).y;
   for (const r of rings) for (let i = 0; i <= seg; i++) {
@@ -40,36 +40,24 @@ function loft(rings, u0 = 0, u1 = 1, seg = 128, caps = true) {
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
-function spiceTexture() {
-  const t = canvasTex(1024, 1024, (x, w, h) => {
-    x.fillStyle = '#c99a0c'; x.fillRect(0, 0, w, h);
-    const cols = ['#e8bb1d', '#f2cc35', '#d9a50f', '#a87a08', '#f7dc6a', '#8f6a0a', '#e3ae14', '#fff0b0'];
-    for (let i = 0; i < 30000; i++) { x.fillStyle = cols[(rnd() * cols.length) | 0]; const s = 1 + rnd() * 4.5; x.fillRect(rnd() * w, rnd() * h, s, s * (.6 + rnd() * .7)); }
-    for (let i = 0; i < 2600; i++) { x.save(); x.translate(rnd() * w, rnd() * h); x.rotate(rnd() * 6.3); x.fillStyle = ['#4f5a17', '#6c7520', '#39430f', '#b5521a'][(rnd() * 4) | 0]; x.fillRect(0, 0, 3 + rnd() * 9, 1.5 + rnd() * 3); x.restore(); }
-  });
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
-}
-
 /* ---------- Rückseiten-Etikett pro Land ---------- */
 export function drawBack(x, W, H, m, img) {
   const F = getComputedStyle(document.documentElement).getPropertyValue('--f-' + m.lang).trim() || 'Bricolage';
-  const g = x.createLinearGradient(0, 0, 0, H * .7); g.addColorStop(0, '#0f52ae'); g.addColorStop(1, '#5aa3e6'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.drawImage(img.peaks, 0, H - W * .546 + 0, W, W * .546);
-  const fade = x.createLinearGradient(0, H - W * .546, 0, H - W * .4); fade.addColorStop(0, 'rgba(76,149,224,1)'); fade.addColorStop(1, 'rgba(76,149,224,0)'); x.fillStyle = fade; x.fillRect(0, H - W * .546, W, W * .16);
+  const ih = (W * img.swiss.height) / img.swiss.width, foot = H * .875; x.fillStyle = '#015bac'; x.fillRect(0, 0, W, H); x.drawImage(img.swiss, 0, foot - ih + H * .045, W, ih);
   // Schweizer Kreuz
-  const s = W * .23, cx = W / 2 - s / 2, cy = H * .055; x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
+  const s = W * .17, cx = W / 2 - s / 2, cy = H * .03; x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
   x.fillStyle = '#fff'; const a = s * .2, l = s * .64; x.fillRect(cx + (s - a) / 2, cy + (s - l) / 2, a, l); x.fillRect(cx + (s - l) / 2, cy + (s - a) / 2, l, a);
   // Name des Landes
   x.direction = m.lang === 'ar' ? 'rtl' : 'ltr'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
-  const words = m.label.split('|'), lh = m.lang === 'th' ? 1.35 : m.lang === 'ar' ? 1.25 : 1.02; let fs = 172;
+  const words = m.label.split('|'), lh = m.lang === 'th' ? 1.35 : m.lang === 'ar' ? 1.25 : 1.02; let fs = 164;
   const font = (n) => `800 ${n}px ${F}, Bricolage, sans-serif`;
-  for (; fs > 60; fs -= 4) { x.font = font(fs); if (words.every((t) => x.measureText(t).width < W * .87) && fs * lh * words.length < H * .37) break; }
-  const top = H * .47 - ((words.length - 1) * fs * lh) / 2;
+  for (; fs > 60; fs -= 4) { x.font = font(fs); if (words.every((t) => x.measureText(t).width < W * .92) && fs * lh * words.length < H * .25) break; }
+  const top = H * .285 - ((words.length - 1) * fs * lh) / 2;
   words.forEach((t, i) => { const y = top + i * fs * lh; x.shadowColor = 'rgba(8,30,70,.45)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.lineWidth = fs * .15; x.strokeStyle = '#b10057'; x.strokeText(t, W / 2, y); x.shadowColor = 'transparent'; x.fillStyle = '#fff'; x.fillText(t, W / 2, y); });
   // Fuss
-  x.fillStyle = '#b10057'; x.fillRect(0, H * .845, W, H * .155); x.fillStyle = '#ffd100'; x.fillRect(0, H * .838, W, H * .012);
+  x.fillStyle = '#b10057'; x.fillRect(0, foot, W, H - foot); x.fillStyle = '#ffd100'; x.fillRect(0, foot - H * .008, W, H * .01);
   const fit = (t, y, n, wght, col) => { do { x.font = `${wght} ${n}px ${F}, Bricolage, sans-serif`; n -= 2; } while (x.measureText(t).width > W * .92 && n > 20); x.fillStyle = col; x.fillText(t, W / 2, y); };
-  fit(m.desc, H * .895, 56, 700, '#fff'); x.direction = 'ltr'; fit('HärdöpfelGwürz®  ·  Weinfelden, Switzerland', H * .955, 36, 600, '#ffd9ea');
+  fit(m.desc, H * .918, 54, 700, '#fff'); x.direction = 'ltr'; fit('HärdöpfelGwürz®  ·  Weinfelden, Switzerland', H * .968, 32, 600, '#ffd9ea');
 }
 
 /* ---------- Zutaten und Speisen als kleine 3D-Modelle (Radius rund 50) ---------- */
@@ -110,25 +98,31 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .62;
   const sun = new THREE.DirectionalLight('#fff3dc', 2.1); sun.position.set(-.6, 1, 1.1); scene.add(sun, new THREE.HemisphereLight('#dcefff', '#caa968', .55));
 
-  const [front, left, right, peaks] = await Promise.all(['label-front', 'label-left', 'label-right', 'peaks'].map((n) => loadImg(`${base}img/${n}.jpg`)));
+  const [front, left, right, swiss, spiceImg] = await Promise.all(['label-front', 'label-left', 'label-right', 'back-swiss', 'spice'].map((n) => loadImg(`${base}img/${n}.jpg`)));
   const imgTex = (im) => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
 
   const jar = new THREE.Group(), spin = new THREE.Group(); jar.add(spin); scene.add(jar);
-  const spice = spiceTexture(); spice.repeat.set(4, 1.6);
-  const bodyRings = [[-317, 120], [-315, 129], [-308, 135], [-296, 138], [182, 138], [202, 135], [217, 127], [229, 113], [237, 101], [250, 99]].map(([y, w]) => ({ y, w }));
-  const filling = new THREE.Mesh(loft(bodyRings.map((r) => ({ y: r.y * .985, w: r.w - 7 }))), new THREE.MeshStandardMaterial({ map: spice, bumpMap: spice, bumpScale: 2.4, roughness: .85 }));
-  const shell = new THREE.Mesh(loft(bodyRings), new THREE.MeshPhysicalMaterial({ color: '#fff6d8', transparent: true, opacity: .2, roughness: .04, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.4, specularIntensity: 1, depthWrite: false }));
-  shell.renderOrder = 2; spin.add(filling, shell);
+  // Körper nach dem echten Packshot: Wülste über und unter der Etikette, runde Schultern, gelblich klarer Hals
+  const spice = imgTex(spiceImg); spice.wrapS = THREE.RepeatWrapping; spice.repeat.set(2, 1); spice.offset.x = .25;
+  const rings = (a) => a.map(([y, w]) => ({ y, w }));
+  const bodyRings = rings([[-317, 116], [-315, 126], [-309, 133], [-297, 138], [-284, 140], [-240, 140], [-232, 139], [-226, 136.4], [148, 136.4], [154, 139], [162, 140], [180, 139], [196, 136], [208, 130], [217, 121], [223, 111], [228, 103], [234, 100], [262, 99]]);
+  const fillRings = rings([[-313, 112], [-306, 126], [-292, 132], [-240, 133], [-226, 131], [148, 131], [162, 133], [182, 131], [198, 125], [206, 116], [208, 100]]);
+  const filling = new THREE.Mesh(loft(fillRings), new THREE.MeshStandardMaterial({ map: spice, bumpMap: spice, bumpScale: 1.6, roughness: .8, envMapIntensity: .5 }));
+  const shell = new THREE.Mesh(loft(bodyRings), new THREE.MeshPhysicalMaterial({ color: '#e6d94a', transparent: true, opacity: .2, roughness: .05, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.2, specularIntensity: 1, depthWrite: false }));
+  const neck = new THREE.Mesh(loft(rings([[205, 126], [212, 122], [219, 115], [225, 106], [230, 100], [262, 98]]), 0, 1, 96, false), new THREE.MeshPhysicalMaterial({ color: '#d8cf1e', transparent: true, opacity: .55, roughness: .08, envMapIntensity: 1.4, side: THREE.DoubleSide, depthWrite: false }));
+  shell.renderOrder = 2; neck.renderOrder = 1; spin.add(filling, shell, neck);
   // 1-Liter-Streuer (920 g), Masse in mm: Etikette 160 x 106 (35 / 90 / 35), Rückseiten-Etikett 80 breit
-  const mm = 635 / 186, per = ARC.len * 138, wf = (90 * mm) / per, ws = (35 * mm) / per, wb = (80 * mm) / per, ly = [{ y: -220, w: 139.3 }, { y: 142, w: 139.3 }];
+  const mm = 635 / 186, per = ARC.len * 137.4, wf = (82 * mm) / per, ws = (39 * mm) / per, wb = (80 * mm) / per, ly = [{ y: -220, w: 137.4 }, { y: 142, w: 137.4 }];
   const lab = (t) => new THREE.MeshPhysicalMaterial({ map: t, roughness: .42, clearcoat: .25, clearcoatRoughness: .35, envMapIntensity: .55, side: THREE.DoubleSide });
   const backC = document.createElement('canvas'); backC.width = 1024; backC.height = Math.round((1024 * 362) / (wb * per)); const backT = new THREE.CanvasTexture(backC); backT.colorSpace = THREE.SRGBColorSpace; backT.anisotropy = 8;
   const panels = [[-wf / 2, wf / 2, imgTex(front), [0, 0, 1]], [wf / 2, wf / 2 + ws, imgTex(right), [1, 0, 0]], [.5 - wb / 2, .5 + wb / 2, backT, [0, 0, -1]], [1 - wf / 2 - ws, 1 - wf / 2, imgTex(left), [-1, 0, 0]]].map(([a, b, t, n]) => { const m = new THREE.Mesh(loft(ly, a, b, 48, false), lab(t)); m.userData.n = n; spin.add(m); return m; });
   // Deckel
   const pink = new THREE.MeshPhysicalMaterial({ color: '#d92f73', roughness: .36, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .7 });
-  const lid = new THREE.Group(), L = (r) => new THREE.Mesh(loft(r.map(([y, w]) => ({ y, w, n: 6 }))), pink);
-  lid.add(L([[-72, 152], [-70, 156], [-64, 157], [44, 153], [46, 151]]), L([[47, 151], [49, 154], [58, 152], [67, 146], [72, 136], [73, 120]]));
-  const thumb = new THREE.Mesh(new THREE.BoxGeometry(108, 13, 12), pink); thumb.position.set(0, 52, 149); lid.add(thumb); lid.scale.set(102 / 155, 79 / 145, 102 / 155); spin.add(lid);
+  const lid = new THREE.Group(), L = (r) => new THREE.Mesh(loft(r.map(([y, w]) => ({ y, w, n: 4.5 }))), pink);
+  // Kranz mit Grat, darüber die Klappe mit runder Kuppe
+  lid.add(L([[-40, 100], [-40, 104.5], [-37, 105.5], [-20, 104.5], [9, 103], [11, 101.5]]), L([[12, 101.5], [14, 103], [22, 102.6], [29, 100], [34, 95], [37.5, 86], [39.5, 70], [40, 40]]));
+  // Griffmulde vorne
+  const thumb = new THREE.Mesh(warp(new THREE.BoxGeometry(76, 5, 7, 24, 1, 1), (v) => { v.y -= 5 * (1 - (v.x / 38) ** 2); }), pink); thumb.position.set(0, 13, 101.5); lid.add(thumb); spin.add(lid);
 
   // Schwebende Zutaten und Speisen
   const things = [...RING1, ...RING2].map((k, i) => { const g = MAKE[k](), h = group(g); h.visible = false; scene.add(h); return { g, h, ring: i < 6 ? 0 : 1, a: ((i % 6) / 6) * Math.PI * 2, sp: .25 + rnd() * .35, tag: tags[i] }; });
@@ -145,7 +139,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     market = m; const fam = getComputedStyle(document.documentElement).getPropertyValue('--f-' + m.lang).trim();
     await Promise.all([document.fonts.load(`800 60px ${fam}`, m.label + m.desc), document.fonts.load('800 60px Bricolage', 'Aä')]).catch(() => {});
     if (market !== m) return;
-    const paint = () => { drawBack(backC.getContext('2d'), backC.width, backC.height, m, { peaks }); backT.needsUpdate = true; };
+    const paint = () => { drawBack(backC.getContext('2d'), backC.width, backC.height, m, { swiss }); backT.needsUpdate = true; };
     if (!animate || reduce) { paint(); return; }
     swapped = false; setMarket.paint = paint; burst = 1; target = Math.PI * (2 * Math.round(target / (2 * Math.PI)) + 3); // eine ganze Drehung, endet auf der Rückseite
     setMarket.mid = yaw + (target - yaw) * .45;
@@ -178,8 +172,8 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     jar.rotation.set(lerp(.05, .16, turnK) + e1 * .12, 0, -(-.1 * heroK) + tilt * 2.25 + (foods > .5 ? Math.sin(T * 1.6) * .06 : 0));
     spin.rotation.y = turnK > .02 || inC > 0 ? lerp(-.35 * heroK, yaw, clamp(inB * 1.4)) + inC * (prog * 1.6 - .5) : lerp(-.35, 0, tilt);
     // Explosionsansicht
-    lid.position.y = 277 + e1 * 190; lid.rotation.y = e1 * 1.1; lid.rotation.z = e1 * .16;
-    panels.forEach((p) => { const [a, , c] = p.userData.n; p.position.set(a * e1 * (W < 760 ? 70 : 150), 0, c * e1 * 150); }); shell.position.y = -e1 * 18; filling.position.y = -e1 * 18;
+    lid.position.y = 278 + e1 * 190; lid.rotation.y = e1 * 1.1; lid.rotation.z = e1 * .16;
+    panels.forEach((p) => { const [a, , c] = p.userData.n; p.position.set(a * e1 * (W < 760 ? 70 : 150), 0, c * e1 * 150); }); shell.position.y = -e1 * 18; filling.position.y = neck.position.y = -e1 * 18;
 
     // Zutaten / Speisen
     const wide = Math.min(C.w, W), rx = Math.min(wide * .39, 470), ry = C.h * (wide < 700 ? .39 : .35), sz = clamp(Math.min(rx / 300, C.h / 520), .5, 1.3);
@@ -222,5 +216,5 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   const step = (d) => { target = (Math.round(target / (Math.PI / 2)) + d) * (Math.PI / 2); };
   const goSide = (n) => { const q = Math.PI / 2, base0 = Math.round(target / q); let d = (((-n - base0) % 4) + 4) % 4; if (d === 3) d = -1; target = (base0 + d) * q; };
-  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { peaks }) };
+  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { swiss }) };
 }

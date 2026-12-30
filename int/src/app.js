@@ -11,7 +11,7 @@ const backMarket = () => ({ lang: MARKETS[id].lang, label: T[MARKETS[id].lang].l
 
 function render() {
   const m = MARKETS[id], t = T[lang];
-  root.lang = LOCALE[lang].split('-u-')[0]; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; B.dataset.live = m.status === 'live' ? 1 : 0;
+  root.lang = LOCALE[lang].split('-u-')[0]; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; B.dataset.live = m.status === 'live' ? 1 : 0; B.dataset.market = id;
   all('[data-t]').forEach((e) => { e.innerHTML = text(e.dataset.t, id, lang); });
   $('side').textContent = t['s' + side]; $('slot-turn').setAttribute('aria-label', `HärdöpfelGwürz. ${t['s' + side]}`);
   document.title = `HärdöpfelGwürz: ${t.name}`;

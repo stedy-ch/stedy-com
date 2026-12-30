@@ -5,7 +5,8 @@ return [
   'from' => 'HärdöpfelGwürz <leads@example.com>',   // Absender bei Hostpoint, Domain mit SPF/DKIM
   'recipients' => [                                  // E-Mail-Adressen von Valentin eintragen
     'default' => '',
-    // 'br' => '', 'usa' => '', 'cn' => '', 'de' => '', 'dubai' => '', 'th' => '', 'ru' => '', 'nl' => '',
+    'br' => 'br@stedy.com',                          // Luiz Cesar, São Paulo
+    // 'usa' => '', 'cn' => '', 'de' => '', 'dubai' => '', 'th' => '', 'ru' => '', 'nl' => '',
   ],
   'data_dir' => __DIR__ . '/int-leads',              // leads.jsonl: alle Bewerbungen als Sicherung
   'per_hour' => 8,
