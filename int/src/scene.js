@@ -43,16 +43,18 @@ const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onlo
 /* ---------- Rückseiten-Etikett pro Land ---------- */
 export function drawBack(x, W, H, m, img) {
   const F = getComputedStyle(document.documentElement).getPropertyValue('--f-' + m.lang).trim() || 'Bricolage';
-  const ih = (W * img.swiss.height) / img.swiss.width, foot = H * .875; x.fillStyle = '#015bac'; x.fillRect(0, 0, W, H); x.drawImage(img.swiss, 0, foot - ih + H * .045, W, ih);
+  const ih = (W * img.swiss.height) / img.swiss.width, foot = H * .875; x.fillStyle = '#015bac'; x.fillRect(0, 0, W, H); x.drawImage(img.swiss, 0, foot - ih + H * .085, W, ih);
   // Schweizer Kreuz
-  const s = W * .17, cx = W / 2 - s / 2, cy = H * .03; x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
+  const s = W * .13, lw = W * .25, lh2 = (lw * img.logo.height) / img.logo.width, cx = W / 2 - (s + W * .03 + lw) / 2, cy = H * .035; x.drawImage(img.logo, cx + s + W * .03, cy + s / 2 - lh2 / 2, lw, lh2);
+  // Der Originalstreuer steht immer im Bild (Vorgabe Valentin 30.12.2026)
+  const jh = H * .43, jw = (jh * img.jar.width) / img.jar.height, jx = W * .575 - jw / 2, jy = foot - jh + H * .012; x.save(); x.shadowColor = 'rgba(20,10,20,.55)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.drawImage(img.jar, jx, jy, jw, jh); x.restore(); x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
   x.fillStyle = '#fff'; const a = s * .2, l = s * .64; x.fillRect(cx + (s - a) / 2, cy + (s - l) / 2, a, l); x.fillRect(cx + (s - l) / 2, cy + (s - a) / 2, l, a);
   // Name des Landes
   x.direction = m.lang === 'ar' ? 'rtl' : 'ltr'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
   const words = m.label.split('|'), lh = m.lang === 'th' ? 1.35 : m.lang === 'ar' ? 1.25 : 1.02; let fs = 164;
   const font = (n) => `800 ${n}px ${F}, Bricolage, sans-serif`;
-  for (; fs > 60; fs -= 4) { x.font = font(fs); if (words.every((t) => x.measureText(t).width < W * .92) && fs * lh * words.length < H * .25) break; }
-  const top = H * .285 - ((words.length - 1) * fs * lh) / 2;
+  for (; fs > 60; fs -= 4) { x.font = font(fs); if (words.every((t) => x.measureText(t).width < W * .92) && fs * lh * words.length < H * .24) break; }
+  const top = H * .275 - ((words.length - 1) * fs * lh) / 2;
   words.forEach((t, i) => { const y = top + i * fs * lh; x.shadowColor = 'rgba(8,30,70,.45)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.lineWidth = fs * .15; x.strokeStyle = '#b10057'; x.strokeText(t, W / 2, y); x.shadowColor = 'transparent'; x.fillStyle = '#fff'; x.fillText(t, W / 2, y); });
   // Fuss
   x.fillStyle = '#b10057'; x.fillRect(0, foot, W, H - foot); x.fillStyle = '#ffd100'; x.fillRect(0, foot - H * .008, W, H * .01);
@@ -98,31 +100,25 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .62;
   const sun = new THREE.DirectionalLight('#fff3dc', 2.1); sun.position.set(-.6, 1, 1.1); scene.add(sun, new THREE.HemisphereLight('#dcefff', '#caa968', .55));
 
-  const [front, left, right, swiss, spiceImg] = await Promise.all(['label-front', 'label-left', 'label-right', 'back-swiss', 'spice'].map((n) => loadImg(`${base}img/${n}.jpg`)));
+  const [jarImg, swiss, photoImg, logo] = await Promise.all(['jar.jpg', 'back-swiss.jpg', 'shaker.webp', 'logo.svg'].map((n) => loadImg(`${base}img/${n}`)));
   const imgTex = (im) => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
 
   const jar = new THREE.Group(), spin = new THREE.Group(); jar.add(spin); scene.add(jar);
-  // Körper nach dem echten Packshot: Wülste über und unter der Etikette, runde Schultern, gelblich klarer Hals
-  const spice = imgTex(spiceImg); spice.wrapS = THREE.RepeatWrapping; spice.repeat.set(2, 1); spice.offset.x = .25;
-  const rings = (a) => a.map(([y, w]) => ({ y, w }));
-  const bodyRings = rings([[-317, 116], [-315, 126], [-309, 133], [-297, 138], [-284, 140], [-240, 140], [-232, 139], [-226, 136.4], [148, 136.4], [154, 139], [162, 140], [180, 139], [196, 136], [208, 130], [217, 121], [223, 111], [228, 103], [234, 100], [262, 99]]);
-  const fillRings = rings([[-313, 112], [-306, 126], [-292, 132], [-240, 133], [-226, 131], [148, 131], [162, 133], [182, 131], [198, 125], [206, 116], [208, 100]]);
-  const filling = new THREE.Mesh(loft(fillRings), new THREE.MeshStandardMaterial({ map: spice, bumpMap: spice, bumpScale: 1.6, roughness: .8, envMapIntensity: .5 }));
-  const shell = new THREE.Mesh(loft(bodyRings), new THREE.MeshPhysicalMaterial({ color: '#e6d94a', transparent: true, opacity: .2, roughness: .05, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.2, specularIntensity: 1, depthWrite: false }));
-  const neck = new THREE.Mesh(loft(rings([[205, 126], [212, 122], [219, 115], [225, 106], [230, 100], [262, 98]]), 0, 1, 96, false), new THREE.MeshPhysicalMaterial({ color: '#d8cf1e', transparent: true, opacity: .55, roughness: .08, envMapIntensity: 1.4, side: THREE.DoubleSide, depthWrite: false }));
-  shell.renderOrder = 2; neck.renderOrder = 1; spin.add(filling, shell, neck);
-  // 1-Liter-Streuer (920 g), Masse in mm: Etikette 160 x 106 (35 / 90 / 35), Rückseiten-Etikett 80 breit
-  const mm = 635 / 186, per = ARC.len * 137.4, wf = (82 * mm) / per, ws = (39 * mm) / per, wb = (80 * mm) / per, ly = [{ y: -220, w: 137.4 }, { y: 142, w: 137.4 }];
-  const lab = (t) => new THREE.MeshPhysicalMaterial({ map: t, roughness: .42, clearcoat: .25, clearcoatRoughness: .35, envMapIntensity: .55, side: THREE.DoubleSide });
-  const backC = document.createElement('canvas'); backC.width = 1024; backC.height = Math.round((1024 * 362) / (wb * per)); const backT = new THREE.CanvasTexture(backC); backT.colorSpace = THREE.SRGBColorSpace; backT.anisotropy = 8;
-  const panels = [[-wf / 2, wf / 2, imgTex(front), [0, 0, 1]], [wf / 2, wf / 2 + ws, imgTex(right), [1, 0, 0]], [.5 - wb / 2, .5 + wb / 2, backT, [0, 0, -1]], [1 - wf / 2 - ws, 1 - wf / 2, imgTex(left), [-1, 0, 0]]].map(([a, b, t, n]) => { const m = new THREE.Mesh(loft(ly, a, b, 48, false), lab(t)); m.userData.n = n; spin.add(m); return m; });
-  // Deckel
-  const pink = new THREE.MeshPhysicalMaterial({ color: '#d92f73', roughness: .36, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .7 });
-  const lid = new THREE.Group(), L = (r) => new THREE.Mesh(loft(r.map(([y, w]) => ({ y, w, n: 4.5 }))), pink);
-  // Kranz mit Grat, darüber die Klappe mit runder Kuppe
-  lid.add(L([[-40, 100], [-40, 104.5], [-37, 105.5], [-20, 104.5], [9, 103], [11, 101.5]]), L([[12, 101.5], [14, 103], [22, 102.6], [29, 100], [34, 95], [37.5, 86], [39.5, 70], [40, 40]]));
-  // Griffmulde vorne
-  const thumb = new THREE.Mesh(warp(new THREE.BoxGeometry(76, 5, 7, 24, 1, 1), (v) => { v.y -= 5 * (1 - (v.x / 38) ** 2); }), pink); thumb.position.set(0, 13, 101.5); lid.add(thumb); spin.add(lid);
+  // Der kleine Streuer (90 g): Umriss und Oberfläche stammen aus dem echten Produktfoto, abgewickelt auf vier Seiten (img/jar.jpg).
+  // Etikette und Gewürz sind eine einzige Fläche, darum kann nichts überlappen. Von vorne liegt das unveränderte Foto (shaker.webp) darüber.
+  const LID = [[165.6, 60], [165.6, 151], [166.9, 153], [170.5, 154], [195, 154], [244, 154], [280.8, 152.8], [293, 145.8], [299.1, 137.8], [302.8, 131.3], [305.9, 124.2], [308.3, 115.3], [310.2, 107.5], [311.5, 97], [312.4, 60], [312.6, 2]];
+  const BODY = [[-313.4, 2], [-313.4, 120], [-313, 131.5], [-312, 137.5], [-309.5, 145.8], [-305.9, 153], [-301, 159.2], [-294.8, 164.3], [-285.7, 168.8], [-273.4, 170.8], [-259, 171.7], [-111.1, 171.9], [83.6, 172.2], [94, 172.2], [103.2, 172], [112.4, 170.9], [121.6, 168.7], [128.9, 165.3], [135, 161.1], [139.9, 156.2], [144.2, 150.2], [148.5, 141.9], [152.2, 134.7], [155.8, 132.7], [172, 132.7]];
+  const wrap = (rows, a, b, seg) => { const g = loft(rows.map(([y, w]) => ({ y, w })), a, b, seg, false), p = g.attributes.position, t = g.attributes.uv; for (let i = 0; i < p.count; i++) t.setXY(i, .125 + lerp(a, b, t.getX(i)), clamp((p.getY(i) + 317.5) / 635, .012, .972)); return g; };
+  const sheet = document.createElement('canvas'); sheet.width = 3072; sheet.height = 1536; const sx = sheet.getContext('2d'); sx.drawImage(jarImg, 0, 0);
+  const skin = (im) => { const t = imgTex(im); t.wrapS = THREE.RepeatWrapping; return t; }, full = skin(sheet);
+  const real = (map, gloss) => new THREE.MeshPhysicalMaterial({ map, color: '#6e6e6e', emissive: '#ffffff', emissiveMap: map, emissiveIntensity: .68, roughness: .6, specularIntensity: .15, envMapIntensity: .6, clearcoat: gloss, clearcoatRoughness: .12, side: THREE.DoubleSide, toneMapped: false });
+  const body = new THREE.Mesh(wrap(BODY, 0, 1, 160), real(full, .5)), lid = new THREE.Mesh(wrap(LID, 0, 1, 160), real(full, .35)); spin.add(body, lid);
+  // Originalfoto, unverändert: sichtbar, sobald die Vorderseite nach vorne zeigt
+  const S = 635 / 1037, photo = new THREE.Mesh(new THREE.PlaneGeometry(565 * S, 1022 * S), new THREE.MeshBasicMaterial({ map: imgTex(photoImg), transparent: true, toneMapped: false, depthTest: false }));
+  photo.position.set(0.5 * S, (518.5 - 520.0) * S, 90); photo.renderOrder = 1; jar.add(photo);
+  // Rückseite: Länderbild in die Abwicklung zeichnen
+  const backC = document.createElement('canvas'); backC.width = 1024; backC.height = 1103;
+  const paintBack = (m) => { drawBack(backC.getContext('2d'), 1024, 1103, m, { swiss, logo, jar: photoImg }); sx.drawImage(backC, 1536, 568, 768, 827); const g = sx.createLinearGradient(1536, 0, 2304, 0); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(.07, 'rgba(255,255,255,0)'); g.addColorStop(.93, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.22)'); sx.fillStyle = g; sx.fillRect(1536, 568, 768, 827); full.needsUpdate = true; };
 
   // Schwebende Zutaten und Speisen
   const things = [...RING1, ...RING2].map((k, i) => { const g = MAKE[k](), h = group(g); h.visible = false; scene.add(h); return { g, h, ring: i < 6 ? 0 : 1, a: ((i % 6) / 6) * Math.PI * 2, sp: .25 + rnd() * .35, tag: tags[i] }; });
@@ -139,7 +135,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     market = m; const fam = getComputedStyle(document.documentElement).getPropertyValue('--f-' + m.lang).trim();
     await Promise.all([document.fonts.load(`800 60px ${fam}`, m.label + m.desc), document.fonts.load('800 60px Bricolage', 'Aä')]).catch(() => {});
     if (market !== m) return;
-    const paint = () => { drawBack(backC.getContext('2d'), backC.width, backC.height, m, { swiss }); backT.needsUpdate = true; };
+    const paint = () => paintBack(m);
     if (!animate || reduce) { paint(); return; }
     swapped = false; setMarket.paint = paint; burst = 1; target = Math.PI * (2 * Math.round(target / (2 * Math.PI)) + 3); // eine ganze Drehung, endet auf der Rückseite
     setMarket.mid = yaw + (target - yaw) * .45;
@@ -169,11 +165,10 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     const shake = tilt > .9 ? Math.sin(T * 26) : 0;
     const e1 = ease(clamp(prog / .24)) * (1 - ease(clamp((prog - .42) / .14))), foods = ease(clamp((prog - .5) / .2));
     jar.position.set(cur.x + shake * 5, cur.y + (reduce ? 0 : Math.sin(T * 1.3) * 5) + tilt * cur.h * .1 + shake * 6, 0); jar.scale.setScalar(k);
-    jar.rotation.set(lerp(.05, .16, turnK) + e1 * .12, 0, -(-.1 * heroK) + tilt * 2.25 + (foods > .5 ? Math.sin(T * 1.6) * .06 : 0));
-    spin.rotation.y = turnK > .02 || inC > 0 ? lerp(-.35 * heroK, yaw, clamp(inB * 1.4)) + inC * (prog * 1.6 - .5) : lerp(-.35, 0, tilt);
-    // Explosionsansicht
-    lid.position.y = 278 + e1 * 190; lid.rotation.y = e1 * 1.1; lid.rotation.z = e1 * .16;
-    panels.forEach((p) => { const [a, , c] = p.userData.n; p.position.set(a * e1 * (W < 760 ? 70 : 150), 0, c * e1 * 150); }); shell.position.y = -e1 * 18; filling.position.y = neck.position.y = -e1 * 18;
+    jar.rotation.set(0, 0, -(-.1 * heroK) + tilt * 2.25 + Math.sin(T * 1.6) * .05 * inC);
+    spin.rotation.y = lerp(yaw * clamp(inB * 1.4), Math.round(yaw / D) * D, inC);
+    const off = Math.abs(spin.rotation.y - Math.round(spin.rotation.y / D) * D), flat = 1 - ease(clamp((off - .03) / .2)); photo.material.opacity = flat; photo.visible = flat > 0; spin.visible = flat < 1;
+    jar.rotation.x = .1 * (1 - flat);
 
     // Zutaten / Speisen
     const wide = Math.min(C.w, W), rx = Math.min(wide * .39, 470), ry = C.h * (wide < 700 ? .39 : .35), sz = clamp(Math.min(rx / 300, C.h / 520), .5, 1.3);
@@ -216,5 +211,5 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   const step = (d) => { target = (Math.round(target / (Math.PI / 2)) + d) * (Math.PI / 2); };
   const goSide = (n) => { const q = Math.PI / 2, base0 = Math.round(target / q); let d = (((-n - base0) % 4) + 4) % 4; if (d === 3) d = -1; target = (base0 + d) * q; };
-  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { swiss }) };
+  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { swiss, logo, jar: photoImg }) };
 }

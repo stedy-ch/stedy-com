@@ -8,6 +8,7 @@ return [
     'br' => 'br@stedy.com',                          // Luiz Cesar, São Paulo
     // 'usa' => '', 'cn' => '', 'de' => '', 'dubai' => '', 'th' => '', 'ru' => '', 'nl' => '',
   ],
+  'copy_all' => '',                                  // Kopie jeder Anfrage. PFLICHT, solange br@stedy.com noch nicht eingerichtet ist
   'data_dir' => __DIR__ . '/int-leads',              // leads.jsonl: alle Bewerbungen als Sicherung
   'per_hour' => 8,
   'salt' => 'HIER-ZUFALL-EINSETZEN',

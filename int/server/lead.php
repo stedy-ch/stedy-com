@@ -50,7 +50,8 @@ if ($blocked) out(429, ['error' => 'rate']);
 $row = ['time' => gmdate('c')] + $d;
 if (file_put_contents("$dir/leads.jsonl", json_encode($row, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false) out(500, ['error' => 'store']);
 
-$to = $cfg['recipients'][$d['market']] ?? $cfg['recipients']['default'];
+// Kopie an die Zentrale (copy_all), damit nichts verloren geht, wenn ein Länderpostfach noch fehlt.
+$to = implode(', ', array_unique(array_filter([$cfg['recipients'][$d['market']] ?? $cfg['recipients']['default'], $cfg['copy_all'] ?? ''])));
 $one = fn(string $s): string => str_replace(["\r", "\n"], ' ', $s);
 $subject = mb_encode_mimeheader($one("Lead {$d['country']}: {$d['company']} ({$d['sites']} Standorte)"), 'UTF-8');
 $labels = ['company' => 'Firma', 'type' => 'Betrieb', 'sites' => 'Standorte', 'portions' => 'Portionen Pommes pro Tag', 'name' => 'Name', 'role' => 'Funktion', 'email' => 'E-Mail', 'phone' => 'Telefon', 'city' => 'Ort', 'country' => 'Land', 'message' => 'Nachricht', 'market' => 'Länderseite', 'lang' => 'Sprache'];

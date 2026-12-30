@@ -1,6 +1,7 @@
 // Baut dist/ (Hostpoint) oder dist-preview/ (--preview: private Vorschau, Formular sendet nichts).
 import { build } from 'esbuild';
 import { readdirSync, readFileSync as rd, writeFileSync as wr, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { TIMES, SUBS } from './src/subs.mjs';
 import { MARKETS, T, LOCALE, text, esc } from './src/text.mjs';
 const preview = process.argv.includes('--preview'), out = preview ? 'dist-preview' : 'dist', ORIGIN = 'https://int.stedy.ch';
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
@@ -21,5 +22,7 @@ for (const [id, m] of Object.entries(MARKETS)) {
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]).replace(/(data-t="(\w+)"[^>]*>)/g, (_, a, k) => a + text(k, id, lang));
   if (m.path) mkdirSync(`${out}/${m.path}`); wr(`${out}/${m.path ? m.path + '/' : ''}index.html`, html);
 }
+const END = { v04: 108.8, v03: 104.7, v09: 64.9, v05: 29.8 }; mkdirSync(`${out}/subs`);
+for (const l of Object.keys(SUBS)) wr(`${out}/subs/${l}.json`, JSON.stringify(Object.fromEntries(Object.entries(TIMES).map(([v, ts]) => [v, SUBS[l][v].split('|').map((t, i) => [ts[i], ts[i + 1] ?? END[v], t])]))));
 if (!preview) cpSync('server', out, { recursive: true });
 console.log('fertig:', out);

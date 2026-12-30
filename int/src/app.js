@@ -21,7 +21,7 @@ function render() {
   $('chips').replaceChildren(...ids.filter((k) => k !== 'global').map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = countryName(k, lang); b.setAttribute('aria-pressed', k === id); b.onclick = () => go(k); return b; }));
   const ty = $('f-type'), v = ty.selectedIndex; ty.replaceChildren(...t.o.map((x, i) => new Option(x, T.en.o[i]))); ty.selectedIndex = Math.max(0, v);
   all('[data-num]').forEach((e) => { e.textContent = nf().format(e.dataset.num === 'years' ? new Date().getFullYear() - 1980 : e.dataset.num); });
-  $('u-name').placeholder = t.uy; own(); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
+  all('.vids video').forEach(subs); $('u-name').placeholder = t.uy; own(); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
   calc();
 }
 function own() { $('u-out').textContent = $('u-name').value.trim() || T[lang].uy; }
@@ -70,9 +70,15 @@ const onScroll = () => { nav.classList.toggle('on', scrollY > 40); const r = boo
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const vid = document.querySelector('video'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([x]) => (x.isIntersecting ? vid.play().catch(() => {}) : vid.pause()), { rootMargin: '200px' }).observe(vid);
 
+// Untertitel in der Seitensprache; beim Sprachwechsel werden sie ausgetauscht
+async function subs(v) {
+  const l = lang; if (v.dataset.l === l) return; v.dataset.l = l; const tr = v._t ||= v.addTextTrack('subtitles', 'HärdöpfelGwürz', LOCALE[l].slice(0, 2)); tr.mode = 'showing';
+  try { const d = (await (await fetch(`${base}subs/${l}.json`)).json())[v.dataset.v]; if (v.dataset.l !== l) return; [...(tr.cues || [])].forEach((c) => tr.removeCue(c)); d.forEach(([a, z, t]) => tr.addCue(new VTTCue(a, z, t))); }
+  catch (e) { v.dataset.l = ''; console.warn('Untertitel nicht geladen', e); }
+}
 all('.vid').forEach((b) => b.addEventListener('click', () => {
   all('.vids video').forEach((v) => v.pause()); const v = document.createElement('video');
-  Object.assign(v, { src: `${base}img/${b.dataset.v}.mp4`, poster: `${base}img/${b.dataset.v}.jpg`, controls: true, playsInline: true, autoplay: true }); b.replaceWith(v); v.focus();
+  Object.assign(v, { src: `${base}img/${b.dataset.v}.mp4`, poster: `${base}img/${b.dataset.v}.jpg`, controls: true, playsInline: true, autoplay: true }); b.replaceWith(v); v.dataset.v = b.dataset.v; subs(v); v.focus();
 }));
 const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) lang = q;
 range(); $('f-country').value = id === 'global' ? '' : countryName(id, lang); render();
