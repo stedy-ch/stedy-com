@@ -9,7 +9,7 @@ await build({ entryPoints: ['src/app.js'], outfile: `${out}/app.js`, bundle: tru
 cpSync('public', out, { recursive: true }); cpSync('src/style.css', `${out}/style.css`);
 const tpl = rd('src/template.html', 'utf8'), url = (k) => `${ORIGIN}/${MARKETS[k].path ? MARKETS[k].path + '/' : ''}`;
 const alts = Object.keys(MARKETS).map((k) => `<link rel="alternate" hreflang="${k === 'global' ? 'x-default' : LOCALE[MARKETS[k].lang].split('-')[0] + '-' + MARKETS[k].region}" href="${url(k)}">`).join('\n');
-const LOGOS = readdirSync('public/img/p').sort(), VIDS = ['v11', 'v03', 'v09', 'v05'];
+const LOGOS = readdirSync('public/img/p').sort(), VIDS = ['v11', 'v03', 'v09', 'v05', 'n02', 'n25', 'x06', 't05'];
 const FANS = ['fan-n01', 'fan-n12', 'fan-n25', 'fan-n35', 'fan-t05', 'fan-n02', 'fan-n32', 'fan-t09', 'fan-n33', 'fan-n21'];
 for (const [id, m] of Object.entries(MARKETS)) {
   if (preview && id !== 'global') continue;
@@ -22,7 +22,7 @@ for (const [id, m] of Object.entries(MARKETS)) {
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]).replace(/(data-t="(\w+)"[^>]*>)/g, (_, a, k) => a + text(k, id, lang));
   if (m.path) mkdirSync(`${out}/${m.path}`); wr(`${out}/${m.path ? m.path + '/' : ''}index.html`, html);
 }
-const END = { v11: 83.5, v03: 104.7, v09: 64.9, v05: 29.8 }; mkdirSync(`${out}/subs`);
+const END = { v11: 83.5, v03: 104.7, v09: 64.9, v05: 29.8, n02: 10.8, n25: 17.7, x06: 11.5, t05: 15.6 }; mkdirSync(`${out}/subs`);
 for (const l of Object.keys(SUBS)) wr(`${out}/subs/${l}.json`, JSON.stringify(Object.fromEntries(Object.entries(TIMES).map(([v, ts]) => [v, SUBS[l][v].split('|').map((t, i) => [ts[i], ts[i + 1] ?? END[v], t])]))));
 if (!preview) cpSync('server', out, { recursive: true });
 console.log('fertig:', out);
