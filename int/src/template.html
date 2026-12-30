@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HärdöpfelGwürz: {{name}}</title>
-<meta name="claude:search" content="Lead page for Stedy HärdöpfelGwürz, the Swiss seasoning for fries. Restaurants pick a country, turn a 3D shaker whose back label changes per country, see benefits and apply for a free shaker. Alpine photo hero, pink and yellow brand colours.">
+<meta name="claude:search" content="Lead page for Stedy HärdöpfelGwürz, the Swiss seasoning for fries. Restaurants pick a country, turn a 3D shaker whose back label changes per country, see benefits and apply to become a partner business. Alpine photo hero, pink and yellow brand colours.">
 <meta name="description" content="{{meta}}">
 {{head}}
 <link rel="icon" href="{{base}}img/logo.svg">
@@ -117,8 +117,9 @@
     {{nos}}
     <label class="w"><span data-t="l1"></span><input id="f-company" name="company" required autocomplete="organization" maxlength="120"></label>
     <label class="w"><span data-t="l2"></span><select id="f-type" name="type"></select></label>
-    <label><span data-t="l3"></span><input id="f-sites" name="sites" type="number" inputmode="numeric" min="1" max="100000" value="1" required></label>
-    <label><span data-t="l4"></span><input id="f-portions" name="portions" type="number" inputmode="numeric" min="1" max="1000000" required></label>
+    <label class="w sl"><span data-t="l3"></span><output id="o-sites"></output><input id="f-sites" name="sites_p" type="range" min="0" max="100" value="0"></label>
+    <div class="w sl"><label id="t-kg" for="f-kg" data-t="l4"></label><output id="o-kg" for="f-kg"></output><input id="f-kg" name="kg_p" type="range" min="0" max="100" value="0" aria-describedby="err">
+      <div class="seg" role="radiogroup" aria-labelledby="t-kg"><label><input type="radio" name="per" value="day" checked><span data-t="fd"></span></label><label><input type="radio" name="per" value="week"><span data-t="fw"></span></label><label><input type="radio" name="per" value="month"><span data-t="fm"></span></label></div></div>
     <label><span data-t="l5"></span><input id="f-name" name="name" required autocomplete="name" maxlength="120"></label>
     <label><span data-t="l6"></span><input id="f-role" name="role" autocomplete="organization-title" maxlength="120"></label>
     <label><span data-t="l7"></span><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="160" dir="ltr"></label>
@@ -128,6 +129,7 @@
     <label class="w"><span data-t="l11"></span><textarea id="f-msg" name="message" rows="3" maxlength="2000"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="w ck"><input id="f-consent" name="consent" type="checkbox" required><span><span data-t="lc"></span> <a href="https://www.stedy.ch/datenschutzerklarung" data-t="pv"></a></span></label>
+    <p class="w dec" data-t="dec"></p>
     <p class="w err" id="err" role="alert" hidden></p>
     <button class="btn pink w" type="submit" data-t="send"></button>
   </form>

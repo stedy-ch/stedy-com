@@ -28,3 +28,5 @@ Die Stimmen `img/say-*.mp3` sind Ausschnitte aus den Fan-Filmen x06, x04, n25 (g
 `public/img/f/` enthält 48 Ausschnitte im Umriss des Original-Streuers von der Fan-Wand auf vorschau.stedy.ch/v15. Nur Bilder mit HärdöpfelGwürz.
 
 Foto Luiz Cesar: `public/img/luiz.jpg` (vorläufig, quadratisch, 480 px). Zum Austauschen nur diese Datei ersetzen und neu bauen.
+
+Einstufung der Bewerbungen (nur in Mail und `leads.jsonl`, nie auf der Seite): Grenzen für A und B in der Konfiguration unter `grades`. Kein Text der Seite darf einen Streuer versprechen (brasilianisches CDC, Art. 30 und 35); ein Test prüft auf «gratis» in allen Sprachen.

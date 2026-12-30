@@ -19,7 +19,7 @@ $in = json_decode($raw, true);
 if (!is_array($in)) out(400, ['error' => 'json']);
 if (trim((string)($in['website'] ?? '')) !== '') out(200, ['ok' => true]); // Honigtopf: Bot merkt nichts
 
-$max = ['company' => 120, 'type' => 60, 'sites' => 6, 'portions' => 7, 'name' => 120, 'role' => 120, 'email' => 160, 'phone' => 60, 'city' => 120, 'country' => 80, 'message' => 2000, 'market' => 10, 'lang' => 5];
+$max = ['company' => 120, 'type' => 60, 'sites' => 6, 'kg' => 8, 'per' => 5, 'name' => 120, 'role' => 120, 'email' => 160, 'phone' => 60, 'city' => 120, 'country' => 80, 'message' => 2000, 'market' => 10, 'lang' => 5];
 $d = [];
 foreach ($max as $k => $n) {
   $v = $in[$k] ?? ''; if (!is_scalar($v)) out(422, ['error' => $k]);
@@ -30,7 +30,8 @@ foreach ($max as $k => $n) {
 }
 foreach (['company', 'name', 'phone', 'city', 'country'] as $k) if ($d[$k] === '') out(422, ['error' => $k]);
 if (!filter_var($d['email'], FILTER_VALIDATE_EMAIL)) out(422, ['error' => 'email']);
-foreach (['sites', 'portions'] as $k) if (!ctype_digit($d[$k]) || (int)$d[$k] < 1) out(422, ['error' => $k]);
+foreach (['sites', 'kg'] as $k) if (!ctype_digit($d[$k]) || (int)$d[$k] < 1) out(422, ['error' => $k]);
+$days = ['day' => 1, 'week' => 7, 'month' => 30]; if (!isset($days[$d['per']])) out(422, ['error' => 'per']);
 if (($in['consent'] ?? false) !== true) out(422, ['error' => 'consent']);
 if (!in_array($d['market'], ['global', 'br', 'usa', 'cn', 'de', 'dubai', 'th', 'ru', 'nl'], true)) $d['market'] = 'global';
 
@@ -47,15 +48,19 @@ ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($rate)); flock($fh, LOCK
 if ($blocked) out(429, ['error' => 'rate']);
 
 // Zuerst speichern, damit bei Mail-Problemen kein Lead verloren geht.
-$row = ['time' => gmdate('c')] + $d;
+// Einstufung nur für Stedy: A, sobald Filialen ODER Kilo pro Tag die Grenze erreichen, sonst B, sonst C.
+$kgDay = (int)round((int)$d['kg'] / $days[$d['per']]); $grade = 'C';
+foreach (($cfg['grades'] ?? []) + ['A' => ['sites' => 10, 'kg_day' => 100], 'B' => ['sites' => 3, 'kg_day' => 25]] as $g => $min) if ((int)$d['sites'] >= $min['sites'] || $kgDay >= $min['kg_day']) { if ($g < $grade) $grade = $g; }
+$row = ['time' => gmdate('c'), 'grade' => $grade, 'kg_day' => $kgDay] + $d;
 if (file_put_contents("$dir/leads.jsonl", json_encode($row, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false) out(500, ['error' => 'store']);
 
 // Kopie an die Zentrale (copy_all), damit nichts verloren geht, wenn ein Länderpostfach noch fehlt.
 $to = implode(', ', array_unique(array_filter([$cfg['recipients'][$d['market']] ?? $cfg['recipients']['default'], $cfg['copy_all'] ?? ''])));
 $one = fn(string $s): string => str_replace(["\r", "\n"], ' ', $s);
-$subject = mb_encode_mimeheader($one("Lead {$d['country']}: {$d['company']} ({$d['sites']} Standorte)"), 'UTF-8');
-$labels = ['company' => 'Firma', 'type' => 'Betrieb', 'sites' => 'Standorte', 'portions' => 'Portionen Pommes pro Tag', 'name' => 'Name', 'role' => 'Funktion', 'email' => 'E-Mail', 'phone' => 'Telefon', 'city' => 'Ort', 'country' => 'Land', 'message' => 'Nachricht', 'market' => 'Länderseite', 'lang' => 'Sprache'];
-$text = "Neue Bewerbung für einen Gratis-Streuer HärdöpfelGwürz (1 Liter, 920 g)\n\n"; foreach ($labels as $k => $l) $text .= "$l: {$d[$k]}\n";
+$subject = mb_encode_mimeheader($one("[$grade] Lead {$d['country']}: {$d['company']} ({$d['sites']} Filialen, $kgDay kg/Tag)"), 'UTF-8');
+$labels = ['company' => 'Firma', 'type' => 'Betrieb', 'sites' => 'Filialen', 'kg' => 'Kilo Pommes', 'per' => 'Zeitraum', 'name' => 'Name', 'role' => 'Funktion', 'email' => 'E-Mail', 'phone' => 'Telefon', 'city' => 'Ort', 'country' => 'Land', 'message' => 'Nachricht', 'market' => 'Länderseite', 'lang' => 'Sprache'];
+$d['per'] = ['day' => 'pro Tag', 'week' => 'pro Woche', 'month' => 'pro Monat'][$d['per']];
+$text = "Neue Bewerbung als Partnerbetrieb HärdöpfelGwürz\nEinstufung: $grade (" . ['A' => 'sehr interessant', 'B' => 'interessant', 'C' => 'klein'][$grade] . ")\nRund $kgDay kg Pommes pro Tag, das wären etwa " . number_format($kgDay * 1.5, 0, '.', "'") . " kg Gewürz pro Jahr (1 g auf 200 g Pommes, 300 Tage)\nEs wurde noch kein Streuer zugesagt.\n\n"; foreach ($labels as $k => $l) $text .= "$l: {$d[$k]}\n";
 if ($to) {
   $sent = mail($to, $subject, $text, ['From' => $cfg['from'], 'Reply-To' => $d['email'], 'Content-Type' => 'text/plain; charset=utf-8', 'Content-Transfer-Encoding' => '8bit']);
   if (!$sent) error_log('lead.php: Mail nicht versendet, Lead ist gespeichert');

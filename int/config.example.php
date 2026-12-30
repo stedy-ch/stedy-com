@@ -10,6 +10,10 @@ return [
   ],
   'copy_all' => '',                                  // Kopie jeder Anfrage. PFLICHT, solange br@stedy.com noch nicht eingerichtet ist
   'data_dir' => __DIR__ . '/int-leads',              // leads.jsonl: alle Bewerbungen als Sicherung
+  'grades' => [                                      // Einstufung: Filialen ODER Kilo Pommes pro Tag genügen
+    'A' => ['sites' => 10, 'kg_day' => 100],         // sehr interessant
+    'B' => ['sites' => 3, 'kg_day' => 25],           // interessant; alles darunter ist C
+  ],
   'per_hour' => 8,
   'salt' => 'HIER-ZUFALL-EINSETZEN',
 ];

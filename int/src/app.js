@@ -23,8 +23,9 @@ function render() {
   const ty = $('f-type'), v = ty.selectedIndex; ty.replaceChildren(...t.o.map((x, i) => new Option(x, T.en.o[i]))); ty.selectedIndex = Math.max(0, v);
   all('[data-num]').forEach((e) => { e.textContent = nf().format(e.dataset.num === 'years' ? new Date().getFullYear() - 1980 : e.dataset.num); });
   all('.vids video').forEach(subs); $('u-name').placeholder = t.uy; own(); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
-  calc();
+  calc(); amounts();
 }
+const form = $('form');
 const posters = () => { api.poster($('tent')); api.poster($('lab')); };
 function own() { $('u-out').textContent = $('u-name').value.trim() || T[lang].uy; }
 $('u-name').addEventListener('input', () => { own(); $('f-company').value = $('u-name').value; });
@@ -38,7 +39,7 @@ function go(next, l) {
 $('country').onchange = (e) => go(e.target.value); $('lang').onchange = (e) => go(id, e.target.value);
 
 /* Rechner: Standorte exponentiell 1 bis 5000, damit auch Ketten passen */
-const sites = () => { const n = 5000 ** ($('r1').value / 100); return n < 20 ? Math.round(n) : n < 200 ? Math.round(n / 5) * 5 : Math.round(n / 50) * 50; };
+const sites = (r = 'r1') => { const n = 5000 ** ($(r).value / 100); return n < 20 ? Math.round(n) : n < 200 ? Math.round(n / 5) * 5 : Math.round(n / 50) * 50; };
 function range() { const m = MARKETS[id], r = $('r4'); r.min = m.step; r.max = m.max; r.step = m.step; r.value = m.extra; }
 function calc() {
   const m = MARKETS[id], s = sites(), p = +$('r2').value, d = +$('r3').value, x = +$('r4').value, cur = { style: 'currency', currency: m.cur, currencyDisplay: 'narrowSymbol' };
@@ -46,17 +47,26 @@ function calc() {
   $('money').textContent = nf({ ...cur, maximumFractionDigits: 0 }).format(s * p * d * x); $('kg').textContent = nf().format(Math.round((s * p * d) / 1000));
 }
 ['r1', 'r2', 'r3', 'r4'].forEach((r) => { $(r).oninput = calc; });
-$('take').addEventListener('click', () => { $('f-sites').value = sites(); $('f-portions').value = $('r2').value * sites(); });
+$('take').addEventListener('click', () => { $('f-sites').value = $('r1').value; const kg = $('r2').value * sites() * .2; $('f-kg').value = Math.min(100, Math.max(1, Math.round(1 + 99 * Math.log(kg / 5) / Math.log(1e4)))); form.elements.per.value = 'day'; amounts(); }); // 200 g Pommes pro Portion
+// Mengenregler im Formular: exponentiell, 5 kg bis 50 Tonnen pro Tag; 0 heisst «noch nicht angegeben»
+const DAYS = { day: 1, week: 7, month: 30 };
+function kilos() { const p = +$('f-kg').value; if (!p) return 0; const n = 5 * 1e4 ** ((p - 1) / 99) * DAYS[form.elements.per.value], s = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.round(n / s) * s; }
+function amounts() {
+  const g = $('f-kg'), n = kilos(), s = sites('f-sites'), t = T[lang], top = (r) => (+$(r).value === 100 ? '+' : ''), kg = n ? nf({ style: 'unit', unit: 'kilogram', maximumFractionDigits: 0 }).format(n).replace(/\d(?=\D*$)/, '$&' + top('f-kg')) : t.kh;
+  $('o-sites').textContent = nf().format(s) + top('f-sites'); $('o-kg').textContent = kg; $('f-sites').setAttribute('aria-valuetext', $('o-sites').textContent); g.setAttribute('aria-valuetext', kg);
+  g.setCustomValidity(n ? '' : t.kh); if (n) g.removeAttribute('aria-invalid');
+}
 
 /* Formular */
-const form = $('form'), fields = () => [...form.elements].filter((e) => e.name && e.name !== 'website');
+const fields = () => [...form.elements].filter((e) => e.name && e.name !== 'website' && (e.type !== 'radio' || e.checked));
 const bad = (e) => !e.checkValidity() || (e.required && e.type !== 'checkbox' && !e.value.trim());
-form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') && !bad(e.target)) e.target.removeAttribute('aria-invalid'); store.set('lead', JSON.stringify(fields().map((f) => [f.name, f.type === 'checkbox' ? f.checked : f.value]))); });
+form.addEventListener('input', (e) => { amounts(); if (e.target.getAttribute('aria-invalid') && !bad(e.target)) e.target.removeAttribute('aria-invalid'); store.set('lead', JSON.stringify(fields().map((f) => [f.name, f.type === 'checkbox' ? f.checked : f.value]))); });
 try { JSON.parse(store.get('lead') || '[]').forEach(([n, v]) => { const f = form.elements[n]; if (f && n !== 'country') f.type === 'checkbox' ? (f.checked = v) : (f.value = v); }); } catch { /* egal */ }
+amounts();
 form.addEventListener('submit', async (e) => {
   e.preventDefault(); const err = $('err'), wrong = fields().filter((f) => { const b = bad(f); b ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); return b; });
   err.hidden = !wrong.length; if (wrong.length) { err.textContent = T[lang].err; wrong[0].focus(); return; }
-  const data = Object.fromEntries(new FormData(form)); data.market = id; data.lang = lang; data.consent = true;
+  const data = Object.fromEntries(new FormData(form)); data.sites = String(sites('f-sites')); data.kg = String(kilos()); delete data.sites_p; delete data.kg_p; data.market = id; data.lang = lang; data.consent = true;
   if (nosend) { delete data.website; $('payload').textContent = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n'); document.querySelector('.prev').hidden = false; all('.done>[data-t]').forEach((e) => { e.hidden = true; }); }
   else {
     const btn = form.querySelector('button'); btn.disabled = true;
