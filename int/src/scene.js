@@ -115,20 +115,20 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
 
   const jar = new THREE.Group(), spin = new THREE.Group(); jar.add(spin); scene.add(jar);
   const spice = spiceTexture(); spice.repeat.set(4, 1.6);
-  const bodyRings = [[-317, 150], [-316, 160], [-310, 168], [-298, 172], [80, 172], [104, 170], [122, 164], [138, 153], [150, 139], [160, 131], [180, 130]].map(([y, w]) => ({ y, w }));
+  const bodyRings = [[-317, 120], [-315, 129], [-308, 135], [-296, 138], [182, 138], [202, 135], [217, 127], [229, 113], [237, 101], [250, 99]].map(([y, w]) => ({ y, w }));
   const filling = new THREE.Mesh(loft(bodyRings.map((r) => ({ y: r.y * .985, w: r.w - 7 }))), new THREE.MeshStandardMaterial({ map: spice, bumpMap: spice, bumpScale: 2.4, roughness: .85 }));
   const shell = new THREE.Mesh(loft(bodyRings), new THREE.MeshPhysicalMaterial({ color: '#fff6d8', transparent: true, opacity: .2, roughness: .04, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.4, specularIntensity: 1, depthWrite: false }));
   shell.renderOrder = 2; spin.add(filling, shell);
-  // Etikett: vier Flächen, Breiten nach Original (45 / 35 / Rest / 35 mm)
-  const per = ARC.len * 172, mm = 350 / 42, wf = (45 * mm) / per, ws = (35 * mm) / per, wb = 1 - wf - 2 * ws, ly = [{ y: -265, w: 173.4 }, { y: 85, w: 173.4 }];
+  // 1-Liter-Streuer (920 g), Masse in mm: Etikette 160 x 106 (35 / 90 / 35), Rückseiten-Etikett 80 breit
+  const mm = 635 / 186, per = ARC.len * 138, wf = (90 * mm) / per, ws = (35 * mm) / per, wb = (80 * mm) / per, ly = [{ y: -220, w: 139.3 }, { y: 142, w: 139.3 }];
   const lab = (t) => new THREE.MeshPhysicalMaterial({ map: t, roughness: .42, clearcoat: .25, clearcoatRoughness: .35, envMapIntensity: .55, side: THREE.DoubleSide });
-  const backC = document.createElement('canvas'); backC.width = 1024; backC.height = Math.round((1024 * 350) / (wb * per)); const backT = new THREE.CanvasTexture(backC); backT.colorSpace = THREE.SRGBColorSpace; backT.anisotropy = 8;
-  const panels = [[-wf / 2, wf / 2, imgTex(front), [0, 0, 1]], [wf / 2, wf / 2 + ws, imgTex(right), [1, 0, 0]], [wf / 2 + ws, 1 - wf / 2 - ws, backT, [0, 0, -1]], [1 - wf / 2 - ws, 1 - wf / 2, imgTex(left), [-1, 0, 0]]].map(([a, b, t, n]) => { const m = new THREE.Mesh(loft(ly, a, b, 48, false), lab(t)); m.userData.n = n; spin.add(m); return m; });
+  const backC = document.createElement('canvas'); backC.width = 1024; backC.height = Math.round((1024 * 362) / (wb * per)); const backT = new THREE.CanvasTexture(backC); backT.colorSpace = THREE.SRGBColorSpace; backT.anisotropy = 8;
+  const panels = [[-wf / 2, wf / 2, imgTex(front), [0, 0, 1]], [wf / 2, wf / 2 + ws, imgTex(right), [1, 0, 0]], [.5 - wb / 2, .5 + wb / 2, backT, [0, 0, -1]], [1 - wf / 2 - ws, 1 - wf / 2, imgTex(left), [-1, 0, 0]]].map(([a, b, t, n]) => { const m = new THREE.Mesh(loft(ly, a, b, 48, false), lab(t)); m.userData.n = n; spin.add(m); return m; });
   // Deckel
   const pink = new THREE.MeshPhysicalMaterial({ color: '#d92f73', roughness: .36, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .7 });
   const lid = new THREE.Group(), L = (r) => new THREE.Mesh(loft(r.map(([y, w]) => ({ y, w, n: 6 }))), pink);
   lid.add(L([[-72, 152], [-70, 156], [-64, 157], [44, 153], [46, 151]]), L([[47, 151], [49, 154], [58, 152], [67, 146], [72, 136], [73, 120]]));
-  const thumb = new THREE.Mesh(new THREE.BoxGeometry(108, 13, 12), pink); thumb.position.set(0, 52, 149); lid.add(thumb); spin.add(lid);
+  const thumb = new THREE.Mesh(new THREE.BoxGeometry(108, 13, 12), pink); thumb.position.set(0, 52, 149); lid.add(thumb); lid.scale.set(102 / 155, 79 / 145, 102 / 155); spin.add(lid);
 
   // Schwebende Zutaten und Speisen
   const things = [...RING1, ...RING2].map((k, i) => { const g = MAKE[k](), h = group(g); h.visible = false; scene.add(h); return { g, h, ring: i < 6 ? 0 : 1, a: ((i % 6) / 6) * Math.PI * 2, sp: .25 + rnd() * .35, tag: tags[i] }; });
@@ -178,7 +178,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     jar.rotation.set(lerp(.05, .16, turnK) + e1 * .12, 0, -(-.1 * heroK) + tilt * 2.25 + (foods > .5 ? Math.sin(T * 1.6) * .06 : 0));
     spin.rotation.y = turnK > .02 || inC > 0 ? lerp(-.35 * heroK, yaw, clamp(inB * 1.4)) + inC * (prog * 1.6 - .5) : lerp(-.35, 0, tilt);
     // Explosionsansicht
-    lid.position.y = 250 + e1 * 235; lid.rotation.y = e1 * 1.1; lid.rotation.z = e1 * .16;
+    lid.position.y = 277 + e1 * 190; lid.rotation.y = e1 * 1.1; lid.rotation.z = e1 * .16;
     panels.forEach((p) => { const [a, , c] = p.userData.n; p.position.set(a * e1 * (W < 760 ? 70 : 150), 0, c * e1 * 150); }); shell.position.y = -e1 * 18; filling.position.y = -e1 * 18;
 
     // Zutaten / Speisen
