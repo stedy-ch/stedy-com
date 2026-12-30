@@ -47,8 +47,10 @@ export function drawBack(x, W, H, m, img) {
   // Schweizer Kreuz
   const s = W * .13, lw = W * .25, lh2 = (lw * img.logo.height) / img.logo.width, cx = W / 2 - (s + W * .03 + lw) / 2, cy = H * .035; x.drawImage(img.logo, cx + s + W * .03, cy + s / 2 - lh2 / 2, lw, lh2);
   // Der Originalstreuer steht immer im Bild (Vorgabe Valentin 30.12.2026)
-  const jh = H * .43, jw = (jh * img.jar.width) / img.jar.height, jx = W * .575 - jw / 2, jy = foot - jh + H * .012; x.save(); x.shadowColor = 'rgba(20,10,20,.55)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.drawImage(img.jar, jx, jy, jw, jh); x.restore(); x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
+  const jh = H * .43, jw = (jh * img.jar.width) / img.jar.height, jx = W * .545 - jw / 2, jy = foot - jh + H * .012; x.save(); x.shadowColor = 'rgba(20,10,20,.55)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.drawImage(img.jar, jx, jy, jw, jh); x.restore(); x.fillStyle = '#da291c'; x.beginPath(); x.roundRect(cx, cy, s, s, s * .1); x.fill();
   x.fillStyle = '#fff'; const a = s * .2, l = s * .64; x.fillRect(cx + (s - a) / 2, cy + (s - l) / 2, a, l); x.fillRect(cx + (s - l) / 2, cy + (s - a) / 2, l, a);
+  // QR-Code zur Aussprache (img/qr.svg führt auf https://int.stedy.ch/say)
+  const qw = W * .275, qx = W * .985 - qw, qh = qw * 1.27, qy = foot - qh - H * .02; x.shadowColor = 'rgba(20,10,20,.4)'; x.shadowBlur = 18; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(qx, qy, qw, qh, W * .022); x.fill(); x.shadowColor = 'transparent'; x.drawImage(img.qr, qx + qw * .02, qy + qh - qw * .98, qw * .96, qw * .96);
   // Name des Landes
   x.direction = m.lang === 'ar' ? 'rtl' : 'ltr'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
   const words = m.label.split('|'), lh = m.lang === 'th' ? 1.35 : m.lang === 'ar' ? 1.25 : 1.02; let fs = 164;
@@ -59,6 +61,7 @@ export function drawBack(x, W, H, m, img) {
   // Fuss
   x.fillStyle = '#b10057'; x.fillRect(0, foot, W, H - foot); x.fillStyle = '#ffd100'; x.fillRect(0, foot - H * .008, W, H * .01);
   const fit = (t, y, n, wght, col) => { do { x.font = `${wght} ${n}px ${F}, Bricolage, sans-serif`; n -= 2; } while (x.measureText(t).width > W * .92 && n > 20); x.fillStyle = col; x.fillText(t, W / 2, y); };
+  x.fillStyle = '#b10057'; let qn = 60; do { x.font = `800 ${qn}px ${F}, Bricolage, sans-serif`; qn -= 1; } while (x.measureText(m.qr).width > qw * .9 && qn > 10); x.fillText(m.qr, qx + qw / 2, qy + (qh - qw * .9) / 2);
   fit(m.desc, H * .918, 54, 700, '#fff'); x.direction = 'ltr'; fit('HärdöpfelGwürz®  ·  Weinfelden, Switzerland', H * .968, 32, 600, '#ffd9ea');
 }
 
@@ -100,7 +103,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .62;
   const sun = new THREE.DirectionalLight('#fff3dc', 2.1); sun.position.set(-.6, 1, 1.1); scene.add(sun, new THREE.HemisphereLight('#dcefff', '#caa968', .55));
 
-  const [jarImg, swiss, photoImg, logo] = await Promise.all(['jar.jpg', 'back-swiss.jpg', 'shaker.webp', 'logo.svg'].map((n) => loadImg(`${base}img/${n}`)));
+  const [jarImg, swiss, photoImg, logo, qr] = await Promise.all(['jar.jpg', 'back-swiss.jpg', 'shaker.webp', 'logo.svg', 'qr.svg'].map((n) => loadImg(`${base}img/${n}`)));
   const imgTex = (im) => { const t = new THREE.Texture(im); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
 
   const jar = new THREE.Group(), spin = new THREE.Group(); jar.add(spin); scene.add(jar);
@@ -118,7 +121,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   photo.position.set(0.5 * S, (518.5 - 520.0) * S, 90); photo.renderOrder = 1; jar.add(photo);
   // Rückseite: Länderbild in die Abwicklung zeichnen
   const backC = document.createElement('canvas'); backC.width = 1024; backC.height = 1103;
-  const paintBack = (m) => { drawBack(backC.getContext('2d'), 1024, 1103, m, { swiss, logo, jar: photoImg }); sx.drawImage(backC, 1536, 568, 768, 827); const g = sx.createLinearGradient(1536, 0, 2304, 0); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(.07, 'rgba(255,255,255,0)'); g.addColorStop(.93, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.22)'); sx.fillStyle = g; sx.fillRect(1536, 568, 768, 827); full.needsUpdate = true; };
+  const paintBack = (m) => { drawBack(backC.getContext('2d'), 1024, 1103, m, { swiss, logo, jar: photoImg, qr }); sx.drawImage(backC, 1536, 568, 768, 827); const g = sx.createLinearGradient(1536, 0, 2304, 0); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(.07, 'rgba(255,255,255,0)'); g.addColorStop(.93, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.22)'); sx.fillStyle = g; sx.fillRect(1536, 568, 768, 827); full.needsUpdate = true; };
 
   // Schwebende Zutaten und Speisen
   const things = [...RING1, ...RING2].map((k, i) => { const g = MAKE[k](), h = group(g); h.visible = false; scene.add(h); return { g, h, ring: i < 6 ? 0 : 1, a: ((i % 6) / 6) * Math.PI * 2, sp: .25 + rnd() * .35, tag: tags[i] }; });
@@ -127,7 +130,7 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   const GC = ['#f3c62b', '#e2a911', '#ffdf6b', '#c98a0c', '#5b6a1b', '#fff2c0', '#c9541c'].map((c) => new THREE.Color(c)), P = [];
   for (let i = 0; i < N; i++) { grains.setColorAt(i, GC[(rnd() ** 1.4 * GC.length) | 0]); const th = rnd() * 6.283, z = rnd() * 2 - 1, q = Math.sqrt(1 - z * z); P.push({ x: 0, y: 0, vx: 0, vy: 0, z: 0, life: 9, s: 1.2 + rnd() * 2.4, d: [Math.cos(th) * q, Math.sin(th) * q, z], r: .25 + rnd() ** .6, rot: rnd() * 6 }); }
 
-  let W = 0, H = 0, yaw = 0, target = 0, dragging = false, burst = 0, market = null, swapped = true, onScreen = true, last = performance.now(), T = 0, emit = 0, cur = null, side = -1, slow = 0;
+  let W = 0, H = 0, yaw = 0, target = 0, dragging = false, burst = 0, market = null, swapped = true, onScreen = true, last = performance.now(), T = 0, emit = 0, cur = null, side = -1, slow = 0, shakeT = 0, shakeK = 0, energy = 0, ox = 0, oy = 0, hy = 0, held = null;
   const size = () => { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.position.z = H / 2 / Math.tan((FOV * Math.PI) / 360); cam.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
 
@@ -162,11 +165,15 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     const s = ((Math.round(-yaw / (D / 4)) % 4) + 4) % 4; if (s !== side) { side = s; onSide(s); }
     // Kopfbild: alle 6 s kippen und streuen
     const cyc = reduce ? 0 : T % 6.4, tilt = heroK * ease(clamp((cyc - 1.6) / .7)) * (1 - ease(clamp((cyc - 5) / .8)));
-    const shake = tilt > .9 ? Math.sin(T * 26) : 0;
+    const shake = tilt > .9 && shakeK < .05 ? Math.sin(T * 26) : 0;
+    // Schütteln von Hand: Streuer kippt, folgt dem Zeiger und streut, solange Bewegung da ist
+    shakeT = Math.max(0, shakeT - dt); energy *= Math.exp(-dt * 5); shakeK += ((shakeT > 0 ? 1 : 0) - shakeK) * (1 - Math.exp(-dt * 11)); if (shakeK < .001) shakeK = 0;
+    if (!held) { ox *= Math.exp(-dt * 9); oy *= Math.exp(-dt * 9); hy *= Math.exp(-dt * 3); }
+    const auto = held ? 0 : shakeK * (reduce ? 0 : 1), wob = Math.sin(T * 30) * auto, tl = Math.max(tilt, shakeK), kk = k * (1 - .36 * shakeK * inB);
     const e1 = ease(clamp(prog / .24)) * (1 - ease(clamp((prog - .42) / .14))), foods = ease(clamp((prog - .5) / .2));
-    jar.position.set(cur.x + shake * 5, cur.y + (reduce ? 0 : Math.sin(T * 1.3) * 5) + tilt * cur.h * .1 + shake * 6, 0); jar.scale.setScalar(k);
-    jar.rotation.set(0, 0, -(-.1 * heroK) + tilt * 2.25 + Math.sin(T * 1.6) * .05 * inC);
-    spin.rotation.y = lerp(yaw * clamp(inB * 1.4), Math.round(yaw / D) * D, inC);
+    jar.position.set(cur.x + shake * 5 + (ox + wob * cur.h * .02) * shakeK + shakeK * inB * cur.h * .1, cur.y + (reduce ? 0 : Math.sin(T * 1.3) * 5) + tl * cur.h * lerp(.1, .22, shakeK * inB) + shake * 6 + (oy + wob * cur.h * .045) * shakeK, 0); jar.scale.setScalar(kk);
+    jar.rotation.set(0, 0, -(-.1 * heroK) + tl * lerp(2.25, 2.5, shakeK) + Math.sin(T * 1.6) * .05 * inC);
+    spin.rotation.y = lerp(yaw * clamp(inB * 1.4) + hy * heroK, Math.round(yaw / D) * D, inC);
     const off = Math.abs(spin.rotation.y - Math.round(spin.rotation.y / D) * D), flat = 1 - ease(clamp((off - .03) / .2)); photo.material.opacity = flat; photo.visible = flat > 0; spin.visible = flat < 1;
     jar.rotation.x = .1 * (1 - flat);
 
@@ -182,15 +189,15 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
     }
 
     // Körner
-    if (tilt > .93) emit = 1; else emit = 0;
-    const mouth = new THREE.Vector3(0, 330, 0).applyEuler(jar.rotation).multiplyScalar(k).add(jar.position), floor = A.y - A.h * .5 - A.h * .32;
+    emit = tilt > .93 && !shakeK ? 1 : shakeK > .85 ? (held ? clamp(energy) * 5 : 4) : 0;
+    const mouth = new THREE.Vector3(0, 330, 0).applyEuler(jar.rotation).multiplyScalar(kk).add(jar.position), floor = inB > .5 ? cur.y - cur.h * .52 : A.y - A.h * .5 - A.h * .32, vis = Math.max(heroK, turnK);
     if (burst > 0) burst = Math.max(0, burst - dt * 1.1);
     const wave = 1 - burst;
     for (let i = 0; i < N; i++) {
       const p = P[i]; let sc = 0;
       if (i < R) {
-        if (p.life > 1.6 && emit && rnd() < .09) { p.life = 0; p.x = mouth.x + (rnd() - .5) * 120 * k; p.y = mouth.y; p.z = (rnd() - .5) * 90 * k; p.vx = (rnd() - .5) * 70 - 25; p.vy = -60 - rnd() * 120; p.fl = floor - rnd() * A.h * .16; }
-        if (p.life <= 1.6) { p.life += dt; if (p.y > p.fl) { p.vy -= 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } sc = p.s * (p.life > 1.2 ? (1.6 - p.life) / .4 : 1) * heroK * (W < 760 ? .8 : 1.15); o.position.set(p.x, p.y, p.z + 60); }
+        if (p.life > 1.6 && emit && rnd() < .09 * emit) { p.life = 0; p.x = mouth.x + (rnd() - .5) * 120 * kk; p.y = mouth.y; p.z = (rnd() - .5) * 90 * kk; p.vx = (rnd() - .5) * 70 - 25; p.vy = -60 - rnd() * 120; p.fl = floor - rnd() * A.h * .16; }
+        if (p.life <= 1.6) { p.life += dt; if (p.y > p.fl) { p.vy -= 900 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } sc = p.s * (p.life > 1.2 ? (1.6 - p.life) / .4 : 1) * vis * (W < 760 ? .8 : 1.15); o.position.set(p.x, p.y, p.z + 60); }
       } else if (e1 > .02 || (foods > .02 && i % 3 === 0)) {
         const q = e1 > .02 ? e1 : foods, R2 = Math.min(rx * 1.25, 560) * p.r * q; o.position.set(C.x + p.d[0] * R2, C.y + p.d[1] * R2 * .8 + Math.sin(T + p.rot) * 5, p.d[2] * 200); sc = p.s * 1.15 * clamp(q * 3);
       } else if (burst > 0) {
@@ -203,13 +210,29 @@ export async function initScene({ canvas, base, slots, tags, onSide }) {
   }
   requestAnimationFrame(frame);
 
-  // Wischen: waagrecht dreht, senkrecht scrollt weiter (touch-action: pan-y)
-  const el = slots.turn; let px = 0, v = 0;
-  el.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; v = 0; el.setPointerCapture(e.pointerId); });
-  el.addEventListener('pointermove', (e) => { if (!dragging) return; const d = (e.clientX - px) / Math.max(150, cur.h * .42); px = e.clientX; yaw += d; v = d; });
-  const up = () => { if (!dragging) return; dragging = false; const q = Math.PI / 2; target = Math.round((yaw + v * 5) / q) * q; };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  // Ziehen dreht, schnelles Hin und Her schüttelt. Auf dem Handy bleibt senkrechtes Wischen fürs Scrollen frei (touch-action: pan-y)
+  const shake = (sec = 2.2) => { shakeT = Math.max(shakeT, sec); };
+  const grab = (el, hero) => {
+    let y0 = 0, shook = false, px = 0, py = 0, sx0 = 0, sy0 = 0, v = 0, turns = [], lx = 0, ly = 0, dx = 0, dy = 0;
+    el.addEventListener('pointerdown', (e) => { held = el; y0 = yaw; shook = false; if (!hero) dragging = true; px = sx0 = lx = e.clientX; py = sy0 = ly = e.clientY; v = dx = dy = 0; turns = []; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => {
+      if (held !== el) return; const mx = e.clientX - px, my = e.clientY - py; px = e.clientX; py = e.clientY; energy = Math.min(1.5, energy + Math.hypot(mx, my) / 90);
+      // Richtungswechsel nach mindestens 14 px zählen; drei in 0,9 s sind Schütteln
+      const now = performance.now(), flip = (d, q) => { if (Math.abs(q) > 14) { const n = Math.sign(q); if (d && n !== d) turns.push(now); return n; } return d; };
+      const ndx = flip(dx, e.clientX - lx), ndy = flip(dy, e.clientY - ly); if (Math.abs(e.clientX - lx) > 14 || (ndx && Math.sign(mx) === ndx)) lx = e.clientX; if (Math.abs(e.clientY - ly) > 14 || (ndy && Math.sign(my) === ndy)) ly = e.clientY; dx = ndx; dy = ndy;
+      turns = turns.filter((t) => now - t < 900); if (turns.length >= 3) shake(.7);
+      if (shakeT > 0) { if (!hero) { shook = true; yaw += (y0 - yaw) * .3; } const m = cur.h * .22; ox = clamp(e.clientX - sx0, -m, m); oy = clamp(sy0 - e.clientY, -m, m); return; }
+      const d = mx / Math.max(150, cur.h * .42); if (hero) hy += d; else { yaw += d; v = d; }
+    });
+    const up = () => { if (held !== el) return; held = null; if (hero) { hy -= Math.round(hy / (2 * Math.PI)) * 2 * Math.PI; return; } dragging = false; const q = Math.PI / 2; target = Math.round((shook ? y0 : yaw + v * 5) / q) * q; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  };
+  grab(slots.turn, false); grab(slots.hero, true);
+  // Handy schütteln: iPhones fragen beim Tippen auf «Schütteln» einmal um Erlaubnis
+  const motion = () => { let l = null; addEventListener('devicemotion', (e) => { const a = e.accelerationIncludingGravity; if (!a || a.x === null) return; if (l && onScreen && Math.hypot(a.x - l.x, a.y - l.y, a.z - l.z) > 13) shake(.9); l = { x: a.x, y: a.y, z: a.z }; }); };
+  const ask = typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission; if (!ask) motion();
+  let asked = !ask; const shakeBtn = () => { shake(); if (!asked) { asked = true; DeviceMotionEvent.requestPermission().then((r) => { if (r === 'granted') motion(); }).catch(() => {}); } };
   const step = (d) => { target = (Math.round(target / (Math.PI / 2)) + d) * (Math.PI / 2); };
   const goSide = (n) => { const q = Math.PI / 2, base0 = Math.round(target / q); let d = (((-n - base0) % 4) + 4) % 4; if (d === 3) d = -1; target = (base0 + d) * q; };
-  return { setMarket, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { swiss, logo, jar: photoImg }) };
+  return { setMarket, shake: shakeBtn, step, goSide, poster: (c) => drawBack(c.getContext('2d'), c.width, c.height, market, { swiss, logo, jar: photoImg, qr }) };
 }

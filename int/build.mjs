@@ -6,11 +6,12 @@ import { MARKETS, T, LOCALE, text, esc } from './src/text.mjs';
 const preview = process.argv.includes('--preview'), out = preview ? 'dist-preview' : 'dist', ORIGIN = 'https://int.stedy.ch';
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
 await build({ entryPoints: ['src/app.js'], outfile: `${out}/app.js`, bundle: true, minify: true, format: 'esm', target: 'es2022' });
+await build({ entryPoints: ['src/saypage.js'], outfile: `${out}/say.js`, bundle: true, minify: true, format: 'esm', target: 'es2022' });
 cpSync('public', out, { recursive: true }); cpSync('src/style.css', `${out}/style.css`);
 const tpl = rd('src/template.html', 'utf8'), url = (k) => `${ORIGIN}/${MARKETS[k].path ? MARKETS[k].path + '/' : ''}`;
 const alts = Object.keys(MARKETS).map((k) => `<link rel="alternate" hreflang="${k === 'global' ? 'x-default' : LOCALE[MARKETS[k].lang].split('-')[0] + '-' + MARKETS[k].region}" href="${url(k)}">`).join('\n');
 const LOGOS = readdirSync('public/img/p').sort(), VIDS = ['v11', 'v03', 'v09', 'v05', 'n02', 'n25', 'x06', 't05'];
-const FANS = ['fan-n01', 'fan-n12', 'fan-n25', 'fan-n35', 'fan-t05', 'fan-n02', 'fan-n32', 'fan-t09', 'fan-n33', 'fan-n21'];
+const FANS = readdirSync('public/img/f').sort().map((_, i, a) => a[(i * 7) % a.length]); // Nur Bilder, auf denen HärdöpfelGwürz zu sehen ist (Vorgabe Valentin)
 for (const [id, m] of Object.entries(MARKETS)) {
   if (preview && id !== 'global') continue;
   const lang = m.lang, base = m.path ? '../' : '';
@@ -18,10 +19,11 @@ for (const [id, m] of Object.entries(MARKETS)) {
     head: preview ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(id)}">\n${alts}\n<meta property="og:title" content="${esc('HärdöpfelGwürz: ' + T[lang].name)}">\n<meta property="og:description" content="${esc(T[lang].meta)}">\n<meta property="og:image" content="${ORIGIN}/img/og.jpg">`,
     vids: VIDS.map((v, i) => `<li><button type="button" class="vid" data-v="${v}"><img src="${base}img/${v}.jpg" alt="" loading="lazy" width="720" height="405"><i aria-hidden="true"></i><span class="sr" data-t="play"></span></button><p data-t="v${i + 1}"></p></li>`).join(''),
     logos: LOGOS.map((f) => `<li><img src="${base}img/p/${f}" alt="${f.slice(4, -5).replace(/-/g, ' ')}" loading="lazy"></li>`).join(''),
-    fans: FANS.map((f) => `<img src="${base}img/${f}.webp" alt="" loading="lazy" width="480" height="600">`).join('') };
+    fans: FANS.map((f) => `<img src="${base}img/f/${f}" alt="" loading="lazy" width="264" height="264">`).join('') };
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]).replace(/(data-t="(\w+)"[^>]*>)/g, (_, a, k) => a + text(k, id, lang));
   if (m.path) mkdirSync(`${out}/${m.path}`); wr(`${out}/${m.path ? m.path + '/' : ''}index.html`, html);
 }
+mkdirSync(`${out}/say`); wr(`${out}/say/index.html`, rd('src/say.html', 'utf8').replaceAll('{{base}}', '../').replace(/(data-t="(\w+)"[^>]*>)/g, (_, a, k) => a + text(k, 'global', 'en')));
 const END = { v11: 83.5, v03: 104.7, v09: 64.9, v05: 29.8, n02: 10.8, n25: 17.7, x06: 11.5, t05: 15.6 }; mkdirSync(`${out}/subs`);
 for (const l of Object.keys(SUBS)) wr(`${out}/subs/${l}.json`, JSON.stringify(Object.fromEntries(Object.entries(TIMES).map(([v, ts]) => [v, SUBS[l][v].split('|').map((t, i) => [ts[i], ts[i + 1] ?? END[v], t])]))));
 if (!preview) cpSync('server', out, { recursive: true });

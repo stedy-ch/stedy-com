@@ -1,4 +1,5 @@
 import { MARKETS, T, LOCALE, text, countryName } from './text.mjs';
+import { initSay } from './say.mjs';
 import { initScene } from './scene.js';
 const $ = (i) => document.getElementById(i), all = (s) => [...document.querySelectorAll(s)], B = document.body, root = document.documentElement;
 const base = new URL(B.dataset.base || './', location.href).href, preview = B.dataset.preview === '1';
@@ -7,7 +8,7 @@ let id = B.dataset.market, lang = B.dataset.lang, api = null, side = 0;
 const HASH = preview && location.hash.slice(1); if (HASH && MARKETS[HASH]) { id = HASH; lang = MARKETS[id].lang; }
 const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* egal */ } } };
 const nf = (o) => new Intl.NumberFormat(LOCALE[lang], o);
-const backMarket = () => ({ lang: MARKETS[id].lang, label: T[MARKETS[id].lang].label, desc: T[MARKETS[id].lang].desc });
+const backMarket = () => ({ lang: MARKETS[id].lang, label: T[MARKETS[id].lang].label, desc: T[MARKETS[id].lang].desc, qr: T[MARKETS[id].lang].qr });
 
 function render() {
   const m = MARKETS[id], t = T[lang];
@@ -24,12 +25,13 @@ function render() {
   all('.vids video').forEach(subs); $('u-name').placeholder = t.uy; own(); all('[data-star]').forEach((e) => { e.textContent = nf({ minimumFractionDigits: 1 }).format(4.9); });
   calc();
 }
+const posters = () => { api.poster($('tent')); api.poster($('lab')); };
 function own() { $('u-out').textContent = $('u-name').value.trim() || T[lang].uy; }
 $('u-name').addEventListener('input', () => { own(); $('f-company').value = $('u-name').value; });
 function go(next, l) {
   const changed = next !== id; id = next; lang = l || MARKETS[id].lang; if (changed) range();
   $('f-country').value = id === 'global' ? '' : countryName(id, lang);
-  render(); if (changed) api?.setMarket(backMarket()).then(() => api.poster($('tent')));
+  render(); if (changed) api?.setMarket(backMarket()).then(() => posters());
   if (preview) { try { history.replaceState(null, '', id === 'global' ? '#top' : '#' + id); } catch { /* egal */ } }
   else { const p = MARKETS[id].path, own = lang === MARKETS[id].lang; history.replaceState(null, '', new URL((p ? p + '/' : '') + (own ? '' : '?lang=' + lang), base)); }
 }
@@ -81,11 +83,13 @@ all('.vid').forEach((b) => b.addEventListener('click', () => {
   Object.assign(v, { src: `${base}img/${b.dataset.v}.mp4`, poster: `${base}img/${b.dataset.v}.jpg`, controls: true, playsInline: true, autoplay: true }); b.replaceWith(v); v.dataset.v = b.dataset.v; subs(v); v.focus();
 }));
 const q = new URLSearchParams(location.search).get('lang'); if (q && T[q]) lang = q;
+initSay(base);
 range(); $('f-country').value = id === 'global' ? '' : countryName(id, lang); render();
 try {
   api = await initScene({ canvas: $('gl'), base, slots: { hero: $('slot-hero'), turn: $('slot-turn'), boom: $('slot-boom'), boomTrack: boom }, tags: all('.tag'), onSide: (s) => { side = s; $('side').textContent = T[lang]['s' + s]; $('slot-turn').setAttribute('aria-label', `HärdöpfelGwürz. ${T[lang]['s' + s]}`); } });
-  await api.setMarket(backMarket(), false); api.poster($('tent'));
+  await api.setMarket(backMarket(), false); posters();
+  $('shk').onclick = () => api.shake();
   $('prev').onclick = () => api.step(1); $('next').onclick = () => api.step(-1);
-  $('slot-turn').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') api.step(1); if (e.key === 'ArrowRight') api.step(-1); });
+  $('slot-turn').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') api.step(1); if (e.key === 'ArrowRight') api.step(-1); if (e.key === ' ') { e.preventDefault(); api.shake(); } });
   root.dataset.ready = 1;
 } catch (e) { console.warn('3D nicht verfügbar', e); B.classList.add('no3d'); }

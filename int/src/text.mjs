@@ -9,6 +9,7 @@ export function countryName(id, lang) {
 export function text(key, id, lang) {
   const m = MARKETS[id], t = T[lang];
   if (key === 'label') return t.label.split('|').map((l) => `<span>${esc(l)}</span>`).join(' ');
+  if (/^pr\d$/.test(key)) return esc(t.pr.split('|')[key[2]]);
   if (key === 'status') key = m.status;
   const offer = lang === 'ar' ? `\u2066${OFFER}\u2069` : OFFER;
   const n = (v) => new Intl.NumberFormat(LOCALE[lang]).format(v), km = n(m.km);

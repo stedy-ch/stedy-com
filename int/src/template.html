@@ -52,7 +52,7 @@
     <div class="turn-stage">
       <div class="slot" id="slot-turn" tabindex="0" role="img" data-aria="s0"></div>
       <div class="ctl"><button id="prev" type="button" aria-label="←">←</button><p id="side" aria-live="polite" data-t="s0"></p><button id="next" type="button" aria-label="→">→</button></div>
-      <p class="hint" data-t="hint"></p>
+      <button class="btn yel shk" id="shk" type="button" data-t="shk"></button><p class="hint" data-t="hint"></p>
     </div>
   </div>
 </section>
@@ -92,7 +92,6 @@
   <h3 class="sub" data-t="vh"></h3><p class="lead" data-t="vp"></p>
   <ul class="vids">{{vids}}</ul>
 </div>
-  <div class="wall" id="wall" tabindex="0">{{fans}}</div>
   <div class="wrap"><blockquote><p>“<span data-t="q"></span>”</p><footer>Emanuel B., sofein.ch</footer></blockquote>
   <h3 class="sub" data-t="wh"></h3><p class="lead" data-t="wp"></p>
   <ul class="logos">{{logos}}</ul></div>
@@ -133,6 +132,15 @@
   </form>
   <div class="done" id="done" tabindex="-1" hidden><h3 data-t="ok"></h3><p data-t="okp"></p><div class="prev" hidden><p data-t="prev"></p><pre id="payload" dir="ltr"></pre></div></div>
 </div></section>
+
+<section class="say" id="say"><div class="wrap"><div><h2 data-t="ph"></h2><p class="lead" data-t="pp"></p>
+    <ol class="syl" id="syl"><li><b lang="de-CH">Härd</b><span data-t="pr0"></span><small data-t="p1"></small></li><li><b lang="de-CH">öpfel</b><span data-t="pr1"></span><small data-t="p2"></small></li><li><b lang="de-CH">Gwürz</b><span data-t="pr2"></span><small data-t="p3"></small></li></ol>
+    <div class="act"><button class="btn yel" type="button" data-say="x06" data-t="pl"></button><button class="btn ghost" type="button" data-say="x06" data-slow="1" data-t="ps"></button></div>
+    <p class="means" data-t="pe"></p>
+    <div class="voices"><p data-t="pw"></p><div><button type="button" data-say="x06" aria-label="HärdöpfelGwürz 1"><img src="{{base}}img/x06-face.jpg" alt=""></button><button type="button" data-say="x04" aria-label="HärdöpfelGwürz 2"><img src="{{base}}img/x04-face.jpg" alt=""></button><button type="button" data-say="n25" aria-label="HärdöpfelGwürz 3"><img src="{{base}}img/n25-face.jpg" alt=""></button></div></div></div>
+  <figure class="scan" style="margin:0"><canvas id="lab" width="760" height="819" role="img" aria-label="QR: https://int.stedy.ch/say"></canvas><p data-t="pq"></p></figure></div></section>
+
+<section class="crowd"><div class="wrap"><h2 data-t="wallh"></h2><div class="wall" aria-hidden="true">{{fans}}</div><a class="btn pink" href="#apply" data-t="cta"></a></div></section>
 </main>
 <footer class="foot"><div class="wrap"><img src="{{base}}img/logo.svg" alt="Stedy" width="100" height="60" loading="lazy"><p dir="ltr">Stedy Gwürz AG, Gaswerkstrasse 13, 8570 Weinfelden, Switzerland<br><a href="mailto:service@stedy.ch">service@stedy.ch</a> · <a href="tel:+41716551590">+41 71 655 15 90</a></p><p><a href="https://www.stedy.ch/impressum">Impressum</a> · <a href="https://www.stedy.ch/datenschutzerklarung" data-t="pv"></a></p></div></footer>
 <a class="btn pink float" href="#apply" data-t="cta"></a>
