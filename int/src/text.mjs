@@ -16,3 +16,5 @@ export function text(key, id, lang) {
   return esc(t[key].replace('{v}', offer).replace('{km}', km).replace('{a}', n(1000)).replace('{b}', n(250000)).replace('{from}', m.from[lang] || m.from.en).replace('{p}', m.place[lang] || (id === 'br' || id === 'usa' ? m.place.en : countryName(id, lang))));
 }
 export { MARKETS, T, LOCALE };
+// Tischbild: Bier, Caipirinha und Spritz; Dubai ohne Alkohol (Vorgabe Valentin 31.12.2026: nicht alle trinken Wasser)
+export const tableImg = (id) => (id === 'dubai' ? 'table-dubai.jpg' : 'table-bar.jpg');

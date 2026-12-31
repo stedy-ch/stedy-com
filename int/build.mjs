@@ -2,7 +2,7 @@
 import { build } from 'esbuild';
 import { readdirSync, readFileSync as rd, writeFileSync as wr, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { TIMES, SUBS } from './src/subs.mjs';
-import { MARKETS, T, LOCALE, text, esc } from './src/text.mjs';
+import { MARKETS, T, LOCALE, text, esc, tableImg } from './src/text.mjs';
 const preview = process.argv.includes('--preview'), test = process.argv.includes('--test'), hidden = process.argv.includes('--hidden'), out = preview ? 'dist-preview' : test ? 'dist-test' : hidden ? 'dist-hidden' : 'dist', ORIGIN = 'https://int.stedy.ch';
 rmSync(out, { recursive: true, force: true }); mkdirSync(out);
 await build({ entryPoints: ['src/app.js'], outfile: `${out}/app.js`, bundle: true, minify: true, format: 'esm', target: 'es2022' });
@@ -15,7 +15,7 @@ const FANS = readdirSync('public/img/f').sort().map((_, i, a) => a[(i * 7) % a.l
 for (const [id, m] of Object.entries(MARKETS)) {
   if (preview && id !== 'global') continue;
   const lang = m.lang, base = m.path ? '../' : '';
-  const v = { htmlLang: LOCALE[lang].split('-u-')[0], dir: lang === 'ar' ? 'rtl' : 'ltr', name: esc(T[lang].name), meta: esc(T[lang].meta), base, market: id, lang, preview: preview ? 1 : 0, nosend: preview || test ? 1 : 0, nos: preview || test ? '<p class="w nos" data-t="nos"></p>' : '',
+  const v = { htmlLang: LOCALE[lang].split('-u-')[0], dir: lang === 'ar' ? 'rtl' : 'ltr', name: esc(T[lang].name), meta: esc(T[lang].meta), base, table: tableImg(id), market: id, lang, preview: preview ? 1 : 0, nosend: preview || test ? 1 : 0, nos: preview || test ? '<p class="w nos" data-t="nos"></p>' : '',
     head: preview ? '<meta name="robots" content="noindex">' : `${test || hidden ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${url(id)}">\n${alts}\n<meta property="og:title" content="${esc('HärdöpfelGwürz: ' + T[lang].name)}">\n<meta property="og:description" content="${esc(T[lang].meta)}">\n<meta property="og:image" content="${ORIGIN}/img/og.jpg">`,
     vids: VIDS.map((v, i) => `<li><button type="button" class="vid" data-v="${v}"><img src="${base}img/${v}.jpg" alt="" loading="lazy" width="720" height="405"><i aria-hidden="true"></i><span class="sr" data-t="play"></span></button><p data-t="v${i + 1}"></p></li>`).join(''),
     logos: LOGOS.map((f) => `<li><img src="${base}img/p/${f}" alt="${f.slice(4, -5).replace(/-/g, ' ')}" loading="lazy"></li>`).join(''),

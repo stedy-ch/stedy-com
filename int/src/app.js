@@ -1,4 +1,4 @@
-import { MARKETS, T, LOCALE, text, countryName } from './text.mjs';
+import { MARKETS, T, LOCALE, text, countryName, tableImg } from './text.mjs';
 import { initSay } from './say.mjs';
 import { initScene } from './scene.js';
 const $ = (i) => document.getElementById(i), all = (s) => [...document.querySelectorAll(s)], B = document.body, root = document.documentElement;
@@ -19,6 +19,7 @@ function render() {
   const ids = Object.keys(MARKETS);
   $('country').replaceChildren(...ids.map((k) => new Option(countryName(k, lang), k, k === id, k === id)));
   $('lang').replaceChildren(...[...new Set([m.lang, 'en', 'de'])].map((l) => new Option(NAMES[l], l, l === lang, l === lang)));
+  { const s = `${base}img/${tableImg(id)}`; if ($('table').src !== s) $('table').src = s; }
   $('chips').replaceChildren(...ids.filter((k) => k !== 'global').map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = countryName(k, lang); b.setAttribute('aria-pressed', k === id); b.onclick = () => go(k); return b; }));
   const ty = $('f-type'), v = ty.selectedIndex; ty.replaceChildren(...t.o.map((x, i) => new Option(x, T.en.o[i]))); ty.selectedIndex = Math.max(0, v);
   all('[data-num]').forEach((e) => { e.textContent = nf().format(e.dataset.num === 'years' ? new Date().getFullYear() - 1980 : e.dataset.num); });
